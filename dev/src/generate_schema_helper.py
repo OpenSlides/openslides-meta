@@ -682,7 +682,7 @@ class Helper:
                     CONSTRAINT ${required_constraint_name_2} NOT NULL,
             ${foreign_table_ref_lines}
                 CONSTRAINT ${valid_constraint_name} CHECK (split_part(${own_table_column}, '/', 1) IN ${tuple_of_foreign_table_names}),
-                CONSTRAINT ${unique_constraint_name} UNIQUE (${own_table_name_with_ref_column}, ${own_table_column})
+                CONSTRAINT ${unique_constraint_name} UNIQUE (${own_table_name_with_ref_column}, ${own_table_column}) DEFERRABLE
             );
             CREATE INDEX ${index_1} ON ${table_name} (${own_table_name_with_ref_column});
             CREATE INDEX ${index_2} ON ${table_name} (${own_table_column});
@@ -805,7 +805,7 @@ class Helper:
         # unused parameter value to keep the signature aligned for generic method access
         return Helper.get_constraint_with_line_break(
             HelperGetNames.get_unique_constraint_name(table_name, [fname]),
-            "UNIQUE",
+            "UNIQUE DEFERRABLE",
         )
 
     @staticmethod
@@ -885,7 +885,7 @@ class Helper:
         cls, table: str, fields: list[str], strict: bool
     ) -> str:
         strict_definition = " NULLS NOT DISTINCT" if strict else ""
-        return f"    CONSTRAINT {HelperGetNames.get_unique_constraint_name(table, fields)} UNIQUE{strict_definition} ({', '.join(fields)}),\n"
+        return f"    CONSTRAINT {HelperGetNames.get_unique_constraint_name(table, fields)} UNIQUE{strict_definition} ({', '.join(fields)}) DEFERRABLE,\n"
 
     @staticmethod
     def get_enum_type_definition(name: str, values: list[str]) -> str:
