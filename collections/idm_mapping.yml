@@ -1,3 +1,5 @@
+unique_together:
+  - mapper_id, os_field
 fields:
   id:
     type: number

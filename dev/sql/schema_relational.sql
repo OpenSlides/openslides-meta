@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '7403a31075dd771c5141bb89c70e9998'
+-- MODELS_YML_CHECKSUM = 'ae9ce6e83ed50250648082e00184d9b7'
 
 
 -- ENUM definitions
@@ -1154,7 +1154,8 @@ CREATE TABLE idm_mapping_t (
     allow_update boolean,
     override_default boolean,
     mapper_id integer
-        CONSTRAINT required_idm_mapping_mapper_id NOT NULL
+        CONSTRAINT required_idm_mapping_mapper_id NOT NULL,
+    CONSTRAINT unique_idm_mapping_mapper_id_os_field UNIQUE (mapper_id, os_field)
 );
 
 
