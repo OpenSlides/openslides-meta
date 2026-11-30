@@ -682,7 +682,7 @@ class Helper:
                     CONSTRAINT ${required_constraint_name_2} NOT NULL,
             ${foreign_table_ref_lines}
                 CONSTRAINT ${valid_constraint_name} CHECK (split_part(${own_table_column}, '/', 1) IN ${tuple_of_foreign_table_names}),
-                CONSTRAINT ${unique_constraint_name} UNIQUE (${own_table_name_with_ref_column}, ${own_table_column}) DEFERRABLE
+                CONSTRAINT ${unique_constraint_name} UNIQUE (${own_table_name_with_ref_column}, ${own_table_column})
             );
             CREATE INDEX ${index_1} ON ${table_name} (${own_table_name_with_ref_column});
             CREATE INDEX ${index_2} ON ${table_name} (${own_table_column});
