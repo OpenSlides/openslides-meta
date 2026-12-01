@@ -816,7 +816,12 @@ class Helper:
         )
 
     @staticmethod
-    def get_inline_default_constraint(table_name: str, fname: str, default: str) -> str:
+    def get_inline_default_constraint(
+        table_name: str, fname: str, raw_default: str, type_: str
+    ) -> str:
+        default = Helper.get_formatted_default_value(
+            table_name, fname, raw_default, type_
+        )
         return Helper.get_constraint_with_line_break(
             HelperGetNames.get_default_constraint_name(table_name, fname),
             f"DEFAULT {default}",
@@ -1464,11 +1469,8 @@ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_e
         if fdata.get("unique"):
             subst["unique"] = Helper.get_inline_unique_constraint(table_name, fname)
         if (default := fdata.get("default")) is not None:
-            default_value = Helper.get_formatted_default_value(
-                table_name, fname, default, type_
-            )
             subst["default"] = Helper.get_inline_default_constraint(
-                table_name, fname, default_value
+                table_name, fname, default, type_
             )
         if type_ == "timezone":
             subst["check_timezone"] = Helper.get_inline_timezone_constraint(

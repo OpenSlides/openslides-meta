@@ -247,6 +247,16 @@ class AlterSchemaHelper:
         )
 
     @staticmethod
+    def get_change_column_type_to_enum_statement(
+        collection_or_table_name: str, column_name: str, new_type: str
+    ) -> str:
+        return AlterSchemaHelper.get_alter_column_statement(
+            collection_or_table_name,
+            column_name,
+            f"TYPE {new_type} USING {column_name}::{new_type}",
+        )
+
+    @staticmethod
     def get_drop_table_constraint_statement(
         collection_or_table_name: str, constraint_name: str
     ) -> str:
@@ -298,8 +308,11 @@ class AlterSchemaHelper:
 
     @staticmethod
     def get_set_default_statement(
-        table_name: str, field_name: str, default: str
+        table_name: str, field_name: str, raw_default: str, type_: str
     ) -> str:
+        default = Helper.get_formatted_default_value(
+            table_name, field_name, raw_default, type_
+        )
         return AlterSchemaHelper.get_alter_column_statement(
             table_name, field_name, f"SET DEFAULT {default}"
         )
