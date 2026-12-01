@@ -195,10 +195,6 @@ class AlterSchemaHelper:
         )
 
     @staticmethod
-    def get_drop_index_statement(index: str) -> str:
-        return f"DROP INDEX {index};"
-
-    @staticmethod
     def get_alter_column_statement(
         collection_or_table_name: str, column_name: str, action: str
     ) -> str:
@@ -302,7 +298,3 @@ class AlterSchemaHelper:
     def get_add_column_statement(field_name: str, constraints_sql: str) -> str:
         return f"""
     ADD COLUMN {field_name}{constraints_sql},"""
-
-    @staticmethod
-    def get_create_index_statement(table_name: str, index_name: str, field: str) -> str:
-        return f"CREATE INDEX {index_name} ON {table_name} ({field});"
