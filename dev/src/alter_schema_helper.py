@@ -248,8 +248,9 @@ class AlterSchemaHelper:
 
     @staticmethod
     def get_change_column_type_to_enum_statement(
-        collection_or_table_name: str, column_name: str, new_type: str
+        collection_or_table_name: str, column_name: str, enum_name: str, is_list: bool
     ) -> str:
+        new_type = f"{enum_name}[]" if is_list else enum_name
         return AlterSchemaHelper.get_alter_column_statement(
             collection_or_table_name,
             column_name,
