@@ -311,13 +311,14 @@ class HelperGetNames:
         own_column: str,
         foreign_table: str,
         fk_column: str,
+        skip_idx: bool = False,
     ) -> tuple[str, str]:
         """gets the tuple of a foreign key constraint and index (FK, IDX)."""
         return (
             HelperGetNames.get_fk_constraint_name(
                 own_table, own_column, foreign_table, fk_column
             ),
-            HelperGetNames.get_index_name(own_table, own_column),
+            "" if skip_idx else HelperGetNames.get_index_name(own_table, own_column),
         )
 
     @staticmethod

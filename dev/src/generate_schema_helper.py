@@ -805,7 +805,7 @@ class Helper:
         # unused parameter value to keep the signature aligned for generic method access
         return Helper.get_constraint_with_line_break(
             HelperGetNames.get_unique_constraint_name(table_name, [fname]),
-            "UNIQUE",
+            "UNIQUE DEFERRABLE",
         )
 
     @staticmethod
@@ -890,7 +890,7 @@ class Helper:
         cls, table: str, fields: list[str], strict: bool
     ) -> str:
         strict_definition = " NULLS NOT DISTINCT" if strict else ""
-        return f"    CONSTRAINT {HelperGetNames.get_unique_constraint_name(table, fields)} UNIQUE{strict_definition} ({', '.join(fields)}),\n"
+        return f"    CONSTRAINT {HelperGetNames.get_unique_constraint_name(table, fields)} UNIQUE{strict_definition} ({', '.join(fields)}) DEFERRABLE,\n"
 
     @staticmethod
     def get_enum_type_definition(name: str, values: list[str]) -> str:

@@ -16,22 +16,24 @@ class AlterSchemaHelper:
         fk_column: str,
         delete_action: str = "",
         update_action: str = "",
+        skip_idx: bool = False,
     ) -> str:
         FOREIGN_KEY_TABLE_CONSTRAINT_TEMPLATE = string.Template(
             "ALTER TABLE ${own_table} ADD CONSTRAINT ${fk_name} FOREIGN KEY(${own_column}) REFERENCES ${foreign_table}(${fk_column}) INITIALLY DEFERRED${delete_action}${update_action};\n"
+        )
+        INDEX_TEMPLATE = string.Template(
             "CREATE INDEX ${index} ON ${own_table} (${own_column});\n"
         )
 
         own_table = HelperGetNames.get_table_name(table_name)
         foreign_table = HelperGetNames.get_table_name(foreign_table)
         fk_idx = HelperGetNames.get_fk_and_index_name(
-            own_table, own_column, foreign_table, fk_column
+            own_table, own_column, foreign_table, fk_column, skip_idx
         )
         result = FOREIGN_KEY_TABLE_CONSTRAINT_TEMPLATE.substitute(
             {
                 "own_table": own_table,
                 "fk_name": fk_idx[0],
-                "index": fk_idx[1],
                 "foreign_table": foreign_table,
                 "own_column": own_column,
                 "fk_column": fk_column,
@@ -39,6 +41,14 @@ class AlterSchemaHelper:
                 "update_action": Helper.get_on_action_mode(update_action, False),
             }
         )
+        if not skip_idx:
+            result += INDEX_TEMPLATE.substitute(
+                {
+                    "index": fk_idx[1],
+                    "own_table": own_table,
+                    "own_column": own_column,
+                }
+            )
         return result
 
     @staticmethod
