@@ -570,6 +570,7 @@ class GenerateCodeBlocks:
                     foreign_table,
                     fname,
                     foreign_table_field.ref_column,
+                    skip_idx=foreign_card.startswith("1"),
                 )
             )
             table_name = HelperGetNames.get_table_name(table_name)
@@ -1149,6 +1150,7 @@ class GenerateCodeBlocks:
                     foreign_table_field.table,
                     generic_plain_field_name,
                     foreign_table_field.ref_column,
+                    skip_idx="list" not in foreign_table_field.field_def["type"],
                 )
             text["table"] += Helper.get_generic_field_constraint(
                 own_table_field.table, own_table_field.column, foreign_tables, is_add
