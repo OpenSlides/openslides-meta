@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = 'a210d5a8bbdb1dfef9a238ecf6905e0c'
+-- MODELS_YML_CHECKSUM = '77fed5898af77a1986d039d3b1d6599e'
 
 
 -- ENUM definitions
@@ -3042,8 +3042,8 @@ CREATE VIEW "chat_message" AS SELECT * FROM chat_message_t c;
 
 CREATE VIEW "committee" AS SELECT *,
 array(select m.id from meeting_t m where m.committee_id = c.id ORDER BY m.id) as meeting_ids,
-(
-  SELECT array_agg(DISTINCT user_id ORDER BY user_id)
+ARRAY(
+  SELECT user_id
   FROM (
     -- Select user_ids from committees meetings
     SELECT mu.user_id
@@ -3065,6 +3065,7 @@ array(select m.id from meeting_t m where m.committee_id = c.id ORDER BY m.id) as
     FROM user_t u
     WHERE u.home_committee_id = c.id
   ) _
+  ORDER BY user_id
 ) AS user_ids,
 array(select n.user_id from nm_committee_manager_ids_user_t n where n.committee_id = c.id ORDER BY n.user_id) as manager_ids,
 array(select ct.id from committee_t ct where ct.parent_id = c.id ORDER BY ct.id) as child_ids,
