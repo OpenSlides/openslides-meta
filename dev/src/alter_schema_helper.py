@@ -1,4 +1,5 @@
 import string
+from typing import Any
 
 from .generate_schema_helper import Helper
 from .helper_get_names import HelperGetNames
@@ -83,6 +84,10 @@ class AlterSchemaHelper:
     @staticmethod
     def get_alter_table_part(table_name: str) -> str:
         return f"ALTER TABLE {table_name}"
+
+    @staticmethod
+    def get_update_table_part(table_name: str) -> str:
+        return f"UPDATE {table_name}"
 
     @staticmethod
     def get_alter_type_part(type_name: str) -> str:
@@ -177,6 +182,13 @@ class AlterSchemaHelper:
         separator = "" if action.startswith("\n") else " "
         return f"{alter_table_part}{separator}{action};\n"
 
+    @staticmethod
+    def get_update_table_statement(collection_or_table_name: str, action: str) -> str:
+        update_table_part = AlterSchemaHelper.get_update_table_part(
+            HelperGetNames.get_table_name(collection_or_table_name)
+        )
+        return f"{update_table_part} {action};\n"
+
     @classmethod
     def get_drop_column_statement(
         cls,
@@ -237,6 +249,17 @@ class AlterSchemaHelper:
         )
 
     @staticmethod
+    def get_change_column_type_to_enum_statement(
+        collection_or_table_name: str, column_name: str, enum_name: str, is_list: bool
+    ) -> str:
+        new_type = f"{enum_name}[]" if is_list else enum_name
+        return AlterSchemaHelper.get_alter_column_statement(
+            collection_or_table_name,
+            column_name,
+            f"TYPE {new_type} USING {column_name}::{new_type}",
+        )
+
+    @staticmethod
     def get_drop_table_constraint_statement(
         collection_or_table_name: str, constraint_name: str
     ) -> str:
@@ -254,7 +277,7 @@ class AlterSchemaHelper:
     def get_drop_view_statement(cls, collection_name: str) -> str:
         if collection_name not in cls.dropped_views:
             cls.dropped_views.add(collection_name)
-            return f'DROP VIEW IF EXISTS "{collection_name}";\n'
+            return f'DROP VIEW "{collection_name}";\n'
         else:
             print(f"View {collection_name} was dropped before.")
             return ""
@@ -288,8 +311,11 @@ class AlterSchemaHelper:
 
     @staticmethod
     def get_set_default_statement(
-        table_name: str, field_name: str, default: str
+        table_name: str, field_name: str, raw_default: str, type_: str
     ) -> str:
+        default = Helper.get_formatted_default_value(
+            table_name, field_name, raw_default, type_
+        )
         return AlterSchemaHelper.get_alter_column_statement(
             table_name, field_name, f"SET DEFAULT {default}"
         )
@@ -298,3 +324,29 @@ class AlterSchemaHelper:
     def get_add_column_statement(field_name: str, constraints_sql: str) -> str:
         return f"""
     ADD COLUMN {field_name}{constraints_sql},"""
+
+    @staticmethod
+    def get_update_entries_statement(
+        collection_or_table_name: str,
+        column_name: str,
+        value: Any,
+        type_: str,
+        condition: str | None = None,
+    ) -> str:
+        condition_string = f" WHERE {condition}" if condition else ""
+        return AlterSchemaHelper.get_update_table_statement(
+            collection_or_table_name,
+            f"SET {column_name} = {Helper.format_value(collection_or_table_name, column_name, value, type_)}{condition_string}",
+        )
+
+    @staticmethod
+    def get_update_empty_entries_statement(
+        collection_or_table_name: str, column_name: str, value: Any, type_: str
+    ) -> str:
+        return AlterSchemaHelper.get_update_entries_statement(
+            collection_or_table_name,
+            column_name,
+            value,
+            type_,
+            f"{column_name} IS NULL",
+        )
