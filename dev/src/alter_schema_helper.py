@@ -241,14 +241,6 @@ class AlterSchemaHelper:
         )
 
     @staticmethod
-    def get_set_column_attribute_statement(
-        collection_or_table_name: str, column_name: str, attribute: str
-    ) -> str:
-        return AlterSchemaHelper.get_alter_column_statement(
-            collection_or_table_name, column_name, f"SET {attribute}"
-        )
-
-    @staticmethod
     def get_change_column_type_statement(
         collection_or_table_name: str, column_name: str, new_type: str
     ) -> str:
