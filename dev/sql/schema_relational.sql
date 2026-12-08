@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = 'f8076ac347589b94ab859a09af0e1136'
+-- MODELS_YML_CHECKSUM = '888b0d22fef1727460bc054e00e80efb'
 
 
 -- ENUM definitions
@@ -4418,6 +4418,16 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_ballot', 'poll_id');
 -- definition trigger prevent_updates for poll_ballot_user.poll_id
 CREATE TRIGGER tr_constant_poll_ballot_user_poll_id BEFORE UPDATE OF poll_id ON poll_ballot_user_t
 FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_ballot_user', 'poll_id');
+
+
+-- definition trigger prevent_updates for poll_entitled_user.poll_id
+CREATE TRIGGER tr_constant_poll_entitled_user_poll_id BEFORE UPDATE OF poll_id ON poll_entitled_user_t
+FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_entitled_user', 'poll_id');
+
+
+-- definition trigger prevent_updates for poll_option.poll_id
+CREATE TRIGGER tr_constant_poll_option_poll_id BEFORE UPDATE OF poll_id ON poll_option_t
+FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_option', 'poll_id');
 
 
 -- definition trigger prevent_updates for projection.content_object_id

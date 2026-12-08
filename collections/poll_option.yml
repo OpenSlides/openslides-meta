@@ -10,6 +10,7 @@ fields:
     reference: poll
     required: true
     restriction_mode: A
+    constant: true
   weight:
     type: number
     restriction_mode: A

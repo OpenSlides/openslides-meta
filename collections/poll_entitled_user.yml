@@ -12,6 +12,7 @@ fields:
     reference: poll
     required: true
     restriction_mode: A
+    constant: true
   meeting_user_id:
     type: relation
     to: meeting_user/poll_entitled_user_ids
