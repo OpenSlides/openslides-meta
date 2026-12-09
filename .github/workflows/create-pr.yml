@@ -29,7 +29,25 @@ jobs:
           path: current-meta-repository
           ref: ${{ github.ref_name }}
 
+      - name: Check for relevant changes
+        id: relevant
+        working-directory: current-meta-repository
+        run: |
+          changed_files=$(git diff --name-only "${{ inputs.commit }}^" "${{ inputs.commit }}")
+          echo "Changed files:"
+          echo "$changed_files"
+          relevant=$(echo "$changed_files" | grep -E '^(collections/|collection-meta\.yml$|permission\.yml$|search\.yml$|dev/sql/)' || true)
+          if [ -n "$relevant" ]; then
+            echo "has_relevant_changes=true" >> "$GITHUB_OUTPUT"
+            echo "Relevant files changed:"
+            echo "$relevant"
+          else
+            echo "has_relevant_changes=false" >> "$GITHUB_OUTPUT"
+            echo "No relevant files changed, skipping PR."
+          fi
+
       - uses: actions/checkout@v7
+        if: steps.relevant.outputs.has_relevant_changes == 'true'
         with:
           repository: ${{ github.repository_owner }}/${{ inputs.repository }}
           path: service-repository
@@ -38,16 +56,18 @@ jobs:
           submodules: true
 
       - name: Checkout meta repository commit
+        if: steps.relevant.outputs.has_relevant_changes == 'true'
         working-directory: service-repository/.git/modules/openslides-meta/
         run: git fetch origin && git checkout ${{ inputs.commit }}
 
       - name: Update repository files
-        if: inputs.setup-action != ''
+        if: steps.relevant.outputs.has_relevant_changes == 'true' && inputs.setup-action != ''
         uses: jenseng/dynamic-uses@v1
         with:
           uses: ./current-meta-repository/.github/actions/${{ inputs.setup-action }}
 
       - name: Generate access token
+        if: steps.relevant.outputs.has_relevant_changes == 'true'
         uses: tibdex/github-app-token@v2
         id: generate-token
         with:
@@ -55,6 +75,7 @@ jobs:
           private_key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
 
       - name: Create or update PR
+        if: steps.relevant.outputs.has_relevant_changes == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
           path: service-repository
