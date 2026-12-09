@@ -36,7 +36,7 @@ jobs:
           changed_files=$(git diff --name-only "${{ inputs.commit }}^" "${{ inputs.commit }}")
           echo "Changed files:"
           echo "$changed_files"
-          relevant=$(echo "$changed_files" | grep -E '^(collections/|collection-meta\.yml$|permission\.yml$|search\.yml$|dev/sql/)' || true)
+          relevant=$(echo "$changed_files" | grep -E '^(collections/|collection-meta\.yml$|init_autoupdate_request\.json$|permission\.yml$|search\.yml$|dev/sql/)' || true)
           if [ -n "$relevant" ]; then
             echo "has_relevant_changes=true" >> "$GITHUB_OUTPUT"
             echo "Relevant files changed:"
