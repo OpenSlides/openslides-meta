@@ -22,7 +22,7 @@ fields:
   pronoun:
     type: string
     maxLength: 32
-    restriction_mode: A
+    restriction_mode: B
   title:
     type: string
     restriction_mode: A
@@ -57,7 +57,7 @@ fields:
     type: decimal(6)
     default: "1.000000"
     minimum: "0.000001"
-    restriction_mode: A
+    restriction_mode: B
   last_email_sent:
     type: timestamp
     restriction_mode: B
@@ -66,7 +66,7 @@ fields:
     restriction_mode: A
   last_login:
     type: timestamp
-    restriction_mode: A
+    restriction_mode: B
     read_only: true
   external:
     type: boolean
@@ -74,7 +74,7 @@ fields:
   gender_id:
     type: relation
     to: gender/user_ids
-    restriction_mode: A
+    restriction_mode: B
     reference: gender
   # Organization, meeting and committee
   organization_management_level:
