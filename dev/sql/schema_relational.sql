@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = 'b8bffe2aff5fd8245cc4746cfc0d22a3'
+-- MODELS_YML_CHECKSUM = '9b0967c6a32f16dc3f94fcb5ebffc69e'
 
 
 -- ENUM definitions
@@ -72,7 +72,7 @@ CREATE TYPE enum_poll_config_rating_approval_onehundred_percent_base AS ENUM ('y
 
 CREATE TYPE enum_poll_config_rating_score_onehundred_percent_base AS ENUM ('no_general', 'valid', 'cast', 'entitled', 'entitled_present', 'disabled');
 
-CREATE TYPE enum_poll_config_selection_onehundred_percent_base AS ENUM ('no_general', 'valid', 'cast', 'entitled', 'entitled_present', 'disabled');
+CREATE TYPE enum_poll_config_selection_onehundred_percent_base AS ENUM ('no_general', 'no_nota', 'no_empty', 'valid', 'cast', 'entitled', 'entitled_present', 'disabled');
 
 CREATE TYPE enum_speaker_speech_state AS ENUM ('contribution', 'pro', 'contra', 'intervention', 'interposed_question');
 
