@@ -12,6 +12,10 @@ fields:
     type: boolean
     default: false
     restriction_mode: A
+  enable_majorities:
+    type: boolean
+    default: true
+    restriction_mode: A
   enable_max_yes_votes:
     type: boolean
     default: false
