@@ -8,11 +8,11 @@ fields:
     required: true
   external_id:
     type: string
-    restriction_mode: A
+    restriction_mode: B
   name:
     type: string
     required: true
-    restriction_mode: A
+    restriction_mode: B
   permissions:
     type: string[]
     items:
@@ -60,14 +60,14 @@ fields:
         - user.can_see
         - user.can_update
         - user.can_edit_own_delegation
-    restriction_mode: A
+    restriction_mode: B
   weight:
     type: number
     restriction_mode: A
   meeting_user_ids:
     type: relation-list
     to: meeting_user/group_ids
-    restriction_mode: A
+    restriction_mode: B
     equal_fields: meeting_id
   default_group_for_meeting_id:
     type: relation
