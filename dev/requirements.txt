@@ -2,7 +2,7 @@ autoflake==2.4.0
 black==26.10.1
 flake8==7.5.0
 isort==9.0.2
-sqlfluff==4.5.0
+sqlfluff==4.6.0
 mypy==2.4.1
 pytest==9.2.0
 pyupgrade==3.22.0
@@ -10,7 +10,7 @@ pyyaml==6.0.4
 simplejson==4.3.0
 debugpy==1.8.22
 requests==2.34.2
-psycopg[binary]==3.3.9
+psycopg[binary]==3.3.10
 python-sql==1.8.1
 
 # typing
