@@ -91,7 +91,7 @@ fields:
     restriction_mode: D
   entitled_users_at_stop:
     type: JSON
-    restriction_mode: A
+    restriction_mode: E
   live_voting_enabled:
     type: boolean
     default: false
