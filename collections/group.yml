@@ -60,7 +60,7 @@ fields:
         - user.can_see
         - user.can_update
         - user.can_edit_own_delegation
-    restriction_mode: B
+    restriction_mode: A
   weight:
     type: number
     restriction_mode: A
