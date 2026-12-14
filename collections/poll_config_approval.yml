@@ -9,6 +9,7 @@ fields:
     to: poll/config_id
     required: true
     restriction_mode: A
+    constant: true
   allow_abstain:
     type: boolean
     default: true

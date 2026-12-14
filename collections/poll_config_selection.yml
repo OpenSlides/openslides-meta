@@ -9,6 +9,7 @@ fields:
     to: poll/config_id
     required: true
     restriction_mode: A
+    constant: true
   max_options_amount:
     type: number
     default: 0
@@ -30,6 +31,8 @@ fields:
     required: true
     enum:
       - no_general
+      - no_nota
+      - no_empty
       - valid
       - cast
       - entitled

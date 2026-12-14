@@ -99,6 +99,10 @@ fields:
     type: relation-list
     to: poll_entitled_user/meeting_user_id
     restriction_mode: A
+  poll_delegated_entitled_user_ids:
+    type: relation-list
+    to: poll_entitled_user/delegated_meeting_user_id
+    restriction_mode: A
   chat_message_ids:
     type: relation-list
     to: chat_message/meeting_user_id

@@ -9,6 +9,7 @@ fields:
     to: poll/config_id
     required: true
     restriction_mode: A
+    constant: true
   max_options_amount:
     type: number
     default: 0

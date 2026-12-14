@@ -9,6 +9,7 @@ fields:
     to: poll/config_id
     required: true
     restriction_mode: A
+    constant: true
   posts:
     type: number
     minimum: 1
