@@ -80,16 +80,16 @@ fields:
     restriction_mode: A
   saml_attr_mapping:
     type: JSON
-    restriction_mode: D
+    restriction_mode: F
   saml_metadata_idp:
     type: text
-    restriction_mode: D
+    restriction_mode: F
   saml_metadata_sp:
     type: text
-    restriction_mode: D
+    restriction_mode: F
   saml_private_key:
     type: text
-    restriction_mode: D
+    restriction_mode: F
   idm_identity_key:
     type: string
     restriction_mode: C
