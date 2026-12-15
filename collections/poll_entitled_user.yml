@@ -1,5 +1,5 @@
 unique_together:
-  - poll_id, meeting_user_id
+  - poll_id, meeting_user_id, original_user_id
 fields:
   id:
     type: number
@@ -27,9 +27,9 @@ fields:
     type: boolean
     required: true
     restriction_mode: A
-  original_meeting_user_id:
+  original_user_id:
     type: number
     restriction_mode: A
-  original_delegated_meeting_user_id:
+  original_delegated_user_id:
     type: number
     restriction_mode: A
