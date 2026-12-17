@@ -816,7 +816,12 @@ class Helper:
         )
 
     @staticmethod
-    def get_inline_default_constraint(table_name: str, fname: str, default: str) -> str:
+    def get_inline_default_constraint(
+        table_name: str, fname: str, raw_default: str, type_: str
+    ) -> str:
+        default = Helper.get_formatted_default_value(
+            table_name, fname, raw_default, type_
+        )
         return Helper.get_constraint_with_line_break(
             HelperGetNames.get_default_constraint_name(table_name, fname),
             f"DEFAULT {default}",
@@ -875,7 +880,7 @@ class Helper:
         return [field_name.strip() for field_name in fields.split(",")]
 
     @staticmethod
-    def get_varchar_max_length(fdata: dict[str, Any], type_: str) -> int:
+    def get_varchar_max_length(fdata: dict[str, Any]) -> int:
         if maxLength := fdata.get("maxLength"):
             return maxLength
         return 256
@@ -1365,22 +1370,40 @@ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_e
         )
 
     @staticmethod
+    def format_value(
+        table_name: str,
+        field_name: str,
+        plain_value: str | int | bool | float | list[str],
+        type_: str,
+        custom_error_message: str | None = None,
+    ) -> str:
+        if isinstance(plain_value, str) or type_ in ("string", "text", "timezone"):
+            return f"'{plain_value}'"
+        elif isinstance(plain_value, (int, bool, float)):
+            return str(plain_value)
+        elif isinstance(plain_value, list):
+            return '{"' + '", "'.join(plain_value) + '"}' if plain_value else "'{}'"
+        else:
+            error_message = (
+                custom_error_message
+                or f"{table_name}.{field_name}: type of '{plain_value}' is not supported value type"
+            )
+            raise Exception(error_message)
+
+    @staticmethod
     def get_formatted_default_value(
         table_name: str,
         field_name: str,
         default: str | int | bool | float | list[str],
         type_: str,
     ) -> str:
-        if isinstance(default, str) or type_ in ("string", "text", "timezone"):
-            return f"'{default}'"
-        elif isinstance(default, (int, bool, float)):
-            return str(default)
-        elif isinstance(default, list):
-            return '{"' + '", "'.join(default) + '"}' if default else "'{}'"
-        else:
-            raise Exception(
-                f"{table_name}.{field_name}: seems to be an invalid default value"
-            )
+        return Helper.format_value(
+            table_name,
+            field_name,
+            default,
+            type_,
+            f"{table_name}.{field_name}: seems to be an invalid default value",
+        )
 
     @staticmethod
     def get_type_definition(
@@ -1413,11 +1436,7 @@ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_e
                     }
                 )
             return pg_type.substitute(
-                {
-                    "maxLength": Helper.get_varchar_max_length(fdata, type_),
-                    "field_name": fname,
-                    "table_name": table_name,
-                }
+                {"maxLength": Helper.get_varchar_max_length(fdata)}
             )
         return pg_type
 
@@ -1450,11 +1469,8 @@ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_e
         if fdata.get("unique"):
             subst["unique"] = Helper.get_inline_unique_constraint(table_name, fname)
         if (default := fdata.get("default")) is not None:
-            default_value = Helper.get_formatted_default_value(
-                table_name, fname, default, type_
-            )
             subst["default"] = Helper.get_inline_default_constraint(
-                table_name, fname, default_value
+                table_name, fname, default, type_
             )
         if type_ == "timezone":
             subst["check_timezone"] = Helper.get_inline_timezone_constraint(
