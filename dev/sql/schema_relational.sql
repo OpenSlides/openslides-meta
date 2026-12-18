@@ -1,4 +1,3 @@
-
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
 -- MODELS_YML_CHECKSUM = '4656783150700f42c4c46ce72161aa6d'
@@ -8,11 +7,23 @@
 
 CREATE TYPE enum_languages AS ENUM ('en', 'de', 'it', 'es', 'ru', 'cs', 'fr');
 
-CREATE TYPE enum_ballot_paper_selection AS ENUM ('NUMBER_OF_DELEGATES', 'NUMBER_OF_ALL_PARTICIPANTS', 'CUSTOM_NUMBER');
+CREATE TYPE enum_ballot_paper_selection AS ENUM (
+    'NUMBER_OF_DELEGATES', 'NUMBER_OF_ALL_PARTICIPANTS', 'CUSTOM_NUMBER'
+);
 
 CREATE TYPE enum_poll_backends AS ENUM ('long', 'fast');
 
-CREATE TYPE enum_onehundred_percent_bases AS ENUM ('Y', 'YN', 'YNA', 'N', 'valid', 'cast', 'entitled', 'entitled_present', 'disabled');
+CREATE TYPE enum_onehundred_percent_bases AS ENUM (
+    'Y',
+    'YN',
+    'YNA',
+    'N',
+    'valid',
+    'cast',
+    'entitled',
+    'entitled_present',
+    'disabled'
+);
 
 CREATE TYPE enum_action_worker_state AS ENUM ('running', 'end', 'aborted');
 
@@ -24,61 +35,102 @@ CREATE TYPE enum_group_permissions AS ENUM ('agenda_item.can_manage', 'agenda_it
 
 CREATE TYPE enum_idm_mapping_os_field AS ENUM ('structure_level_ids', 'number', 'vote_weight', 'present', 'comment');
 
-CREATE TYPE enum_import_preview_name AS ENUM ('account', 'participant', 'topic', 'committee', 'motion');
+CREATE TYPE enum_import_preview_name AS ENUM (
+    'account', 'participant', 'topic', 'committee', 'motion'
+);
 
 CREATE TYPE enum_import_preview_state AS ENUM ('warning', 'error', 'done');
 
-CREATE TYPE enum_meeting_applause_type AS ENUM ('applause-type-bar', 'applause-type-particles');
+CREATE TYPE enum_meeting_applause_type AS ENUM (
+    'applause-type-bar', 'applause-type-particles'
+);
 
 CREATE TYPE enum_meeting_export_csv_encoding AS ENUM ('utf-8', 'iso-8859-15');
 
-CREATE TYPE enum_meeting_export_pdf_pagenumber_alignment AS ENUM ('left', 'right', 'center');
+CREATE TYPE enum_meeting_export_pdf_pagenumber_alignment AS ENUM (
+    'left', 'right', 'center'
+);
 
 CREATE TYPE enum_meeting_export_pdf_pagesize AS ENUM ('A4', 'A5');
 
 CREATE TYPE enum_meeting_agenda_numeral_system AS ENUM ('arabic', 'roman');
 
-CREATE TYPE enum_meeting_agenda_item_creation AS ENUM ('always', 'never', 'default_yes', 'default_no');
+CREATE TYPE enum_meeting_agenda_item_creation AS ENUM (
+    'always', 'never', 'default_yes', 'default_no'
+);
 
-CREATE TYPE enum_meeting_agenda_new_items_default_visibility AS ENUM ('common', 'internal', 'hidden');
+CREATE TYPE enum_meeting_agenda_new_items_default_visibility AS ENUM (
+    'common', 'internal', 'hidden'
+);
 
-CREATE TYPE enum_meeting_motions_default_line_numbering AS ENUM ('outside', 'inline', 'none');
+CREATE TYPE enum_meeting_motions_default_line_numbering AS ENUM (
+    'outside', 'inline', 'none'
+);
 
-CREATE TYPE enum_meeting_motions_recommendation_text_mode AS ENUM ('original', 'changed', 'diff', 'agreed');
+CREATE TYPE enum_meeting_motions_recommendation_text_mode AS ENUM (
+    'original', 'changed', 'diff', 'agreed'
+);
 
 CREATE TYPE enum_meeting_motions_default_sorting AS ENUM ('number', 'weight');
 
-CREATE TYPE enum_meeting_motions_number_type AS ENUM ('per_category', 'serially_numbered', 'manually');
+CREATE TYPE enum_meeting_motions_number_type AS ENUM (
+    'per_category', 'serially_numbered', 'manually'
+);
 
-CREATE TYPE enum_meeting_motions_amendments_text_mode AS ENUM ('freestyle', 'fulltext', 'paragraph');
+CREATE TYPE enum_meeting_motions_amendments_text_mode AS ENUM (
+    'freestyle', 'fulltext', 'paragraph'
+);
 
-CREATE TYPE enum_meeting_motion_poll_projection_name_order_first AS ENUM ('first_name', 'last_name');
+CREATE TYPE enum_meeting_motion_poll_projection_name_order_first AS ENUM (
+    'first_name', 'last_name'
+);
 
-CREATE TYPE enum_meeting_users_pdf_wlan_encryption AS ENUM ('', 'WEP', 'WPA', 'nopass');
+CREATE TYPE enum_meeting_users_pdf_wlan_encryption AS ENUM (
+    '', 'WEP', 'WPA', 'nopass'
+);
 
-CREATE TYPE enum_motion_change_recommendation_type AS ENUM ('replacement', 'insertion', 'deletion', 'other');
+CREATE TYPE enum_motion_change_recommendation_type AS ENUM (
+    'replacement', 'insertion', 'deletion', 'other'
+);
 
-CREATE TYPE enum_motion_state_css_class AS ENUM ('grey', 'red', 'green', 'lightblue', 'yellow');
+CREATE TYPE enum_motion_state_css_class AS ENUM (
+    'grey', 'red', 'green', 'lightblue', 'yellow'
+);
 
-CREATE TYPE enum_motion_state_restrictions AS ENUM ('motion.can_see_internal', 'motion.can_manage_metadata', 'motion.can_manage', 'is_submitter');
+CREATE TYPE enum_motion_state_restrictions AS ENUM (
+    'motion.can_see_internal',
+    'motion.can_manage_metadata',
+    'motion.can_manage',
+    'is_submitter'
+);
 
-CREATE TYPE enum_motion_state_merge_amendment_into_final AS ENUM ('do_not_merge', 'undefined', 'do_merge');
+CREATE TYPE enum_motion_state_merge_amendment_into_final AS ENUM (
+    'do_not_merge', 'undefined', 'do_merge'
+);
 
-CREATE TYPE enum_poll_type AS ENUM ('analog', 'named', 'pseudoanonymous', 'cryptographic');
+CREATE TYPE enum_poll_type AS ENUM (
+    'analog', 'named', 'pseudoanonymous', 'cryptographic'
+);
 
 CREATE TYPE enum_poll_pollmethod AS ENUM ('Y', 'YN', 'YNA', 'N');
 
-CREATE TYPE enum_poll_state AS ENUM ('created', 'started', 'finished', 'published');
+CREATE TYPE enum_poll_state AS ENUM (
+    'created', 'started', 'finished', 'published'
+);
 
-CREATE TYPE enum_speaker_speech_state AS ENUM ('contribution', 'pro', 'contra', 'intervention', 'interposed_question');
+CREATE TYPE enum_speaker_speech_state AS ENUM (
+    'contribution', 'pro', 'contra', 'intervention', 'interposed_question'
+);
 
-CREATE TYPE enum_user_organization_management_level AS ENUM ('superadmin', 'can_manage_organization', 'can_manage_users');
-
+CREATE TYPE enum_user_organization_management_level AS ENUM (
+    'superadmin', 'can_manage_organization', 'can_manage_users'
+);
 
 
 -- Function and meta table definitions
 
-CREATE EXTENSION hstore;  -- included in standard postgres-installations, check for alpine
+-- included in standard postgres-installations, check for alpine
+CREATE EXTENSION hstore;
 
 CREATE FUNCTION generate_sequence()
 RETURNS trigger
@@ -122,24 +174,24 @@ CREATE TABLE os_notify_log_t (
     id integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     operation varchar(32),
     fqid varchar(256) NOT NULL,
-    updated_fields varchar(63)[],
+    updated_fields varchar(63) [],
     xact_id xid8,
     timestamp timestamptz,
-    CONSTRAINT unique_fqid_xact_id_operation UNIQUE (operation,fqid,xact_id)
+    CONSTRAINT unique_fqid_xact_id_operation UNIQUE (operation, fqid, xact_id)
 );
 
 CREATE TABLE version (
-    migration_index INTEGER PRIMARY KEY,
-    migration_state TEXT,
-    replace_tables JSONB
+    migration_index integer PRIMARY KEY,
+    migration_state text,
+    replace_tables jsonb
 );
 
 -- Log functions
 
 CREATE OR REPLACE PROCEDURE log_field_change(
-    operation_var TEXT,
-    fqid_var TEXT,
-    fields TEXT[]
+    operation_var text,
+    fqid_var text,
+    fields text []
 ) AS
 $log_field_change$
 BEGIN
@@ -400,7 +452,7 @@ $log_modified_calculated_id_array_field_trigger$ LANGUAGE plpgsql;
 
 -- Validation triggers
 
-CREATE OR REPLACE FUNCTION is_timezone( tz TEXT ) RETURNS BOOLEAN as $$
+CREATE OR REPLACE FUNCTION is_timezone(tz text) RETURNS boolean AS $$
 DECLARE
     is_valid BOOLEAN;
 BEGIN
@@ -411,7 +463,7 @@ BEGIN
     SELECT EXISTS (SELECT 1 FROM pg_timezone_names WHERE name=tz) INTO is_valid;
     RETURN is_valid;
 END;
-$$ language plpgsql STABLE;
+$$ LANGUAGE plpgsql STABLE;
 
 CREATE FUNCTION check_unique_ids_pair()
 RETURNS trigger
@@ -457,7 +509,16 @@ BEGIN
 END;
 $constant_field_trigger$ LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION raise_equality_exception_conditionally(check_column TEXT, ref_column TEXT, own_collection TEXT, own_id INTEGER, own_equal_val TEXT, foreign_collection TEXT, foreign_id INTEGER, foreign_equal_val TEXT)
+CREATE OR REPLACE FUNCTION raise_equality_exception_conditionally(
+    check_column text,
+    ref_column text,
+    own_collection text,
+    own_id integer,
+    own_equal_val text,
+    foreign_collection text,
+    foreign_id integer,
+    foreign_equal_val text
+)
 RETURNS void AS $equality_exception$
 DECLARE
     own_fqid TEXT;
@@ -784,7 +845,7 @@ BEGIN
     END IF;
     RETURN NULL;  -- returning NULL because AFTER TRIGGER return value is ignored
 END;
-$not_null_trigger$ language plpgsql;
+$not_null_trigger$ LANGUAGE plpgsql;
 
 CREATE FUNCTION check_not_null_for_1_n() RETURNS trigger AS $not_null_trigger$
 -- Parameters required for all operation types
@@ -835,7 +896,7 @@ BEGIN
     END IF;
     RETURN NULL;  -- returning NULL because AFTER TRIGGER return value is ignored
 END;
-$not_null_trigger$ language plpgsql;
+$not_null_trigger$ LANGUAGE plpgsql;
 
 CREATE FUNCTION check_not_null_for_n_m() RETURNS trigger AS $not_null_trigger$
 -- Parameters required for both INSERT and DELETE operations
@@ -897,7 +958,7 @@ BEGIN
     END IF;
     RETURN NULL;  -- returning NULL because AFTER TRIGGER return value is ignored
 END;
-$not_null_trigger$ language plpgsql;
+$not_null_trigger$ LANGUAGE plpgsql;
 
 
 -- Table definitions
@@ -918,8 +979,7 @@ CREATE TABLE action_worker_t (
 );
 
 
-
-comment on column action_worker_t.user_id is 'Id of the calling user. If the action is called via internal route, the value will be -1.';
+COMMENT ON COLUMN action_worker_t.user_id IS 'Id of the calling user. If the action is called via internal route, the value will be -1.';
 
 
 CREATE TABLE agenda_item_t (
@@ -957,11 +1017,10 @@ CREATE TABLE agenda_item_t (
 );
 
 
-
-comment on column agenda_item_t.duration is 'Given in seconds';
-comment on column agenda_item_t.is_internal is 'Calculated by the server';
-comment on column agenda_item_t.is_hidden is 'Calculated by the server';
-comment on column agenda_item_t.level is 'Calculated by the server';
+COMMENT ON COLUMN agenda_item_t.duration IS 'Given in seconds';
+COMMENT ON COLUMN agenda_item_t.is_internal IS 'Calculated by the server';
+COMMENT ON COLUMN agenda_item_t.is_hidden IS 'Calculated by the server';
+COMMENT ON COLUMN agenda_item_t.level IS 'Calculated by the server';
 
 
 CREATE TABLE assignment_t (
@@ -984,8 +1043,7 @@ CREATE TABLE assignment_t (
 );
 
 
-
-comment on column assignment_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN assignment_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 
 CREATE TABLE assignment_candidate_t (
@@ -1000,8 +1058,6 @@ CREATE TABLE assignment_candidate_t (
 );
 
 
-
-
 CREATE TABLE chat_group_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     name varchar(256)
@@ -1012,8 +1068,6 @@ CREATE TABLE chat_group_t (
         CONSTRAINT required_chat_group_meeting_id NOT NULL,
     CONSTRAINT unique_chat_group_meeting_id_name UNIQUE (meeting_id, name) DEFERRABLE
 );
-
-
 
 
 CREATE TABLE chat_message_t (
@@ -1028,8 +1082,6 @@ CREATE TABLE chat_message_t (
     meeting_id integer
         CONSTRAINT required_chat_message_meeting_id NOT NULL
 );
-
-
 
 
 CREATE TABLE committee_t (
@@ -1064,14 +1116,12 @@ CREATE TABLE gender_t (
 );
 
 
-
-
 CREATE TABLE group_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     external_id varchar(256),
     name varchar(256)
         CONSTRAINT required_group_name NOT NULL,
-    permissions enum_group_permissions[],
+    permissions enum_group_permissions [],
     weight integer,
     used_as_motion_poll_default_id integer,
     used_as_assignment_poll_default_id integer,
@@ -1083,26 +1133,41 @@ CREATE TABLE group_t (
 );
 
 
-
-
 CREATE TABLE history_entry_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
-    entries text[],
+    entries text [],
     original_model_id varchar(256),
     model_id varchar(100),
     model_id_user_id integer
-        CONSTRAINT generated_always_as_history_entry_model_id_user_id GENERATED ALWAYS AS (CASE WHEN split_part(model_id, '/', 1) = 'user' THEN cast(split_part(model_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_history_entry_model_id_user_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(model_id, '/', 1) = 'user'
+                    THEN cast(split_part(model_id, '/', 2) AS integer)
+            END
+        ) STORED,
     model_id_motion_id integer
-        CONSTRAINT generated_always_as_history_entry_model_id_motion_id GENERATED ALWAYS AS (CASE WHEN split_part(model_id, '/', 1) = 'motion' THEN cast(split_part(model_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_history_entry_model_id_motion_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(model_id, '/', 1) = 'motion'
+                    THEN cast(split_part(model_id, '/', 2) AS integer)
+            END
+        ) STORED,
     model_id_assignment_id integer
-        CONSTRAINT generated_always_as_history_entry_model_id_assignment_id GENERATED ALWAYS AS (CASE WHEN split_part(model_id, '/', 1) = 'assignment' THEN cast(split_part(model_id, '/', 2) AS INTEGER) ELSE null END) STORED,
-    CONSTRAINT valid_history_entry_model_id_part1 CHECK (split_part(model_id, '/', 1) IN ('user','motion','assignment')),
+        CONSTRAINT generated_always_as_history_entry_model_id_assignment_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(model_id, '/', 1) = 'assignment'
+                    THEN cast(split_part(model_id, '/', 2) AS integer)
+            END
+        ) STORED,
+    CONSTRAINT valid_history_entry_model_id_part1
+        CHECK (split_part(model_id, '/', 1) IN ('user', 'motion', 'assignment')),
     position_id integer
         CONSTRAINT required_history_entry_position_id NOT NULL,
     meeting_id integer
 );
-
-
 
 
 CREATE TABLE history_position_t (
@@ -1173,8 +1238,6 @@ CREATE TABLE import_preview_t (
 );
 
 
-
-
 CREATE TABLE list_of_speakers_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     closed boolean
@@ -1206,8 +1269,7 @@ CREATE TABLE list_of_speakers_t (
 );
 
 
-
-comment on column list_of_speakers_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN list_of_speakers_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 
 CREATE TABLE mediafile_t (
@@ -1227,7 +1289,13 @@ CREATE TABLE mediafile_t (
     owner_id varchar(100)
         CONSTRAINT required_mediafile_owner_id NOT NULL,
     owner_id_meeting_id integer
-        CONSTRAINT generated_always_as_mediafile_owner_id_meeting_id GENERATED ALWAYS AS (CASE WHEN split_part(owner_id, '/', 1) = 'meeting' THEN cast(split_part(owner_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_mediafile_owner_id_meeting_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(owner_id, '/', 1) = 'meeting'
+                    THEN cast(split_part(owner_id, '/', 2) AS integer)
+            END
+        ) STORED,
     owner_id_organization_id integer
         CONSTRAINT generated_always_as_mediafile_owner_id_organization_id GENERATED ALWAYS AS (CASE WHEN split_part(owner_id, '/', 1) = 'organization' THEN cast(split_part(owner_id, '/', 2) AS INTEGER) ELSE null END) STORED,
     CONSTRAINT valid_mediafile_owner_id_part1 CHECK (split_part(owner_id, '/', 1) IN ('meeting','organization')),
@@ -1235,10 +1303,9 @@ CREATE TABLE mediafile_t (
 );
 
 
-
-comment on column mediafile_t.title is 'Title and parent_id must be unique.';
-comment on column mediafile_t.filesize is 'In bytes, not the human readable format anymore.';
-comment on column mediafile_t.filename is 'The uploaded filename. Will be used for downloading. Only writeable on create.';
+COMMENT ON COLUMN mediafile_t.title IS 'Title and parent_id must be unique.';
+COMMENT ON COLUMN mediafile_t.filesize IS 'In bytes, not the human readable format anymore.';
+COMMENT ON COLUMN mediafile_t.filename IS 'The uploaded filename. Will be used for downloading. Only writeable on create.';
 
 
 CREATE TABLE meeting_t (
@@ -1296,13 +1363,19 @@ CREATE TABLE meeting_t (
     applause_show_level boolean
         CONSTRAINT default_meeting_applause_show_level DEFAULT False,
     applause_min_amount integer
-        CONSTRAINT minimum_meeting_applause_min_amount CHECK (applause_min_amount >= 0)
+        CONSTRAINT minimum_meeting_applause_min_amount CHECK (
+            applause_min_amount >= 0
+        )
         CONSTRAINT default_meeting_applause_min_amount DEFAULT 1,
     applause_max_amount integer
-        CONSTRAINT minimum_meeting_applause_max_amount CHECK (applause_max_amount >= 0)
+        CONSTRAINT minimum_meeting_applause_max_amount CHECK (
+            applause_max_amount >= 0
+        )
         CONSTRAINT default_meeting_applause_max_amount DEFAULT 0,
     applause_timeout integer
-        CONSTRAINT minimum_meeting_applause_timeout CHECK (applause_timeout >= 0)
+        CONSTRAINT minimum_meeting_applause_timeout CHECK (
+            applause_timeout >= 0
+        )
         CONSTRAINT default_meeting_applause_timeout DEFAULT 5,
     applause_particle_image_url varchar(256),
     projector_countdown_default_time integer
@@ -1310,7 +1383,9 @@ CREATE TABLE meeting_t (
         CONSTRAINT default_meeting_projector_countdown_default_time DEFAULT 60,
     projector_countdown_warning_time integer
         CONSTRAINT required_meeting_projector_countdown_warning_time NOT NULL
-        CONSTRAINT minimum_meeting_projector_countdown_warning_time CHECK (projector_countdown_warning_time >= 0)
+        CONSTRAINT minimum_meeting_projector_countdown_warning_time CHECK (
+            projector_countdown_warning_time >= 0
+        )
         CONSTRAINT default_meeting_projector_countdown_warning_time DEFAULT 0,
     export_csv_encoding enum_meeting_export_csv_encoding
         CONSTRAINT default_meeting_export_csv_encoding DEFAULT 'utf-8',
@@ -1319,23 +1394,37 @@ CREATE TABLE meeting_t (
     export_pdf_pagenumber_alignment enum_meeting_export_pdf_pagenumber_alignment
         CONSTRAINT default_meeting_export_pdf_pagenumber_alignment DEFAULT 'center',
     export_pdf_fontsize integer
-        CONSTRAINT minimum_meeting_export_pdf_fontsize CHECK (export_pdf_fontsize >= 10)
-        CONSTRAINT maximum_meeting_export_pdf_fontsize CHECK (export_pdf_fontsize <= 12)
+        CONSTRAINT minimum_meeting_export_pdf_fontsize CHECK (
+            export_pdf_fontsize >= 10
+        )
+        CONSTRAINT maximum_meeting_export_pdf_fontsize CHECK (
+            export_pdf_fontsize <= 12
+        )
         CONSTRAINT default_meeting_export_pdf_fontsize DEFAULT 10,
     export_pdf_line_height double precision
-        CONSTRAINT minimum_meeting_export_pdf_line_height CHECK (export_pdf_line_height >= 1.0)
+        CONSTRAINT minimum_meeting_export_pdf_line_height CHECK (
+            export_pdf_line_height >= 1.0
+        )
         CONSTRAINT default_meeting_export_pdf_line_height DEFAULT 1.25,
     export_pdf_page_margin_left integer
-        CONSTRAINT minimum_meeting_export_pdf_page_margin_left CHECK (export_pdf_page_margin_left >= 0)
+        CONSTRAINT minimum_meeting_export_pdf_page_margin_left CHECK (
+            export_pdf_page_margin_left >= 0
+        )
         CONSTRAINT default_meeting_export_pdf_page_margin_left DEFAULT 20,
     export_pdf_page_margin_top integer
-        CONSTRAINT minimum_meeting_export_pdf_page_margin_top CHECK (export_pdf_page_margin_top >= 0)
+        CONSTRAINT minimum_meeting_export_pdf_page_margin_top CHECK (
+            export_pdf_page_margin_top >= 0
+        )
         CONSTRAINT default_meeting_export_pdf_page_margin_top DEFAULT 25,
     export_pdf_page_margin_right integer
-        CONSTRAINT minimum_meeting_export_pdf_page_margin_right CHECK (export_pdf_page_margin_right >= 0)
+        CONSTRAINT minimum_meeting_export_pdf_page_margin_right CHECK (
+            export_pdf_page_margin_right >= 0
+        )
         CONSTRAINT default_meeting_export_pdf_page_margin_right DEFAULT 20,
     export_pdf_page_margin_bottom integer
-        CONSTRAINT minimum_meeting_export_pdf_page_margin_bottom CHECK (export_pdf_page_margin_bottom >= 0)
+        CONSTRAINT minimum_meeting_export_pdf_page_margin_bottom CHECK (
+            export_pdf_page_margin_bottom >= 0
+        )
         CONSTRAINT default_meeting_export_pdf_page_margin_bottom DEFAULT 20,
     export_pdf_pagesize enum_meeting_export_pdf_pagesize
         CONSTRAINT default_meeting_export_pdf_pagesize DEFAULT 'A4',
@@ -1355,10 +1444,14 @@ CREATE TABLE meeting_t (
     agenda_show_topic_navigation_on_detail_view boolean
         CONSTRAINT default_meeting_agenda_show_topic_navigation_on_detail_view DEFAULT False,
     list_of_speakers_amount_last_on_projector integer
-        CONSTRAINT minimum_meeting_list_of_speakers_amount_last_on_projector CHECK (list_of_speakers_amount_last_on_projector >= -1)
+        CONSTRAINT minimum_meeting_list_of_speakers_amount_last_on_projector CHECK (
+            list_of_speakers_amount_last_on_projector >= -1
+        )
         CONSTRAINT default_meeting_list_of_speakers_amount_last_on_projector DEFAULT 0,
     list_of_speakers_amount_next_on_projector integer
-        CONSTRAINT minimum_meeting_list_of_speakers_amount_next_on_projector CHECK (list_of_speakers_amount_next_on_projector >= -1)
+        CONSTRAINT minimum_meeting_list_of_speakers_amount_next_on_projector CHECK (
+            list_of_speakers_amount_next_on_projector >= -1
+        )
         CONSTRAINT default_meeting_list_of_speakers_amount_next_on_projector DEFAULT -1,
     list_of_speakers_couple_countdown boolean
         CONSTRAINT default_meeting_list_of_speakers_couple_countdown DEFAULT True,
@@ -1389,7 +1482,9 @@ CREATE TABLE meeting_t (
     list_of_speakers_initially_closed boolean
         CONSTRAINT default_meeting_list_of_speakers_initially_closed DEFAULT False,
     list_of_speakers_default_structure_level_time integer
-        CONSTRAINT minimum_meeting_list_of_speakers_default_structure_level_time CHECK (list_of_speakers_default_structure_level_time >= 0),
+        CONSTRAINT minimum_meeting_list_of_speakers_default_structure_level_time CHECK (
+            list_of_speakers_default_structure_level_time >= 0
+        ),
     list_of_speakers_enable_interposed_question boolean,
     list_of_speakers_intervention_time integer,
     motions_default_workflow_id integer
@@ -1403,7 +1498,9 @@ CREATE TABLE meeting_t (
     motions_default_line_numbering enum_meeting_motions_default_line_numbering
         CONSTRAINT default_meeting_motions_default_line_numbering DEFAULT 'outside',
     motions_line_length integer
-        CONSTRAINT minimum_meeting_motions_line_length CHECK (motions_line_length >= 40)
+        CONSTRAINT minimum_meeting_motions_line_length CHECK (
+            motions_line_length >= 40
+        )
         CONSTRAINT default_meeting_motions_line_length DEFAULT 85,
     motions_reason_required boolean
         CONSTRAINT default_meeting_motions_reason_required DEFAULT False,
@@ -1428,7 +1525,9 @@ CREATE TABLE meeting_t (
     motions_create_enable_additional_submitter_text boolean,
     motions_recommendations_by varchar(256),
     motions_block_slide_columns integer
-        CONSTRAINT minimum_meeting_motions_block_slide_columns CHECK (motions_block_slide_columns >= 1),
+        CONSTRAINT minimum_meeting_motions_block_slide_columns CHECK (
+            motions_block_slide_columns >= 1
+        ),
     motions_recommendation_text_mode enum_meeting_motions_recommendation_text_mode
         CONSTRAINT default_meeting_motions_recommendation_text_mode DEFAULT 'diff',
     motions_default_sorting enum_meeting_motions_default_sorting
@@ -1452,7 +1551,9 @@ CREATE TABLE meeting_t (
     motions_amendments_multiple_paragraphs boolean
         CONSTRAINT default_meeting_motions_amendments_multiple_paragraphs DEFAULT True,
     motions_supporters_min_amount integer
-        CONSTRAINT minimum_meeting_motions_supporters_min_amount CHECK (motions_supporters_min_amount >= 0)
+        CONSTRAINT minimum_meeting_motions_supporters_min_amount CHECK (
+            motions_supporters_min_amount >= 0
+        )
         CONSTRAINT default_meeting_motions_supporters_min_amount DEFAULT 0,
     motions_enable_editor boolean,
     motions_enable_working_group_speaker boolean,
@@ -1607,12 +1708,11 @@ This email was generated automatically.',
 );
 
 
-
-comment on column meeting_t.is_active_in_organization_id is 'Backrelation and boolean flag at once';
-comment on column meeting_t.is_archived_in_organization_id is 'Backrelation and boolean flag at once';
-comment on column meeting_t.list_of_speakers_default_structure_level_time is '0 disables structure level countdowns.';
-comment on column meeting_t.list_of_speakers_intervention_time is '0 disables intervention speakers.';
-comment on column meeting_t.poll_default_live_voting_enabled is 'Defines default "poll.live_voting_enabled" option suggested to user. Is not used in the validations.';
+COMMENT ON COLUMN meeting_t.is_active_in_organization_id IS 'Backrelation and boolean flag at once';
+COMMENT ON COLUMN meeting_t.is_archived_in_organization_id IS 'Backrelation and boolean flag at once';
+COMMENT ON COLUMN meeting_t.list_of_speakers_default_structure_level_time IS '0 disables structure level countdowns.';
+COMMENT ON COLUMN meeting_t.list_of_speakers_intervention_time IS '0 disables intervention speakers.';
+COMMENT ON COLUMN meeting_t.poll_default_live_voting_enabled IS 'Defines default "poll.live_voting_enabled" option suggested to user. Is not used in the validations.';
 
 
 CREATE TABLE meeting_mediafile_t (
@@ -1627,8 +1727,7 @@ CREATE TABLE meeting_mediafile_t (
 );
 
 
-
-comment on column meeting_mediafile_t.is_public is 'Calculated in actions. Used to discern whether the (meeting-)mediafile can be seen by everyone, because, in the case of inherited_access_group_ids == [], it would otherwise not be clear. inherited_access_group_ids == [] can have two causes: cancelling access groups (=> is_public := false) or no access groups at all (=> is_public := true)';
+COMMENT ON COLUMN meeting_mediafile_t.is_public IS 'Calculated in actions. Used to discern whether the (meeting-)mediafile can be seen by everyone, because, in the case of inherited_access_group_ids == [], it would otherwise not be clear. inherited_access_group_ids == [] can have two causes: cancelling access groups (=> is_public := false) or no access groups at all (=> is_public := true)';
 
 
 CREATE TABLE meeting_user_t (
@@ -1636,8 +1735,10 @@ CREATE TABLE meeting_user_t (
     comment text,
     number varchar(256),
     about_me text,
-    vote_weight decimal(16,6)
-        CONSTRAINT minimum_meeting_user_vote_weight CHECK (vote_weight >= 0.000001),
+    vote_weight decimal(16, 6)
+        CONSTRAINT minimum_meeting_user_vote_weight CHECK (
+            vote_weight >= 0.000001
+        ),
     locked_out boolean,
     user_id integer
         CONSTRAINT required_meeting_user_user_id NOT NULL,
@@ -1646,8 +1747,6 @@ CREATE TABLE meeting_user_t (
     vote_delegated_to_id integer,
     CONSTRAINT unique_meeting_user_meeting_id_user_id UNIQUE (meeting_id, user_id) DEFERRABLE
 );
-
-
 
 
 CREATE TABLE motion_t (
@@ -1675,7 +1774,9 @@ CREATE TABLE motion_t (
     last_modified timestamptz,
     workflow_timestamp timestamptz,
     start_line_number integer
-        CONSTRAINT minimum_motion_start_line_number CHECK (start_line_number >= 1)
+        CONSTRAINT minimum_motion_start_line_number CHECK (
+            start_line_number >= 1
+        )
         CONSTRAINT default_motion_start_line_number DEFAULT 1,
     forwarded timestamptz,
     additional_submitter varchar(256),
@@ -1695,10 +1796,9 @@ CREATE TABLE motion_t (
 );
 
 
-
-comment on column motion_t.number_value is 'The number value of this motion. This number is auto-generated and read-only.';
-comment on column motion_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
-comment on column motion_t.marked_forwarded is 'Forwarded amendments can be marked as such. This is just optional, however. Forwarded amendments can also have this field set to false.';
+COMMENT ON COLUMN motion_t.number_value IS 'The number value of this motion. This number is auto-generated and read-only.';
+COMMENT ON COLUMN motion_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN motion_t.marked_forwarded IS 'Forwarded amendments can be marked as such. This is just optional, however. Forwarded amendments can also have this field set to false.';
 
 
 CREATE TABLE motion_block_t (
@@ -1714,8 +1814,7 @@ CREATE TABLE motion_block_t (
 );
 
 
-
-comment on column motion_block_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN motion_block_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 
 CREATE TABLE motion_category_t (
@@ -1735,9 +1834,8 @@ CREATE TABLE motion_category_t (
 );
 
 
-
-comment on column motion_category_t.level is 'Calculated field.';
-comment on column motion_category_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN motion_category_t.level IS 'Calculated field.';
+COMMENT ON COLUMN motion_category_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 
 CREATE TABLE motion_change_recommendation_t (
@@ -1751,10 +1849,14 @@ CREATE TABLE motion_change_recommendation_t (
     other_description varchar(256),
     line_from integer
         CONSTRAINT required_motion_change_recommendation_line_from NOT NULL
-        CONSTRAINT minimum_motion_change_recommendation_line_from CHECK (line_from >= 0),
+        CONSTRAINT minimum_motion_change_recommendation_line_from CHECK (
+            line_from >= 0
+        ),
     line_to integer
         CONSTRAINT required_motion_change_recommendation_line_to NOT NULL
-        CONSTRAINT minimum_motion_change_recommendation_line_to CHECK (line_to >= 0),
+        CONSTRAINT minimum_motion_change_recommendation_line_to CHECK (
+            line_to >= 0
+        ),
     text text,
     creation_time timestamptz,
     motion_id integer
@@ -1762,8 +1864,6 @@ CREATE TABLE motion_change_recommendation_t (
     meeting_id integer
         CONSTRAINT required_motion_change_recommendation_meeting_id NOT NULL
 );
-
-
 
 
 CREATE TABLE motion_comment_t (
@@ -1778,8 +1878,6 @@ CREATE TABLE motion_comment_t (
         CONSTRAINT required_motion_comment_meeting_id NOT NULL,
     CONSTRAINT unique_motion_comment_motion_id_section_id UNIQUE (motion_id, section_id) DEFERRABLE
 );
-
-
 
 
 CREATE TABLE motion_comment_section_t (
@@ -1797,8 +1895,7 @@ CREATE TABLE motion_comment_section_t (
 );
 
 
-
-comment on column motion_comment_section_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN motion_comment_section_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 
 CREATE TABLE motion_editor_t (
@@ -1813,8 +1910,6 @@ CREATE TABLE motion_editor_t (
 );
 
 
-
-
 CREATE TABLE motion_state_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     name varchar(256)
@@ -1826,7 +1921,7 @@ CREATE TABLE motion_state_t (
     css_class enum_motion_state_css_class
         CONSTRAINT required_motion_state_css_class NOT NULL
         CONSTRAINT default_motion_state_css_class DEFAULT 'lightblue',
-    restrictions enum_motion_state_restrictions[]
+    restrictions enum_motion_state_restrictions []
         CONSTRAINT default_motion_state_restrictions DEFAULT '{}',
     allow_support boolean
         CONSTRAINT default_motion_state_allow_support DEFAULT False,
@@ -1857,8 +1952,6 @@ CREATE TABLE motion_state_t (
 );
 
 
-
-
 CREATE TABLE motion_submitter_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     weight integer,
@@ -1871,8 +1964,6 @@ CREATE TABLE motion_submitter_t (
 );
 
 
-
-
 CREATE TABLE motion_supporter_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     meeting_user_id integer,
@@ -1882,8 +1973,6 @@ CREATE TABLE motion_supporter_t (
         CONSTRAINT required_motion_supporter_meeting_id NOT NULL,
     CONSTRAINT unique_motion_supporter_meeting_user_id_motion_id UNIQUE (meeting_user_id, motion_id) DEFERRABLE
 );
-
-
 
 
 CREATE TABLE motion_workflow_t (
@@ -1901,8 +1990,7 @@ CREATE TABLE motion_workflow_t (
 );
 
 
-
-comment on column motion_workflow_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN motion_workflow_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 
 CREATE TABLE motion_working_group_speaker_t (
@@ -1917,22 +2005,32 @@ CREATE TABLE motion_working_group_speaker_t (
 );
 
 
-
-
 CREATE TABLE option_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     weight integer
         CONSTRAINT default_option_weight DEFAULT 10000,
     text text,
-    yes decimal(16,6),
-    no decimal(16,6),
-    abstain decimal(16,6),
+    yes decimal(16, 6),
+    no decimal(16, 6),
+    abstain decimal(16, 6),
     poll_id integer,
     content_object_id varchar(100),
     content_object_id_motion_id integer
-        CONSTRAINT generated_always_as_option_content_object_id_motion_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'motion' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_option_content_object_id_motion_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'motion'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_user_id integer
-        CONSTRAINT generated_always_as_option_content_object_id_user_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'user' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_option_content_object_id_user_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'user'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_poll_candidate_list_id integer
         CONSTRAINT unique_option_content_object_id_poll_candidate_list_id UNIQUE DEFERRABLE
         CONSTRAINT generated_always_as_option_content_object_id_poll_candidd7449d9 GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'poll_candidate_list' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
@@ -1941,8 +2039,6 @@ CREATE TABLE option_t (
         CONSTRAINT required_option_meeting_id NOT NULL,
     CONSTRAINT unique_option_content_object_id_poll_id UNIQUE (content_object_id, poll_id) DEFERRABLE
 );
-
-
 
 
 CREATE TABLE organization_t (
@@ -1958,15 +2054,21 @@ CREATE TABLE organization_t (
     enable_electronic_voting boolean,
     enable_chat boolean,
     limit_of_meetings integer
-        CONSTRAINT minimum_organization_limit_of_meetings CHECK (limit_of_meetings >= 0)
+        CONSTRAINT minimum_organization_limit_of_meetings CHECK (
+            limit_of_meetings >= 0
+        )
         CONSTRAINT default_organization_limit_of_meetings DEFAULT 0,
     limit_of_users integer
-        CONSTRAINT minimum_organization_limit_of_users CHECK (limit_of_users >= 0)
+        CONSTRAINT minimum_organization_limit_of_users CHECK (
+            limit_of_users >= 0
+        )
         CONSTRAINT default_organization_limit_of_users DEFAULT 0,
     default_language enum_languages
         CONSTRAINT default_organization_default_language DEFAULT 'en',
     time_zone text
-        CONSTRAINT timezone_organization_time_zone CHECK (is_timezone(time_zone)),
+        CONSTRAINT timezone_organization_time_zone CHECK (
+            is_timezone(time_zone)
+        ),
     require_duplicate_from boolean,
     enable_anonymous boolean,
     restrict_editing_same_level_committee_admins boolean,
@@ -2017,14 +2119,14 @@ CREATE TABLE organization_tag_t (
     name varchar(256)
         CONSTRAINT required_organization_tag_name NOT NULL,
     color varchar(7)
-        CONSTRAINT color_organization_tag_color CHECK (color is null or color ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_organization_tag_color CHECK (
+            color IS Null OR color ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT required_organization_tag_color NOT NULL,
     organization_id integer
         CONSTRAINT required_organization_tag_organization_id NOT NULL
         CONSTRAINT default_organization_tag_organization_id DEFAULT 1
 );
-
-
 
 
 CREATE TABLE personal_note_t (
@@ -2036,14 +2138,19 @@ CREATE TABLE personal_note_t (
     content_object_id varchar(100)
         CONSTRAINT required_personal_note_content_object_id NOT NULL,
     content_object_id_motion_id integer
-        CONSTRAINT generated_always_as_personal_note_content_object_id_motion_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'motion' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
-    CONSTRAINT valid_personal_note_content_object_id_part1 CHECK (split_part(content_object_id, '/', 1) IN ('motion')),
+        CONSTRAINT generated_always_as_personal_note_content_object_id_motion_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'motion'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
+    CONSTRAINT valid_personal_note_content_object_id_part1
+        CHECK (split_part(content_object_id, '/', 1) IN ('motion')),
     meeting_id integer
         CONSTRAINT required_personal_note_meeting_id NOT NULL,
     CONSTRAINT unique_personal_note_meeting_user_id_content_object_id UNIQUE (meeting_user_id, content_object_id) DEFERRABLE
 );
-
-
 
 
 CREATE TABLE point_of_order_category_t (
@@ -2055,8 +2162,6 @@ CREATE TABLE point_of_order_category_t (
     meeting_id integer
         CONSTRAINT required_point_of_order_category_meeting_id NOT NULL
 );
-
-
 
 
 CREATE TABLE poll_t (
@@ -2081,7 +2186,9 @@ CREATE TABLE poll_t (
         CONSTRAINT minimum_poll_max_votes_amount CHECK (max_votes_amount >= 1)
         CONSTRAINT default_poll_max_votes_amount DEFAULT 1,
     max_votes_per_option integer
-        CONSTRAINT minimum_poll_max_votes_per_option CHECK (max_votes_per_option >= 1)
+        CONSTRAINT minimum_poll_max_votes_per_option CHECK (
+            max_votes_per_option >= 1
+        )
         CONSTRAINT default_poll_max_votes_per_option DEFAULT 1,
     global_yes boolean
         CONSTRAINT default_poll_global_yes DEFAULT False,
@@ -2092,9 +2199,9 @@ CREATE TABLE poll_t (
     onehundred_percent_base enum_onehundred_percent_bases
         CONSTRAINT required_poll_onehundred_percent_base NOT NULL
         CONSTRAINT default_poll_onehundred_percent_base DEFAULT 'disabled',
-    votesvalid decimal(16,6),
-    votesinvalid decimal(16,6),
-    votescast decimal(16,6),
+    votesvalid decimal(16, 6),
+    votesinvalid decimal(16, 6),
+    votescast decimal(16, 6),
     entitled_users_at_stop jsonb,
     live_voting_enabled boolean
         CONSTRAINT default_poll_live_voting_enabled DEFAULT False,
@@ -2104,12 +2211,31 @@ CREATE TABLE poll_t (
     content_object_id varchar(100)
         CONSTRAINT required_poll_content_object_id NOT NULL,
     content_object_id_motion_id integer
-        CONSTRAINT generated_always_as_poll_content_object_id_motion_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'motion' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_poll_content_object_id_motion_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'motion'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_assignment_id integer
-        CONSTRAINT generated_always_as_poll_content_object_id_assignment_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'assignment' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_poll_content_object_id_assignment_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'assignment'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_topic_id integer
-        CONSTRAINT generated_always_as_poll_content_object_id_topic_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'topic' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
-    CONSTRAINT valid_poll_content_object_id_part1 CHECK (split_part(content_object_id, '/', 1) IN ('motion','assignment','topic')),
+        CONSTRAINT generated_always_as_poll_content_object_id_topic_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'topic'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
+    CONSTRAINT valid_poll_content_object_id_part1
+        CHECK (split_part(content_object_id, '/', 1) IN ('motion', 'assignment', 'topic')),
     global_option_id integer
         CONSTRAINT unique_poll_global_option_id UNIQUE DEFERRABLE,
     meeting_id integer
@@ -2117,9 +2243,8 @@ CREATE TABLE poll_t (
 );
 
 
-
-comment on column poll_t.live_voting_enabled is 'If true, the vote service sends the votes of the users to the autoupdate service.';
-comment on column poll_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN poll_t.live_voting_enabled IS 'If true, the vote service sends the votes of the users to the autoupdate service.';
+COMMENT ON COLUMN poll_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 /*
  Fields without SQL definition for table poll
@@ -2140,15 +2265,11 @@ CREATE TABLE poll_candidate_t (
 );
 
 
-
-
 CREATE TABLE poll_candidate_list_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     meeting_id integer
         CONSTRAINT required_poll_candidate_list_meeting_id NOT NULL
 );
-
-
 
 
 CREATE TABLE projection_t (
@@ -2164,32 +2285,99 @@ CREATE TABLE projection_t (
     content_object_id varchar(100)
         CONSTRAINT required_projection_content_object_id NOT NULL,
     content_object_id_meeting_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_meeting_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'meeting' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_meeting_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'meeting'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_motion_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_motion_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'motion' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_motion_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'motion'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_meeting_mediafile_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_meeting51b9977 GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'meeting_mediafile' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_meeting51b9977 GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'meeting_mediafile'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_list_of_speakers_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_list_of6e51c6f GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'list_of_speakers' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_list_of6e51c6f GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'list_of_speakers'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_motion_block_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_motion_31fedd3 GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'motion_block' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_motion_31fedd3 GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'motion_block'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_assignment_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_assignment_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'assignment' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_assignment_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'assignment'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_agenda_item_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_agenda_item_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'agenda_item' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_agenda_item_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'agenda_item'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_topic_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_topic_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'topic' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_topic_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'topic'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_poll_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_poll_id GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'poll' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_poll_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'poll'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_projector_message_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_project05617d4 GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'projector_message' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
+        CONSTRAINT generated_always_as_projection_content_object_id_project05617d4 GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1) = 'projector_message'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
     content_object_id_projector_countdown_id integer
-        CONSTRAINT generated_always_as_projection_content_object_id_project708e3f9 GENERATED ALWAYS AS (CASE WHEN split_part(content_object_id, '/', 1) = 'projector_countdown' THEN cast(split_part(content_object_id, '/', 2) AS INTEGER) ELSE null END) STORED,
-    CONSTRAINT valid_projection_content_object_id_part1 CHECK (split_part(content_object_id, '/', 1) IN ('meeting','motion','meeting_mediafile','list_of_speakers','motion_block','assignment','agenda_item','topic','poll','projector_message','projector_countdown')),
+        CONSTRAINT generated_always_as_projection_content_object_id_project708e3f9 GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(content_object_id, '/', 1)
+                    = 'projector_countdown'
+                    THEN cast(split_part(content_object_id, '/', 2) AS integer)
+            END
+        ) STORED,
+    CONSTRAINT valid_projection_content_object_id_part1
+        CHECK (split_part(content_object_id, '/', 1) IN ('meeting', 'motion', 'meeting_mediafile', 'list_of_speakers', 'motion_block', 'assignment', 'agenda_item', 'topic', 'poll', 'projector_message', 'projector_countdown')),
     meeting_id integer
         CONSTRAINT required_projection_meeting_id NOT NULL
 );
-
 
 
 /*
@@ -2214,37 +2402,63 @@ CREATE TABLE projector_t (
         CONSTRAINT minimum_projector_width CHECK (width >= 1)
         CONSTRAINT default_projector_width DEFAULT 1200,
     aspect_ratio_numerator integer
-        CONSTRAINT minimum_projector_aspect_ratio_numerator CHECK (aspect_ratio_numerator >= 1)
+        CONSTRAINT minimum_projector_aspect_ratio_numerator CHECK (
+            aspect_ratio_numerator >= 1
+        )
         CONSTRAINT default_projector_aspect_ratio_numerator DEFAULT 16,
     aspect_ratio_denominator integer
-        CONSTRAINT minimum_projector_aspect_ratio_denominator CHECK (aspect_ratio_denominator >= 1)
+        CONSTRAINT minimum_projector_aspect_ratio_denominator CHECK (
+            aspect_ratio_denominator >= 1
+        )
         CONSTRAINT default_projector_aspect_ratio_denominator DEFAULT 9,
     color varchar(7)
-        CONSTRAINT color_projector_color CHECK (color is null or color ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_color CHECK (
+            color IS Null OR color ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_color DEFAULT '#000000',
     background_color varchar(7)
-        CONSTRAINT color_projector_background_color CHECK (background_color is null or background_color ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_background_color CHECK (
+            background_color IS Null OR background_color ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_background_color DEFAULT '#ffffff',
     header_background_color varchar(7)
-        CONSTRAINT color_projector_header_background_color CHECK (header_background_color is null or header_background_color ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_header_background_color CHECK (
+            header_background_color IS Null
+            OR header_background_color ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_header_background_color DEFAULT '#317796',
     header_font_color varchar(7)
-        CONSTRAINT color_projector_header_font_color CHECK (header_font_color is null or header_font_color ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_header_font_color CHECK (
+            header_font_color IS Null OR header_font_color ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_header_font_color DEFAULT '#f5f5f5',
     header_h1_color varchar(7)
-        CONSTRAINT color_projector_header_h1_color CHECK (header_h1_color is null or header_h1_color ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_header_h1_color CHECK (
+            header_h1_color IS Null OR header_h1_color ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_header_h1_color DEFAULT '#317796',
     chyron_background_color varchar(7)
-        CONSTRAINT color_projector_chyron_background_color CHECK (chyron_background_color is null or chyron_background_color ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_chyron_background_color CHECK (
+            chyron_background_color IS Null
+            OR chyron_background_color ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_chyron_background_color DEFAULT '#317796',
     chyron_background_color_2 varchar(7)
-        CONSTRAINT color_projector_chyron_background_color_2 CHECK (chyron_background_color_2 is null or chyron_background_color_2 ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_chyron_background_color_2 CHECK (
+            chyron_background_color_2 IS Null
+            OR chyron_background_color_2 ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_chyron_background_color_2 DEFAULT '#134768',
     chyron_font_color varchar(7)
-        CONSTRAINT color_projector_chyron_font_color CHECK (chyron_font_color is null or chyron_font_color ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_chyron_font_color CHECK (
+            chyron_font_color IS Null OR chyron_font_color ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_chyron_font_color DEFAULT '#ffffff',
     chyron_font_color_2 varchar(7)
-        CONSTRAINT color_projector_chyron_font_color_2 CHECK (chyron_font_color_2 is null or chyron_font_color_2 ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_projector_chyron_font_color_2 CHECK (
+            chyron_font_color_2 IS Null
+            OR chyron_font_color_2 ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT default_projector_chyron_font_color_2 DEFAULT '#ffffff',
     show_header_footer boolean
         CONSTRAINT default_projector_show_header_footer DEFAULT True,
@@ -2276,8 +2490,7 @@ CREATE TABLE projector_t (
 );
 
 
-
-comment on column projector_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN projector_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 
 CREATE TABLE projector_countdown_t (
@@ -2297,8 +2510,6 @@ CREATE TABLE projector_countdown_t (
 );
 
 
-
-
 CREATE TABLE projector_message_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     message text
@@ -2306,8 +2517,6 @@ CREATE TABLE projector_message_t (
     meeting_id integer
         CONSTRAINT required_projector_message_meeting_id NOT NULL
 );
-
-
 
 
 CREATE TABLE speaker_t (
@@ -2333,22 +2542,22 @@ CREATE TABLE speaker_t (
 );
 
 
-
-
 CREATE TABLE structure_level_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     name varchar(256)
         CONSTRAINT required_structure_level_name NOT NULL,
     color varchar(7)
-        CONSTRAINT color_structure_level_color CHECK (color is null or color ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_structure_level_color CHECK (
+            color IS Null OR color ~* '^#[a-f0-9]{6}$'
+        ),
     default_time integer
-        CONSTRAINT minimum_structure_level_default_time CHECK (default_time >= 0),
+        CONSTRAINT minimum_structure_level_default_time CHECK (
+            default_time >= 0
+        ),
     meeting_id integer
         CONSTRAINT required_structure_level_meeting_id NOT NULL,
     CONSTRAINT unique_structure_level_meeting_id_name UNIQUE (meeting_id, name) DEFERRABLE
 );
-
-
 
 
 CREATE TABLE structure_level_list_of_speakers_t (
@@ -2359,7 +2568,9 @@ CREATE TABLE structure_level_list_of_speakers_t (
         CONSTRAINT required_structure_level_list_of_speakers_list_of_speakers_id NOT NULL,
     initial_time integer
         CONSTRAINT required_structure_level_list_of_speakers_initial_time NOT NULL
-        CONSTRAINT minimum_structure_level_list_of_speakers_initial_time CHECK (initial_time >= 1),
+        CONSTRAINT minimum_structure_level_list_of_speakers_initial_time CHECK (
+            initial_time >= 1
+        ),
     additional_time double precision,
     remaining_time double precision
         CONSTRAINT required_structure_level_list_of_speakers_remaining_time NOT NULL,
@@ -2370,11 +2581,10 @@ CREATE TABLE structure_level_list_of_speakers_t (
 );
 
 
-
-comment on column structure_level_list_of_speakers_t.initial_time is 'The initial time of this structure_level for this LoS';
-comment on column structure_level_list_of_speakers_t.additional_time is 'The summed added time of this structure_level for this LoS';
-comment on column structure_level_list_of_speakers_t.remaining_time is 'The currently remaining time of this structure_level for this LoS';
-comment on column structure_level_list_of_speakers_t.current_start_time is 'The current start time of a speaker for this structure_level. Is only set if a currently speaking speaker exists';
+COMMENT ON COLUMN structure_level_list_of_speakers_t.initial_time IS 'The initial time of this structure_level for this LoS';
+COMMENT ON COLUMN structure_level_list_of_speakers_t.additional_time IS 'The summed added time of this structure_level for this LoS';
+COMMENT ON COLUMN structure_level_list_of_speakers_t.remaining_time IS 'The currently remaining time of this structure_level for this LoS';
+COMMENT ON COLUMN structure_level_list_of_speakers_t.current_start_time IS 'The current start time of a speaker for this structure_level. Is only set if a currently speaking speaker exists';
 
 
 CREATE TABLE tag_t (
@@ -2386,116 +2596,202 @@ CREATE TABLE tag_t (
 );
 
 
-
-
 CREATE TABLE theme_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
     name varchar(256)
         CONSTRAINT required_theme_name NOT NULL,
     accent_100 varchar(7)
-        CONSTRAINT color_theme_accent_100 CHECK (accent_100 is null or accent_100 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_100 CHECK (
+            accent_100 IS Null OR accent_100 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_200 varchar(7)
-        CONSTRAINT color_theme_accent_200 CHECK (accent_200 is null or accent_200 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_200 CHECK (
+            accent_200 IS Null OR accent_200 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_300 varchar(7)
-        CONSTRAINT color_theme_accent_300 CHECK (accent_300 is null or accent_300 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_300 CHECK (
+            accent_300 IS Null OR accent_300 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_400 varchar(7)
-        CONSTRAINT color_theme_accent_400 CHECK (accent_400 is null or accent_400 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_400 CHECK (
+            accent_400 IS Null OR accent_400 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_50 varchar(7)
-        CONSTRAINT color_theme_accent_50 CHECK (accent_50 is null or accent_50 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_50 CHECK (
+            accent_50 IS Null OR accent_50 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_500 varchar(7)
-        CONSTRAINT color_theme_accent_500 CHECK (accent_500 is null or accent_500 ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_theme_accent_500 CHECK (
+            accent_500 IS Null OR accent_500 ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT required_theme_accent_500 NOT NULL
         CONSTRAINT default_theme_accent_500 DEFAULT '#2196f3',
     accent_600 varchar(7)
-        CONSTRAINT color_theme_accent_600 CHECK (accent_600 is null or accent_600 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_600 CHECK (
+            accent_600 IS Null OR accent_600 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_700 varchar(7)
-        CONSTRAINT color_theme_accent_700 CHECK (accent_700 is null or accent_700 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_700 CHECK (
+            accent_700 IS Null OR accent_700 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_800 varchar(7)
-        CONSTRAINT color_theme_accent_800 CHECK (accent_800 is null or accent_800 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_800 CHECK (
+            accent_800 IS Null OR accent_800 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_900 varchar(7)
-        CONSTRAINT color_theme_accent_900 CHECK (accent_900 is null or accent_900 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_900 CHECK (
+            accent_900 IS Null OR accent_900 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_a100 varchar(7)
-        CONSTRAINT color_theme_accent_a100 CHECK (accent_a100 is null or accent_a100 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_a100 CHECK (
+            accent_a100 IS Null OR accent_a100 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_a200 varchar(7)
-        CONSTRAINT color_theme_accent_a200 CHECK (accent_a200 is null or accent_a200 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_a200 CHECK (
+            accent_a200 IS Null OR accent_a200 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_a400 varchar(7)
-        CONSTRAINT color_theme_accent_a400 CHECK (accent_a400 is null or accent_a400 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_a400 CHECK (
+            accent_a400 IS Null OR accent_a400 ~* '^#[a-f0-9]{6}$'
+        ),
     accent_a700 varchar(7)
-        CONSTRAINT color_theme_accent_a700 CHECK (accent_a700 is null or accent_a700 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_accent_a700 CHECK (
+            accent_a700 IS Null OR accent_a700 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_100 varchar(7)
-        CONSTRAINT color_theme_primary_100 CHECK (primary_100 is null or primary_100 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_100 CHECK (
+            primary_100 IS Null OR primary_100 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_200 varchar(7)
-        CONSTRAINT color_theme_primary_200 CHECK (primary_200 is null or primary_200 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_200 CHECK (
+            primary_200 IS Null OR primary_200 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_300 varchar(7)
-        CONSTRAINT color_theme_primary_300 CHECK (primary_300 is null or primary_300 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_300 CHECK (
+            primary_300 IS Null OR primary_300 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_400 varchar(7)
-        CONSTRAINT color_theme_primary_400 CHECK (primary_400 is null or primary_400 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_400 CHECK (
+            primary_400 IS Null OR primary_400 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_50 varchar(7)
-        CONSTRAINT color_theme_primary_50 CHECK (primary_50 is null or primary_50 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_50 CHECK (
+            primary_50 IS Null OR primary_50 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_500 varchar(7)
-        CONSTRAINT color_theme_primary_500 CHECK (primary_500 is null or primary_500 ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_theme_primary_500 CHECK (
+            primary_500 IS Null OR primary_500 ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT required_theme_primary_500 NOT NULL
         CONSTRAINT default_theme_primary_500 DEFAULT '#317796',
     primary_600 varchar(7)
-        CONSTRAINT color_theme_primary_600 CHECK (primary_600 is null or primary_600 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_600 CHECK (
+            primary_600 IS Null OR primary_600 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_700 varchar(7)
-        CONSTRAINT color_theme_primary_700 CHECK (primary_700 is null or primary_700 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_700 CHECK (
+            primary_700 IS Null OR primary_700 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_800 varchar(7)
-        CONSTRAINT color_theme_primary_800 CHECK (primary_800 is null or primary_800 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_800 CHECK (
+            primary_800 IS Null OR primary_800 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_900 varchar(7)
-        CONSTRAINT color_theme_primary_900 CHECK (primary_900 is null or primary_900 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_900 CHECK (
+            primary_900 IS Null OR primary_900 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_a100 varchar(7)
-        CONSTRAINT color_theme_primary_a100 CHECK (primary_a100 is null or primary_a100 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_a100 CHECK (
+            primary_a100 IS Null OR primary_a100 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_a200 varchar(7)
-        CONSTRAINT color_theme_primary_a200 CHECK (primary_a200 is null or primary_a200 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_a200 CHECK (
+            primary_a200 IS Null OR primary_a200 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_a400 varchar(7)
-        CONSTRAINT color_theme_primary_a400 CHECK (primary_a400 is null or primary_a400 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_a400 CHECK (
+            primary_a400 IS Null OR primary_a400 ~* '^#[a-f0-9]{6}$'
+        ),
     primary_a700 varchar(7)
-        CONSTRAINT color_theme_primary_a700 CHECK (primary_a700 is null or primary_a700 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_primary_a700 CHECK (
+            primary_a700 IS Null OR primary_a700 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_100 varchar(7)
-        CONSTRAINT color_theme_warn_100 CHECK (warn_100 is null or warn_100 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_100 CHECK (
+            warn_100 IS Null OR warn_100 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_200 varchar(7)
-        CONSTRAINT color_theme_warn_200 CHECK (warn_200 is null or warn_200 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_200 CHECK (
+            warn_200 IS Null OR warn_200 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_300 varchar(7)
-        CONSTRAINT color_theme_warn_300 CHECK (warn_300 is null or warn_300 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_300 CHECK (
+            warn_300 IS Null OR warn_300 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_400 varchar(7)
-        CONSTRAINT color_theme_warn_400 CHECK (warn_400 is null or warn_400 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_400 CHECK (
+            warn_400 IS Null OR warn_400 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_50 varchar(7)
-        CONSTRAINT color_theme_warn_50 CHECK (warn_50 is null or warn_50 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_50 CHECK (
+            warn_50 IS Null OR warn_50 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_500 varchar(7)
-        CONSTRAINT color_theme_warn_500 CHECK (warn_500 is null or warn_500 ~* '^#[a-f0-9]{6}$')
+        CONSTRAINT color_theme_warn_500 CHECK (
+            warn_500 IS Null OR warn_500 ~* '^#[a-f0-9]{6}$'
+        )
         CONSTRAINT required_theme_warn_500 NOT NULL
         CONSTRAINT default_theme_warn_500 DEFAULT '#f06400',
     warn_600 varchar(7)
-        CONSTRAINT color_theme_warn_600 CHECK (warn_600 is null or warn_600 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_600 CHECK (
+            warn_600 IS Null OR warn_600 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_700 varchar(7)
-        CONSTRAINT color_theme_warn_700 CHECK (warn_700 is null or warn_700 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_700 CHECK (
+            warn_700 IS Null OR warn_700 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_800 varchar(7)
-        CONSTRAINT color_theme_warn_800 CHECK (warn_800 is null or warn_800 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_800 CHECK (
+            warn_800 IS Null OR warn_800 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_900 varchar(7)
-        CONSTRAINT color_theme_warn_900 CHECK (warn_900 is null or warn_900 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_900 CHECK (
+            warn_900 IS Null OR warn_900 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_a100 varchar(7)
-        CONSTRAINT color_theme_warn_a100 CHECK (warn_a100 is null or warn_a100 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_a100 CHECK (
+            warn_a100 IS Null OR warn_a100 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_a200 varchar(7)
-        CONSTRAINT color_theme_warn_a200 CHECK (warn_a200 is null or warn_a200 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_a200 CHECK (
+            warn_a200 IS Null OR warn_a200 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_a400 varchar(7)
-        CONSTRAINT color_theme_warn_a400 CHECK (warn_a400 is null or warn_a400 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_a400 CHECK (
+            warn_a400 IS Null OR warn_a400 ~* '^#[a-f0-9]{6}$'
+        ),
     warn_a700 varchar(7)
-        CONSTRAINT color_theme_warn_a700 CHECK (warn_a700 is null or warn_a700 ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_warn_a700 CHECK (
+            warn_a700 IS Null OR warn_a700 ~* '^#[a-f0-9]{6}$'
+        ),
     headbar varchar(7)
-        CONSTRAINT color_theme_headbar CHECK (headbar is null or headbar ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_headbar CHECK (
+            headbar IS Null OR headbar ~* '^#[a-f0-9]{6}$'
+        ),
     yes varchar(7)
-        CONSTRAINT color_theme_yes CHECK (yes is null or yes ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_yes CHECK (
+            yes IS Null OR yes ~* '^#[a-f0-9]{6}$'
+        ),
     no varchar(7)
-        CONSTRAINT color_theme_no CHECK (no is null or no ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_no CHECK (no IS Null OR no ~* '^#[a-f0-9]{6}$'),
     abstain varchar(7)
-        CONSTRAINT color_theme_abstain CHECK (abstain is null or abstain ~* '^#[a-f0-9]{6}$'),
+        CONSTRAINT color_theme_abstain CHECK (
+            abstain IS Null OR abstain ~* '^#[a-f0-9]{6}$'
+        ),
     organization_id integer
         CONSTRAINT required_theme_organization_id NOT NULL
         CONSTRAINT default_theme_organization_id DEFAULT 1
 );
-
-
 
 
 CREATE TABLE topic_t (
@@ -2511,8 +2807,7 @@ CREATE TABLE topic_t (
 );
 
 
-
-comment on column topic_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
+COMMENT ON COLUMN topic_t.sequential_number IS 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 
 CREATE TABLE user_t (
@@ -2538,8 +2833,10 @@ CREATE TABLE user_t (
     can_change_own_password boolean
         CONSTRAINT default_user_can_change_own_password DEFAULT True,
     email varchar(256),
-    default_vote_weight decimal(16,6)
-        CONSTRAINT minimum_user_default_vote_weight CHECK (default_vote_weight >= 0.000001)
+    default_vote_weight decimal(16, 6)
+        CONSTRAINT minimum_user_default_vote_weight CHECK (
+            default_vote_weight >= 0.000001
+        )
         CONSTRAINT default_user_default_vote_weight DEFAULT '1.000000',
     last_email_sent timestamptz,
     is_demo_user boolean,
@@ -2554,14 +2851,13 @@ CREATE TABLE user_t (
 );
 
 
-
-comment on column user_t.saml_id is 'unique-key from IdP for SAML login';
-comment on column user_t.organization_management_level is 'Hierarchical permission level for the whole organization.';
+COMMENT ON COLUMN user_t.saml_id IS 'unique-key from IdP for SAML login';
+COMMENT ON COLUMN user_t.organization_management_level IS 'Hierarchical permission level for the whole organization.';
 
 
 CREATE TABLE vote_t (
     id integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY NOT NULL,
-    weight decimal(16,6)
+    weight decimal(16, 6)
         CONSTRAINT required_vote_weight NOT NULL,
     value varchar(256)
         CONSTRAINT required_vote_value NOT NULL,
@@ -2576,380 +2872,643 @@ CREATE TABLE vote_t (
 );
 
 
-
-
-
 -- Intermediate table definitions
 
 CREATE TABLE nm_chat_group_read_group_ids_group_t (
     chat_group_id integer
         CONSTRAINT required_nm_chat_group_read_group_ids_group_t_chat_group_id NOT NULL
-        CONSTRAINT fk_nm_chat_group_read_group_ids_group_t_chat_group_id_chc0b2569 REFERENCES chat_group_t (id)
+        CONSTRAINT fk_nm_chat_group_read_group_ids_group_t_chat_group_id_chc0b2569 REFERENCES chat_group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     group_id integer
         CONSTRAINT required_nm_chat_group_read_group_ids_group_t_group_id NOT NULL
-        CONSTRAINT fk_nm_chat_group_read_group_ids_group_t_group_id_group_t_id REFERENCES group_t (id)
+        CONSTRAINT fk_nm_chat_group_read_group_ids_group_t_group_id_group_t_id REFERENCES group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_chat_group_read_group_ids_group_t PRIMARY KEY (chat_group_id, group_id)
+    CONSTRAINT pk_nm_chat_group_read_group_ids_group_t
+        PRIMARY KEY (chat_group_id, group_id)
 );
-CREATE INDEX idx_nm_chat_group_read_group_ids_group_t_chat_group_id ON nm_chat_group_read_group_ids_group_t (chat_group_id);
-CREATE INDEX idx_nm_chat_group_read_group_ids_group_t_group_id ON nm_chat_group_read_group_ids_group_t (group_id);
+CREATE INDEX idx_nm_chat_group_read_group_ids_group_t_chat_group_id ON nm_chat_group_read_group_ids_group_t (
+    chat_group_id
+);
+CREATE INDEX idx_nm_chat_group_read_group_ids_group_t_group_id ON nm_chat_group_read_group_ids_group_t (
+    group_id
+);
 
 CREATE TABLE nm_chat_group_write_group_ids_group_t (
     chat_group_id integer
         CONSTRAINT required_nm_chat_group_write_group_ids_group_t_chat_group_id NOT NULL
-        CONSTRAINT fk_nm_chat_group_write_group_ids_group_t_chat_group_id_cc085d6c REFERENCES chat_group_t (id)
+        CONSTRAINT fk_nm_chat_group_write_group_ids_group_t_chat_group_id_cc085d6c REFERENCES chat_group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     group_id integer
         CONSTRAINT required_nm_chat_group_write_group_ids_group_t_group_id NOT NULL
-        CONSTRAINT fk_nm_chat_group_write_group_ids_group_t_group_id_group_t_id REFERENCES group_t (id)
+        CONSTRAINT fk_nm_chat_group_write_group_ids_group_t_group_id_group_t_id REFERENCES group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_chat_group_write_group_ids_group_t PRIMARY KEY (chat_group_id, group_id)
+    CONSTRAINT pk_nm_chat_group_write_group_ids_group_t
+        PRIMARY KEY (chat_group_id, group_id)
 );
-CREATE INDEX idx_nm_chat_group_write_group_ids_group_t_chat_group_id ON nm_chat_group_write_group_ids_group_t (chat_group_id);
-CREATE INDEX idx_nm_chat_group_write_group_ids_group_t_group_id ON nm_chat_group_write_group_ids_group_t (group_id);
+CREATE INDEX idx_nm_chat_group_write_group_ids_group_t_chat_group_id ON nm_chat_group_write_group_ids_group_t (
+    chat_group_id
+);
+CREATE INDEX idx_nm_chat_group_write_group_ids_group_t_group_id ON nm_chat_group_write_group_ids_group_t (
+    group_id
+);
 
 CREATE TABLE nm_committee_manager_ids_user_t (
     committee_id integer
         CONSTRAINT required_nm_committee_manager_ids_user_t_committee_id NOT NULL
-        CONSTRAINT fk_nm_committee_manager_ids_user_t_committee_id_committee_t_id REFERENCES committee_t (id)
+        CONSTRAINT fk_nm_committee_manager_ids_user_t_committee_id_committee_t_id REFERENCES committee_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     user_id integer
         CONSTRAINT required_nm_committee_manager_ids_user_t_user_id NOT NULL
-        CONSTRAINT fk_nm_committee_manager_ids_user_t_user_id_user_t_id REFERENCES user_t (id)
+        CONSTRAINT fk_nm_committee_manager_ids_user_t_user_id_user_t_id REFERENCES user_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_committee_manager_ids_user_t PRIMARY KEY (committee_id, user_id)
+    CONSTRAINT pk_nm_committee_manager_ids_user_t
+        PRIMARY KEY (committee_id, user_id)
 );
-CREATE INDEX idx_nm_committee_manager_ids_user_t_committee_id ON nm_committee_manager_ids_user_t (committee_id);
-CREATE INDEX idx_nm_committee_manager_ids_user_t_user_id ON nm_committee_manager_ids_user_t (user_id);
+CREATE INDEX idx_nm_committee_manager_ids_user_t_committee_id ON nm_committee_manager_ids_user_t (
+    committee_id
+);
+CREATE INDEX idx_nm_committee_manager_ids_user_t_user_id ON nm_committee_manager_ids_user_t (
+    user_id
+);
 
 CREATE TABLE nm_committee_all_child_ids_committee_t (
     all_parent_id integer
         CONSTRAINT required_nm_committee_all_child_ids_committee_t_all_parent_id NOT NULL
-        CONSTRAINT fk_nm_committee_all_child_ids_committee_t_all_parent_id_014ed42 REFERENCES committee_t (id)
+        CONSTRAINT fk_nm_committee_all_child_ids_committee_t_all_parent_id_014ed42 REFERENCES committee_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     all_child_id integer
         CONSTRAINT required_nm_committee_all_child_ids_committee_t_all_child_id NOT NULL
-        CONSTRAINT fk_nm_committee_all_child_ids_committee_t_all_child_id_cc86a8b2 REFERENCES committee_t (id)
+        CONSTRAINT fk_nm_committee_all_child_ids_committee_t_all_child_id_cc86a8b2 REFERENCES committee_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_committee_all_child_ids_committee_t PRIMARY KEY (all_parent_id, all_child_id)
+    CONSTRAINT pk_nm_committee_all_child_ids_committee_t
+        PRIMARY KEY (all_parent_id, all_child_id)
 );
-CREATE INDEX idx_nm_committee_all_child_ids_committee_t_all_parent_id ON nm_committee_all_child_ids_committee_t (all_parent_id);
-CREATE INDEX idx_nm_committee_all_child_ids_committee_t_all_child_id ON nm_committee_all_child_ids_committee_t (all_child_id);
+CREATE INDEX idx_nm_committee_all_child_ids_committee_t_all_parent_id ON nm_committee_all_child_ids_committee_t (
+    all_parent_id
+);
+CREATE INDEX idx_nm_committee_all_child_ids_committee_t_all_child_id ON nm_committee_all_child_ids_committee_t (
+    all_child_id
+);
 
 CREATE TABLE nm_committee_forward_to_committee_ids_committee_t (
     receive_forwardings_from_committee_id integer
         CONSTRAINT required_nm_committee_forward_to_committee_ids_committee4d5486a NOT NULL
-        CONSTRAINT fk_nm_committee_forward_to_committee_ids_committee_t_rec0dc00a3 REFERENCES committee_t (id)
+        CONSTRAINT fk_nm_committee_forward_to_committee_ids_committee_t_rec0dc00a3 REFERENCES committee_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     forward_to_committee_id integer
         CONSTRAINT required_nm_committee_forward_to_committee_ids_committee7641257 NOT NULL
-        CONSTRAINT fk_nm_committee_forward_to_committee_ids_committee_t_fora987475 REFERENCES committee_t (id)
+        CONSTRAINT fk_nm_committee_forward_to_committee_ids_committee_t_fora987475 REFERENCES committee_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_committee_forward_to_committee_ids_committee_t PRIMARY KEY (receive_forwardings_from_committee_id, forward_to_committee_id)
+    CONSTRAINT pk_nm_committee_forward_to_committee_ids_committee_t
+        PRIMARY KEY (
+            receive_forwardings_from_committee_id, forward_to_committee_id
+        )
 );
-CREATE INDEX idx_nm_committee_forward_to_committee_ids_committee_t_re9215b1e ON nm_committee_forward_to_committee_ids_committee_t (receive_forwardings_from_committee_id);
-CREATE INDEX idx_nm_committee_forward_to_committee_ids_committee_t_fo5507b60 ON nm_committee_forward_to_committee_ids_committee_t (forward_to_committee_id);
+CREATE INDEX idx_nm_committee_forward_to_committee_ids_committee_t_re9215b1e ON nm_committee_forward_to_committee_ids_committee_t (
+    receive_forwardings_from_committee_id
+);
+CREATE INDEX idx_nm_committee_forward_to_committee_ids_committee_t_fo5507b60 ON nm_committee_forward_to_committee_ids_committee_t (
+    forward_to_committee_id
+);
 
 CREATE TABLE nm_group_meeting_user_ids_meeting_user_t (
     group_id integer
         CONSTRAINT required_nm_group_meeting_user_ids_meeting_user_t_group_id NOT NULL
-        CONSTRAINT fk_nm_group_meeting_user_ids_meeting_user_t_group_id_group_t_id REFERENCES group_t (id)
+        CONSTRAINT fk_nm_group_meeting_user_ids_meeting_user_t_group_id_group_t_id REFERENCES group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     meeting_user_id integer
         CONSTRAINT required_nm_group_meeting_user_ids_meeting_user_t_meetinfd3eac3 NOT NULL
-        CONSTRAINT fk_nm_group_meeting_user_ids_meeting_user_t_meeting_userd442927 REFERENCES meeting_user_t (id)
+        CONSTRAINT fk_nm_group_meeting_user_ids_meeting_user_t_meeting_userd442927 REFERENCES meeting_user_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_group_meeting_user_ids_meeting_user_t PRIMARY KEY (group_id, meeting_user_id)
+    CONSTRAINT pk_nm_group_meeting_user_ids_meeting_user_t
+        PRIMARY KEY (group_id, meeting_user_id)
 );
-CREATE INDEX idx_nm_group_meeting_user_ids_meeting_user_t_group_id ON nm_group_meeting_user_ids_meeting_user_t (group_id);
-CREATE INDEX idx_nm_group_meeting_user_ids_meeting_user_t_meeting_user_id ON nm_group_meeting_user_ids_meeting_user_t (meeting_user_id);
+CREATE INDEX idx_nm_group_meeting_user_ids_meeting_user_t_group_id ON nm_group_meeting_user_ids_meeting_user_t (
+    group_id
+);
+CREATE INDEX idx_nm_group_meeting_user_ids_meeting_user_t_meeting_user_id ON nm_group_meeting_user_ids_meeting_user_t (
+    meeting_user_id
+);
 
 CREATE TABLE nm_group_mmagi_meeting_mediafile_t (
     group_id integer
         CONSTRAINT required_nm_group_mmagi_meeting_mediafile_t_group_id NOT NULL
-        CONSTRAINT fk_nm_group_mmagi_meeting_mediafile_t_group_id_group_t_id REFERENCES group_t (id)
+        CONSTRAINT fk_nm_group_mmagi_meeting_mediafile_t_group_id_group_t_id REFERENCES group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     meeting_mediafile_id integer
         CONSTRAINT required_nm_group_mmagi_meeting_mediafile_t_meeting_medi07742fb NOT NULL
-        CONSTRAINT fk_nm_group_mmagi_meeting_mediafile_t_meeting_mediafile_6a1f41a REFERENCES meeting_mediafile_t (id)
+        CONSTRAINT fk_nm_group_mmagi_meeting_mediafile_t_meeting_mediafile_6a1f41a REFERENCES meeting_mediafile_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_group_mmagi_meeting_mediafile_t PRIMARY KEY (group_id, meeting_mediafile_id)
+    CONSTRAINT pk_nm_group_mmagi_meeting_mediafile_t
+        PRIMARY KEY (group_id, meeting_mediafile_id)
 );
-CREATE INDEX idx_nm_group_mmagi_meeting_mediafile_t_group_id ON nm_group_mmagi_meeting_mediafile_t (group_id);
-CREATE INDEX idx_nm_group_mmagi_meeting_mediafile_t_meeting_mediafile_id ON nm_group_mmagi_meeting_mediafile_t (meeting_mediafile_id);
+CREATE INDEX idx_nm_group_mmagi_meeting_mediafile_t_group_id ON nm_group_mmagi_meeting_mediafile_t (
+    group_id
+);
+CREATE INDEX idx_nm_group_mmagi_meeting_mediafile_t_meeting_mediafile_id ON nm_group_mmagi_meeting_mediafile_t (
+    meeting_mediafile_id
+);
 
 CREATE TABLE nm_group_mmiagi_meeting_mediafile_t (
     group_id integer
         CONSTRAINT required_nm_group_mmiagi_meeting_mediafile_t_group_id NOT NULL
-        CONSTRAINT fk_nm_group_mmiagi_meeting_mediafile_t_group_id_group_t_id REFERENCES group_t (id)
+        CONSTRAINT fk_nm_group_mmiagi_meeting_mediafile_t_group_id_group_t_id REFERENCES group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     meeting_mediafile_id integer
         CONSTRAINT required_nm_group_mmiagi_meeting_mediafile_t_meeting_med7971c24 NOT NULL
-        CONSTRAINT fk_nm_group_mmiagi_meeting_mediafile_t_meeting_mediafile1728d31 REFERENCES meeting_mediafile_t (id)
+        CONSTRAINT fk_nm_group_mmiagi_meeting_mediafile_t_meeting_mediafile1728d31 REFERENCES meeting_mediafile_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_group_mmiagi_meeting_mediafile_t PRIMARY KEY (group_id, meeting_mediafile_id)
+    CONSTRAINT pk_nm_group_mmiagi_meeting_mediafile_t
+        PRIMARY KEY (group_id, meeting_mediafile_id)
 );
-CREATE INDEX idx_nm_group_mmiagi_meeting_mediafile_t_group_id ON nm_group_mmiagi_meeting_mediafile_t (group_id);
-CREATE INDEX idx_nm_group_mmiagi_meeting_mediafile_t_meeting_mediafile_id ON nm_group_mmiagi_meeting_mediafile_t (meeting_mediafile_id);
+CREATE INDEX idx_nm_group_mmiagi_meeting_mediafile_t_group_id ON nm_group_mmiagi_meeting_mediafile_t (
+    group_id
+);
+CREATE INDEX idx_nm_group_mmiagi_meeting_mediafile_t_meeting_mediafile_id ON nm_group_mmiagi_meeting_mediafile_t (
+    meeting_mediafile_id
+);
 
 CREATE TABLE nm_group_read_comment_section_ids_motion_comment_section_t (
     group_id integer
         CONSTRAINT required_nm_group_read_comment_section_ids_motion_commen5deb24d NOT NULL
-        CONSTRAINT fk_nm_group_read_comment_section_ids_motion_comment_sectd992bd3 REFERENCES group_t (id)
+        CONSTRAINT fk_nm_group_read_comment_section_ids_motion_comment_sectd992bd3 REFERENCES group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     motion_comment_section_id integer
         CONSTRAINT required_nm_group_read_comment_section_ids_motion_commen63ca9fc NOT NULL
-        CONSTRAINT fk_nm_group_read_comment_section_ids_motion_comment_sect2d17ce5 REFERENCES motion_comment_section_t (id)
+        CONSTRAINT fk_nm_group_read_comment_section_ids_motion_comment_sect2d17ce5 REFERENCES motion_comment_section_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_group_read_comment_section_ids_motion_comment_section_t PRIMARY KEY (group_id, motion_comment_section_id)
+    CONSTRAINT pk_nm_group_read_comment_section_ids_motion_comment_section_t
+        PRIMARY KEY (group_id, motion_comment_section_id)
 );
-CREATE INDEX idx_nm_group_read_comment_section_ids_motion_comment_secb9c23c0 ON nm_group_read_comment_section_ids_motion_comment_section_t (group_id);
-CREATE INDEX idx_nm_group_read_comment_section_ids_motion_comment_sec520054a ON nm_group_read_comment_section_ids_motion_comment_section_t (motion_comment_section_id);
+CREATE INDEX idx_nm_group_read_comment_section_ids_motion_comment_secb9c23c0 ON nm_group_read_comment_section_ids_motion_comment_section_t (
+    group_id
+);
+CREATE INDEX idx_nm_group_read_comment_section_ids_motion_comment_sec520054a ON nm_group_read_comment_section_ids_motion_comment_section_t (
+    motion_comment_section_id
+);
 
 CREATE TABLE nm_group_write_comment_section_ids_motion_comment_section_t (
     group_id integer
         CONSTRAINT required_nm_group_write_comment_section_ids_motion_commeeda6f3f NOT NULL
-        CONSTRAINT fk_nm_group_write_comment_section_ids_motion_comment_sec39cad7b REFERENCES group_t (id)
+        CONSTRAINT fk_nm_group_write_comment_section_ids_motion_comment_sec39cad7b REFERENCES group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     motion_comment_section_id integer
         CONSTRAINT required_nm_group_write_comment_section_ids_motion_commee683d53 NOT NULL
-        CONSTRAINT fk_nm_group_write_comment_section_ids_motion_comment_sec9ffa691 REFERENCES motion_comment_section_t (id)
+        CONSTRAINT fk_nm_group_write_comment_section_ids_motion_comment_sec9ffa691 REFERENCES motion_comment_section_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_group_write_comment_section_ids_motion_comment_section_t PRIMARY KEY (group_id, motion_comment_section_id)
+    CONSTRAINT pk_nm_group_write_comment_section_ids_motion_comment_section_t
+        PRIMARY KEY (group_id, motion_comment_section_id)
 );
-CREATE INDEX idx_nm_group_write_comment_section_ids_motion_comment_sed5732f3 ON nm_group_write_comment_section_ids_motion_comment_section_t (group_id);
-CREATE INDEX idx_nm_group_write_comment_section_ids_motion_comment_se3ab0450 ON nm_group_write_comment_section_ids_motion_comment_section_t (motion_comment_section_id);
+CREATE INDEX idx_nm_group_write_comment_section_ids_motion_comment_sed5732f3 ON nm_group_write_comment_section_ids_motion_comment_section_t (
+    group_id
+);
+CREATE INDEX idx_nm_group_write_comment_section_ids_motion_comment_se3ab0450 ON nm_group_write_comment_section_ids_motion_comment_section_t (
+    motion_comment_section_id
+);
 
 CREATE TABLE nm_group_poll_ids_poll_t (
     group_id integer
         CONSTRAINT required_nm_group_poll_ids_poll_t_group_id NOT NULL
-        CONSTRAINT fk_nm_group_poll_ids_poll_t_group_id_group_t_id REFERENCES group_t (id)
+        CONSTRAINT fk_nm_group_poll_ids_poll_t_group_id_group_t_id REFERENCES group_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     poll_id integer
         CONSTRAINT required_nm_group_poll_ids_poll_t_poll_id NOT NULL
-        CONSTRAINT fk_nm_group_poll_ids_poll_t_poll_id_poll_t_id REFERENCES poll_t (id)
+        CONSTRAINT fk_nm_group_poll_ids_poll_t_poll_id_poll_t_id REFERENCES poll_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     CONSTRAINT pk_nm_group_poll_ids_poll_t PRIMARY KEY (group_id, poll_id)
 );
-CREATE INDEX idx_nm_group_poll_ids_poll_t_group_id ON nm_group_poll_ids_poll_t (group_id);
-CREATE INDEX idx_nm_group_poll_ids_poll_t_poll_id ON nm_group_poll_ids_poll_t (poll_id);
+CREATE INDEX idx_nm_group_poll_ids_poll_t_group_id ON nm_group_poll_ids_poll_t (
+    group_id
+);
+CREATE INDEX idx_nm_group_poll_ids_poll_t_poll_id ON nm_group_poll_ids_poll_t (
+    poll_id
+);
 
 CREATE TABLE nm_meeting_present_user_ids_user_t (
     meeting_id integer
         CONSTRAINT required_nm_meeting_present_user_ids_user_t_meeting_id NOT NULL
-        CONSTRAINT fk_nm_meeting_present_user_ids_user_t_meeting_id_meeting_t_id REFERENCES meeting_t (id)
+        CONSTRAINT fk_nm_meeting_present_user_ids_user_t_meeting_id_meeting_t_id REFERENCES meeting_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     user_id integer
         CONSTRAINT required_nm_meeting_present_user_ids_user_t_user_id NOT NULL
-        CONSTRAINT fk_nm_meeting_present_user_ids_user_t_user_id_user_t_id REFERENCES user_t (id)
+        CONSTRAINT fk_nm_meeting_present_user_ids_user_t_user_id_user_t_id REFERENCES user_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_meeting_present_user_ids_user_t PRIMARY KEY (meeting_id, user_id)
+    CONSTRAINT pk_nm_meeting_present_user_ids_user_t
+        PRIMARY KEY (meeting_id, user_id)
 );
-CREATE INDEX idx_nm_meeting_present_user_ids_user_t_meeting_id ON nm_meeting_present_user_ids_user_t (meeting_id);
-CREATE INDEX idx_nm_meeting_present_user_ids_user_t_user_id ON nm_meeting_present_user_ids_user_t (user_id);
+CREATE INDEX idx_nm_meeting_present_user_ids_user_t_meeting_id ON nm_meeting_present_user_ids_user_t (
+    meeting_id
+);
+CREATE INDEX idx_nm_meeting_present_user_ids_user_t_user_id ON nm_meeting_present_user_ids_user_t (
+    user_id
+);
 
 CREATE TABLE gm_meeting_mediafile_attachment_ids_t (
     meeting_mediafile_id integer
         CONSTRAINT required_gm_meeting_mediafile_attachment_ids_t_meeting_md55faf2 NOT NULL
-        CONSTRAINT fk_gm_meeting_mediafile_attachment_ids_t_meeting_mediaficc00c2e REFERENCES meeting_mediafile_t(id)
+        CONSTRAINT fk_gm_meeting_mediafile_attachment_ids_t_meeting_mediaficc00c2e REFERENCES meeting_mediafile_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     attachment_id varchar(100)
         CONSTRAINT required_gm_meeting_mediafile_attachment_ids_t_attachment_id NOT NULL,
     attachment_id_motion_id integer
-        CONSTRAINT generated_always_as_meeting_mediafile_attachment_id GENERATED ALWAYS AS (CASE WHEN split_part(attachment_id, '/', 1) = 'motion' THEN cast(split_part(attachment_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_meeting_mediafile_attachment_ids_t_attachment_id_mec23f0c REFERENCES motion_t(id)
+        CONSTRAINT generated_always_as_meeting_mediafile_attachment_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(attachment_id, '/', 1) = 'motion'
+                    THEN cast(split_part(attachment_id, '/', 2) AS integer)
+            END
+        ) STORED
+        CONSTRAINT fk_gm_meeting_mediafile_attachment_ids_t_attachment_id_mec23f0c REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     attachment_id_topic_id integer
-        CONSTRAINT generated_always_as_meeting_mediafile_attachment_id GENERATED ALWAYS AS (CASE WHEN split_part(attachment_id, '/', 1) = 'topic' THEN cast(split_part(attachment_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_meeting_mediafile_attachment_ids_t_attachment_id_tf2c2308 REFERENCES topic_t(id)
+        CONSTRAINT generated_always_as_meeting_mediafile_attachment_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(attachment_id, '/', 1) = 'topic'
+                    THEN cast(split_part(attachment_id, '/', 2) AS integer)
+            END
+        ) STORED
+        CONSTRAINT fk_gm_meeting_mediafile_attachment_ids_t_attachment_id_tf2c2308 REFERENCES topic_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     attachment_id_assignment_id integer
-        CONSTRAINT generated_always_as_meeting_mediafile_attachment_id GENERATED ALWAYS AS (CASE WHEN split_part(attachment_id, '/', 1) = 'assignment' THEN cast(split_part(attachment_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_meeting_mediafile_attachment_ids_t_attachment_id_af0f87e8 REFERENCES assignment_t(id)
+        CONSTRAINT generated_always_as_meeting_mediafile_attachment_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(attachment_id, '/', 1) = 'assignment'
+                    THEN cast(split_part(attachment_id, '/', 2) AS integer)
+            END
+        ) STORED
+        CONSTRAINT fk_gm_meeting_mediafile_attachment_ids_t_attachment_id_af0f87e8 REFERENCES assignment_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT valid_meeting_mediafile_attachment_id_part1 CHECK (split_part(attachment_id, '/', 1) IN ('motion', 'topic', 'assignment')),
-    CONSTRAINT unique_meeting_mediafile_id_attachment_id UNIQUE (meeting_mediafile_id, attachment_id)
+    CONSTRAINT valid_meeting_mediafile_attachment_id_part1
+        CHECK (split_part(attachment_id, '/', 1) IN ('motion', 'topic', 'assignment')),
+    CONSTRAINT unique_meeting_mediafile_id_attachment_id
+        UNIQUE (meeting_mediafile_id, attachment_id)
 );
-CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_meeting_mediafile_id ON gm_meeting_mediafile_attachment_ids_t (meeting_mediafile_id);
-CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_attachment_id ON gm_meeting_mediafile_attachment_ids_t (attachment_id);
-CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_attachment_id_3c67b77 ON gm_meeting_mediafile_attachment_ids_t (attachment_id_motion_id);
-CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_attachment_id_8abf47a ON gm_meeting_mediafile_attachment_ids_t (attachment_id_topic_id);
-CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_attachment_id_66fb18e ON gm_meeting_mediafile_attachment_ids_t (attachment_id_assignment_id);
+CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_meeting_mediafile_id ON gm_meeting_mediafile_attachment_ids_t (
+    meeting_mediafile_id
+);
+CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_attachment_id ON gm_meeting_mediafile_attachment_ids_t (
+    attachment_id
+);
+CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_attachment_id_3c67b77 ON gm_meeting_mediafile_attachment_ids_t (
+    attachment_id_motion_id
+);
+CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_attachment_id_8abf47a ON gm_meeting_mediafile_attachment_ids_t (
+    attachment_id_topic_id
+);
+CREATE INDEX idx_gm_meeting_mediafile_attachment_ids_t_attachment_id_66fb18e ON gm_meeting_mediafile_attachment_ids_t (
+    attachment_id_assignment_id
+);
 
 CREATE TABLE nm_meeting_user_structure_level_ids_structure_level_t (
     meeting_user_id integer
         CONSTRAINT required_nm_meeting_user_structure_level_ids_structure_l456f3b7 NOT NULL
-        CONSTRAINT fk_nm_meeting_user_structure_level_ids_structure_level_t8c0bc42 REFERENCES meeting_user_t (id)
+        CONSTRAINT fk_nm_meeting_user_structure_level_ids_structure_level_t8c0bc42 REFERENCES meeting_user_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     structure_level_id integer
         CONSTRAINT required_nm_meeting_user_structure_level_ids_structure_lde64e43 NOT NULL
-        CONSTRAINT fk_nm_meeting_user_structure_level_ids_structure_level_ta594d12 REFERENCES structure_level_t (id)
+        CONSTRAINT fk_nm_meeting_user_structure_level_ids_structure_level_ta594d12 REFERENCES structure_level_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_meeting_user_structure_level_ids_structure_level_t PRIMARY KEY (meeting_user_id, structure_level_id)
+    CONSTRAINT pk_nm_meeting_user_structure_level_ids_structure_level_t
+        PRIMARY KEY (meeting_user_id, structure_level_id)
 );
-CREATE INDEX idx_nm_meeting_user_structure_level_ids_structure_level_a842d49 ON nm_meeting_user_structure_level_ids_structure_level_t (meeting_user_id);
-CREATE INDEX idx_nm_meeting_user_structure_level_ids_structure_level_abd5dca ON nm_meeting_user_structure_level_ids_structure_level_t (structure_level_id);
+CREATE INDEX idx_nm_meeting_user_structure_level_ids_structure_level_a842d49 ON nm_meeting_user_structure_level_ids_structure_level_t (
+    meeting_user_id
+);
+CREATE INDEX idx_nm_meeting_user_structure_level_ids_structure_level_abd5dca ON nm_meeting_user_structure_level_ids_structure_level_t (
+    structure_level_id
+);
 
 CREATE TABLE nm_motion_all_derived_motion_ids_motion_t (
     all_origin_id integer
         CONSTRAINT required_nm_motion_all_derived_motion_ids_motion_t_all_o1296fbc NOT NULL
-        CONSTRAINT fk_nm_motion_all_derived_motion_ids_motion_t_all_origin_c37696a REFERENCES motion_t (id)
+        CONSTRAINT fk_nm_motion_all_derived_motion_ids_motion_t_all_origin_c37696a REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     all_derived_motion_id integer
         CONSTRAINT required_nm_motion_all_derived_motion_ids_motion_t_all_dd4c13a2 NOT NULL
-        CONSTRAINT fk_nm_motion_all_derived_motion_ids_motion_t_all_derived87fec12 REFERENCES motion_t (id)
+        CONSTRAINT fk_nm_motion_all_derived_motion_ids_motion_t_all_derived87fec12 REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_motion_all_derived_motion_ids_motion_t PRIMARY KEY (all_origin_id, all_derived_motion_id)
+    CONSTRAINT pk_nm_motion_all_derived_motion_ids_motion_t
+        PRIMARY KEY (all_origin_id, all_derived_motion_id)
 );
-CREATE INDEX idx_nm_motion_all_derived_motion_ids_motion_t_all_origin_id ON nm_motion_all_derived_motion_ids_motion_t (all_origin_id);
-CREATE INDEX idx_nm_motion_all_derived_motion_ids_motion_t_all_derivee757fda ON nm_motion_all_derived_motion_ids_motion_t (all_derived_motion_id);
+CREATE INDEX idx_nm_motion_all_derived_motion_ids_motion_t_all_origin_id ON nm_motion_all_derived_motion_ids_motion_t (
+    all_origin_id
+);
+CREATE INDEX idx_nm_motion_all_derived_motion_ids_motion_t_all_derivee757fda ON nm_motion_all_derived_motion_ids_motion_t (
+    all_derived_motion_id
+);
 
 CREATE TABLE nm_motion_identical_motion_ids_motion_t (
     identical_motion_id_1 integer
         CONSTRAINT required_nm_motion_identical_motion_ids_motion_t_identic027cd64 NOT NULL
-        CONSTRAINT fk_nm_motion_identical_motion_ids_motion_t_identical_motcb3785b REFERENCES motion_t (id)
+        CONSTRAINT fk_nm_motion_identical_motion_ids_motion_t_identical_motcb3785b REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     identical_motion_id_2 integer
         CONSTRAINT required_nm_motion_identical_motion_ids_motion_t_identic21a923f NOT NULL
-        CONSTRAINT fk_nm_motion_identical_motion_ids_motion_t_identical_mot4e10b0c REFERENCES motion_t (id)
+        CONSTRAINT fk_nm_motion_identical_motion_ids_motion_t_identical_mot4e10b0c REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_motion_identical_motion_ids_motion_t PRIMARY KEY (identical_motion_id_1, identical_motion_id_2)
+    CONSTRAINT pk_nm_motion_identical_motion_ids_motion_t
+        PRIMARY KEY (identical_motion_id_1, identical_motion_id_2)
 );
-CREATE INDEX idx_nm_motion_identical_motion_ids_motion_t_identical_mo6988270 ON nm_motion_identical_motion_ids_motion_t (identical_motion_id_1);
-CREATE INDEX idx_nm_motion_identical_motion_ids_motion_t_identical_moe0b67bf ON nm_motion_identical_motion_ids_motion_t (identical_motion_id_2);
+CREATE INDEX idx_nm_motion_identical_motion_ids_motion_t_identical_mo6988270 ON nm_motion_identical_motion_ids_motion_t (
+    identical_motion_id_1
+);
+CREATE INDEX idx_nm_motion_identical_motion_ids_motion_t_identical_moe0b67bf ON nm_motion_identical_motion_ids_motion_t (
+    identical_motion_id_2
+);
 
 CREATE TABLE gm_motion_state_extension_reference_ids_t (
     motion_id integer
         CONSTRAINT required_gm_motion_state_extension_reference_ids_t_motion_id NOT NULL
-        CONSTRAINT fk_gm_motion_state_extension_reference_ids_t_motion_id_m49e5f09 REFERENCES motion_t(id)
+        CONSTRAINT fk_gm_motion_state_extension_reference_ids_t_motion_id_m49e5f09 REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     state_extension_reference_id varchar(100)
         CONSTRAINT required_gm_motion_state_extension_reference_ids_t_statea0d97fd NOT NULL,
     state_extension_reference_id_motion_id integer
-        CONSTRAINT generated_always_as_motion_state_extension_reference_id GENERATED ALWAYS AS (CASE WHEN split_part(state_extension_reference_id, '/', 1) = 'motion' THEN cast(split_part(state_extension_reference_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_motion_state_extension_reference_ids_t_state_exten1eb8dcc REFERENCES motion_t(id)
+        CONSTRAINT generated_always_as_motion_state_extension_reference_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(state_extension_reference_id, '/', 1) = 'motion'
+                    THEN
+                        cast(
+                            split_part(
+                                state_extension_reference_id, '/', 2
+                            ) AS integer
+                        )
+            END
+        ) STORED
+        CONSTRAINT fk_gm_motion_state_extension_reference_ids_t_state_exten1eb8dcc REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT valid_motion_state_extension_reference_id_part1 CHECK (split_part(state_extension_reference_id, '/', 1) IN ('motion')),
-    CONSTRAINT unique_motion_id_state_extension_reference_id UNIQUE (motion_id, state_extension_reference_id)
+    CONSTRAINT valid_motion_state_extension_reference_id_part1
+        CHECK (split_part(state_extension_reference_id, '/', 1) IN ('motion')),
+    CONSTRAINT unique_motion_id_state_extension_reference_id
+        UNIQUE (motion_id, state_extension_reference_id)
 );
-CREATE INDEX idx_gm_motion_state_extension_reference_ids_t_motion_id ON gm_motion_state_extension_reference_ids_t (motion_id);
-CREATE INDEX idx_gm_motion_state_extension_reference_ids_t_state_exte869c61b ON gm_motion_state_extension_reference_ids_t (state_extension_reference_id);
-CREATE INDEX idx_gm_motion_state_extension_reference_ids_t_state_extee77cee3 ON gm_motion_state_extension_reference_ids_t (state_extension_reference_id_motion_id);
+CREATE INDEX idx_gm_motion_state_extension_reference_ids_t_motion_id ON gm_motion_state_extension_reference_ids_t (
+    motion_id
+);
+CREATE INDEX idx_gm_motion_state_extension_reference_ids_t_state_exte869c61b ON gm_motion_state_extension_reference_ids_t (
+    state_extension_reference_id
+);
+CREATE INDEX idx_gm_motion_state_extension_reference_ids_t_state_extee77cee3 ON gm_motion_state_extension_reference_ids_t (
+    state_extension_reference_id_motion_id
+);
 
 CREATE TABLE gm_motion_recommendation_extension_reference_ids_t (
     motion_id integer
         CONSTRAINT required_gm_motion_recommendation_extension_reference_ida5b58c4 NOT NULL
-        CONSTRAINT fk_gm_motion_recommendation_extension_reference_ids_t_mo331611e REFERENCES motion_t(id)
+        CONSTRAINT fk_gm_motion_recommendation_extension_reference_ids_t_mo331611e REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     recommendation_extension_reference_id varchar(100)
         CONSTRAINT required_gm_motion_recommendation_extension_reference_id07dc8df NOT NULL,
     recommendation_extension_reference_id_motion_id integer
-        CONSTRAINT generated_always_as_motion_recommendation_extension_refe8d13a13 GENERATED ALWAYS AS (CASE WHEN split_part(recommendation_extension_reference_id, '/', 1) = 'motion' THEN cast(split_part(recommendation_extension_reference_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_motion_recommendation_extension_reference_ids_t_re6acbf83 REFERENCES motion_t(id)
+        CONSTRAINT generated_always_as_motion_recommendation_extension_refe8d13a13 GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(recommendation_extension_reference_id, '/', 1)
+                    = 'motion'
+                    THEN
+                        cast(
+                            split_part(
+                                recommendation_extension_reference_id, '/', 2
+                            ) AS integer
+                        )
+            END
+        ) STORED
+        CONSTRAINT fk_gm_motion_recommendation_extension_reference_ids_t_re6acbf83 REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT valid_motion_recommendation_extension_reference_id_part1 CHECK (split_part(recommendation_extension_reference_id, '/', 1) IN ('motion')),
-    CONSTRAINT unique_motion_id_recommendation_extension_reference_id UNIQUE (motion_id, recommendation_extension_reference_id)
+    CONSTRAINT valid_motion_recommendation_extension_reference_id_part1
+        CHECK (split_part(recommendation_extension_reference_id, '/', 1) IN ('motion')),
+    CONSTRAINT unique_motion_id_recommendation_extension_reference_id
+        UNIQUE (motion_id, recommendation_extension_reference_id)
 );
-CREATE INDEX idx_gm_motion_recommendation_extension_reference_ids_t_m81631d0 ON gm_motion_recommendation_extension_reference_ids_t (motion_id);
-CREATE INDEX idx_gm_motion_recommendation_extension_reference_ids_t_r6488b59 ON gm_motion_recommendation_extension_reference_ids_t (recommendation_extension_reference_id);
-CREATE INDEX idx_gm_motion_recommendation_extension_reference_ids_t_r1489537 ON gm_motion_recommendation_extension_reference_ids_t (recommendation_extension_reference_id_motion_id);
+CREATE INDEX idx_gm_motion_recommendation_extension_reference_ids_t_m81631d0 ON gm_motion_recommendation_extension_reference_ids_t (
+    motion_id
+);
+CREATE INDEX idx_gm_motion_recommendation_extension_reference_ids_t_r6488b59 ON gm_motion_recommendation_extension_reference_ids_t (
+    recommendation_extension_reference_id
+);
+CREATE INDEX idx_gm_motion_recommendation_extension_reference_ids_t_r1489537 ON gm_motion_recommendation_extension_reference_ids_t (
+    recommendation_extension_reference_id_motion_id
+);
 
 CREATE TABLE nm_motion_state_next_state_ids_motion_state_t (
     previous_state_id integer
         CONSTRAINT required_nm_motion_state_next_state_ids_motion_state_t_p18166f0 NOT NULL
-        CONSTRAINT fk_nm_motion_state_next_state_ids_motion_state_t_previou40712f2 REFERENCES motion_state_t (id)
+        CONSTRAINT fk_nm_motion_state_next_state_ids_motion_state_t_previou40712f2 REFERENCES motion_state_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     next_state_id integer
         CONSTRAINT required_nm_motion_state_next_state_ids_motion_state_t_n82ff19d NOT NULL
-        CONSTRAINT fk_nm_motion_state_next_state_ids_motion_state_t_next_st820d55c REFERENCES motion_state_t (id)
+        CONSTRAINT fk_nm_motion_state_next_state_ids_motion_state_t_next_st820d55c REFERENCES motion_state_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT pk_nm_motion_state_next_state_ids_motion_state_t PRIMARY KEY (previous_state_id, next_state_id)
+    CONSTRAINT pk_nm_motion_state_next_state_ids_motion_state_t
+        PRIMARY KEY (previous_state_id, next_state_id)
 );
-CREATE INDEX idx_nm_motion_state_next_state_ids_motion_state_t_previoa964ca1 ON nm_motion_state_next_state_ids_motion_state_t (previous_state_id);
-CREATE INDEX idx_nm_motion_state_next_state_ids_motion_state_t_next_state_id ON nm_motion_state_next_state_ids_motion_state_t (next_state_id);
+CREATE INDEX idx_nm_motion_state_next_state_ids_motion_state_t_previoa964ca1 ON nm_motion_state_next_state_ids_motion_state_t (
+    previous_state_id
+);
+CREATE INDEX idx_nm_motion_state_next_state_ids_motion_state_t_next_state_id ON nm_motion_state_next_state_ids_motion_state_t (
+    next_state_id
+);
 
 CREATE TABLE gm_organization_tag_tagged_ids_t (
     organization_tag_id integer
         CONSTRAINT required_gm_organization_tag_tagged_ids_t_organization_tag_id NOT NULL
-        CONSTRAINT fk_gm_organization_tag_tagged_ids_t_organization_tag_id_4c0ab0b REFERENCES organization_tag_t(id)
+        CONSTRAINT fk_gm_organization_tag_tagged_ids_t_organization_tag_id_4c0ab0b REFERENCES organization_tag_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     tagged_id varchar(100)
         CONSTRAINT required_gm_organization_tag_tagged_ids_t_tagged_id NOT NULL,
     tagged_id_committee_id integer
-        CONSTRAINT generated_always_as_organization_tag_tagged_id GENERATED ALWAYS AS (CASE WHEN split_part(tagged_id, '/', 1) = 'committee' THEN cast(split_part(tagged_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_organization_tag_tagged_ids_t_tagged_id_committee_c4b8172 REFERENCES committee_t(id)
+        CONSTRAINT generated_always_as_organization_tag_tagged_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(tagged_id, '/', 1) = 'committee'
+                    THEN cast(split_part(tagged_id, '/', 2) AS integer)
+            END
+        ) STORED
+        CONSTRAINT fk_gm_organization_tag_tagged_ids_t_tagged_id_committee_c4b8172 REFERENCES committee_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     tagged_id_meeting_id integer
-        CONSTRAINT generated_always_as_organization_tag_tagged_id GENERATED ALWAYS AS (CASE WHEN split_part(tagged_id, '/', 1) = 'meeting' THEN cast(split_part(tagged_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_organization_tag_tagged_ids_t_tagged_id_meeting_id97a619f REFERENCES meeting_t(id)
+        CONSTRAINT generated_always_as_organization_tag_tagged_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(tagged_id, '/', 1) = 'meeting'
+                    THEN cast(split_part(tagged_id, '/', 2) AS integer)
+            END
+        ) STORED
+        CONSTRAINT fk_gm_organization_tag_tagged_ids_t_tagged_id_meeting_id97a619f REFERENCES meeting_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT valid_organization_tag_tagged_id_part1 CHECK (split_part(tagged_id, '/', 1) IN ('committee', 'meeting')),
-    CONSTRAINT unique_organization_tag_id_tagged_id UNIQUE (organization_tag_id, tagged_id)
+    CONSTRAINT valid_organization_tag_tagged_id_part1
+        CHECK (split_part(tagged_id, '/', 1) IN ('committee', 'meeting')),
+    CONSTRAINT unique_organization_tag_id_tagged_id
+        UNIQUE (organization_tag_id, tagged_id)
 );
-CREATE INDEX idx_gm_organization_tag_tagged_ids_t_organization_tag_id ON gm_organization_tag_tagged_ids_t (organization_tag_id);
-CREATE INDEX idx_gm_organization_tag_tagged_ids_t_tagged_id ON gm_organization_tag_tagged_ids_t (tagged_id);
-CREATE INDEX idx_gm_organization_tag_tagged_ids_t_tagged_id_committee_id ON gm_organization_tag_tagged_ids_t (tagged_id_committee_id);
-CREATE INDEX idx_gm_organization_tag_tagged_ids_t_tagged_id_meeting_id ON gm_organization_tag_tagged_ids_t (tagged_id_meeting_id);
+CREATE INDEX idx_gm_organization_tag_tagged_ids_t_organization_tag_id ON gm_organization_tag_tagged_ids_t (
+    organization_tag_id
+);
+CREATE INDEX idx_gm_organization_tag_tagged_ids_t_tagged_id ON gm_organization_tag_tagged_ids_t (
+    tagged_id
+);
+CREATE INDEX idx_gm_organization_tag_tagged_ids_t_tagged_id_committee_id ON gm_organization_tag_tagged_ids_t (
+    tagged_id_committee_id
+);
+CREATE INDEX idx_gm_organization_tag_tagged_ids_t_tagged_id_meeting_id ON gm_organization_tag_tagged_ids_t (
+    tagged_id_meeting_id
+);
 
 CREATE TABLE nm_poll_voted_ids_user_t (
     poll_id integer
         CONSTRAINT required_nm_poll_voted_ids_user_t_poll_id NOT NULL
-        CONSTRAINT fk_nm_poll_voted_ids_user_t_poll_id_poll_t_id REFERENCES poll_t (id)
+        CONSTRAINT fk_nm_poll_voted_ids_user_t_poll_id_poll_t_id REFERENCES poll_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     user_id integer
         CONSTRAINT required_nm_poll_voted_ids_user_t_user_id NOT NULL
-        CONSTRAINT fk_nm_poll_voted_ids_user_t_user_id_user_t_id REFERENCES user_t (id)
+        CONSTRAINT fk_nm_poll_voted_ids_user_t_user_id_user_t_id REFERENCES user_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     CONSTRAINT pk_nm_poll_voted_ids_user_t PRIMARY KEY (poll_id, user_id)
 );
-CREATE INDEX idx_nm_poll_voted_ids_user_t_poll_id ON nm_poll_voted_ids_user_t (poll_id);
-CREATE INDEX idx_nm_poll_voted_ids_user_t_user_id ON nm_poll_voted_ids_user_t (user_id);
+CREATE INDEX idx_nm_poll_voted_ids_user_t_poll_id ON nm_poll_voted_ids_user_t (
+    poll_id
+);
+CREATE INDEX idx_nm_poll_voted_ids_user_t_user_id ON nm_poll_voted_ids_user_t (
+    user_id
+);
 
 CREATE TABLE gm_tag_tagged_ids_t (
     tag_id integer
@@ -2960,128 +3519,272 @@ CREATE TABLE gm_tag_tagged_ids_t (
     tagged_id varchar(100)
         CONSTRAINT required_gm_tag_tagged_ids_t_tagged_id NOT NULL,
     tagged_id_agenda_item_id integer
-        CONSTRAINT generated_always_as_tag_tagged_id GENERATED ALWAYS AS (CASE WHEN split_part(tagged_id, '/', 1) = 'agenda_item' THEN cast(split_part(tagged_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_tag_tagged_ids_t_tagged_id_agenda_item_id_agenda_item_id REFERENCES agenda_item_t(id)
+        CONSTRAINT generated_always_as_tag_tagged_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(tagged_id, '/', 1) = 'agenda_item'
+                    THEN cast(split_part(tagged_id, '/', 2) AS integer)
+            END
+        ) STORED
+        CONSTRAINT fk_gm_tag_tagged_ids_t_tagged_id_agenda_item_id_agenda_item_id REFERENCES agenda_item_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     tagged_id_assignment_id integer
-        CONSTRAINT generated_always_as_tag_tagged_id GENERATED ALWAYS AS (CASE WHEN split_part(tagged_id, '/', 1) = 'assignment' THEN cast(split_part(tagged_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_tag_tagged_ids_t_tagged_id_assignment_id_assignment_id REFERENCES assignment_t(id)
+        CONSTRAINT generated_always_as_tag_tagged_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(tagged_id, '/', 1) = 'assignment'
+                    THEN cast(split_part(tagged_id, '/', 2) AS integer)
+            END
+        ) STORED
+        CONSTRAINT fk_gm_tag_tagged_ids_t_tagged_id_assignment_id_assignment_id REFERENCES assignment_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
     tagged_id_motion_id integer
-        CONSTRAINT generated_always_as_tag_tagged_id GENERATED ALWAYS AS (CASE WHEN split_part(tagged_id, '/', 1) = 'motion' THEN cast(split_part(tagged_id, '/', 2) AS INTEGER) ELSE null END) STORED
-        CONSTRAINT fk_gm_tag_tagged_ids_t_tagged_id_motion_id_motion_id REFERENCES motion_t(id)
+        CONSTRAINT generated_always_as_tag_tagged_id GENERATED ALWAYS AS (
+            CASE
+                WHEN
+                    split_part(tagged_id, '/', 1) = 'motion'
+                    THEN cast(split_part(tagged_id, '/', 2) AS integer)
+            END
+        ) STORED
+        CONSTRAINT fk_gm_tag_tagged_ids_t_tagged_id_motion_id_motion_id REFERENCES motion_t(
+            id
+        )
         ON DELETE CASCADE
         INITIALLY DEFERRED,
-    CONSTRAINT valid_tag_tagged_id_part1 CHECK (split_part(tagged_id, '/', 1) IN ('agenda_item', 'assignment', 'motion')),
+    CONSTRAINT valid_tag_tagged_id_part1
+        CHECK (split_part(tagged_id, '/', 1) IN ('agenda_item', 'assignment', 'motion')),
     CONSTRAINT unique_tag_id_tagged_id UNIQUE (tag_id, tagged_id)
 );
 CREATE INDEX idx_gm_tag_tagged_ids_t_tag_id ON gm_tag_tagged_ids_t (tag_id);
-CREATE INDEX idx_gm_tag_tagged_ids_t_tagged_id ON gm_tag_tagged_ids_t (tagged_id);
-CREATE INDEX idx_gm_tag_tagged_ids_t_tagged_id_agenda_item_id ON gm_tag_tagged_ids_t (tagged_id_agenda_item_id);
-CREATE INDEX idx_gm_tag_tagged_ids_t_tagged_id_assignment_id ON gm_tag_tagged_ids_t (tagged_id_assignment_id);
-CREATE INDEX idx_gm_tag_tagged_ids_t_tagged_id_motion_id ON gm_tag_tagged_ids_t (tagged_id_motion_id);
+CREATE INDEX idx_gm_tag_tagged_ids_t_tagged_id ON gm_tag_tagged_ids_t (
+    tagged_id
+);
+CREATE INDEX idx_gm_tag_tagged_ids_t_tagged_id_agenda_item_id ON gm_tag_tagged_ids_t (
+    tagged_id_agenda_item_id
+);
+CREATE INDEX idx_gm_tag_tagged_ids_t_tagged_id_assignment_id ON gm_tag_tagged_ids_t (
+    tagged_id_assignment_id
+);
+CREATE INDEX idx_gm_tag_tagged_ids_t_tagged_id_motion_id ON gm_tag_tagged_ids_t (
+    tagged_id_motion_id
+);
 
 
 -- View definitions
 
-CREATE VIEW "action_worker" AS SELECT * FROM action_worker_t a;
+CREATE VIEW "action_worker" AS SELECT * FROM action_worker_t;
 
 
-CREATE VIEW "agenda_item" AS SELECT *,
-(select array_agg(ai.id ORDER BY ai.id) from agenda_item_t ai where ai.parent_id = a.id) as child_ids,
-(select array_agg(g.tag_id ORDER BY g.tag_id) from gm_tag_tagged_ids_t g where g.tagged_id_agenda_item_id = a.id) as tag_ids,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.content_object_id_agenda_item_id = a.id) as projection_ids
-FROM agenda_item_t a;
+CREATE VIEW "agenda_item" AS SELECT
+*,
+(SELECT array_agg(ai.id
+ORDER BY ai.id) FROM agenda_item_t AS ai
+WHERE ai.parent_id = a.id
+) AS child_ids,
+(SELECT array_agg(g.tag_id
+ORDER BY g.tag_id) FROM gm_tag_tagged_ids_t AS g
+WHERE g.tagged_id_agenda_item_id = a.id
+) AS tag_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.content_object_id_agenda_item_id = a.id
+) AS projection_ids
+FROM agenda_item_t AS a;
 
 
-CREATE VIEW "assignment" AS SELECT *,
-(select array_agg(ac.id ORDER BY ac.id) from assignment_candidate_t ac where ac.assignment_id = a.id) as candidate_ids,
-(select array_agg(p.id ORDER BY p.id) from poll_t p where p.content_object_id_assignment_id = a.id) as poll_ids,
-(select ai.id from agenda_item_t ai where ai.content_object_id_assignment_id = a.id) as agenda_item_id,
-(select l.id from list_of_speakers_t l where l.content_object_id_assignment_id = a.id) as list_of_speakers_id,
-(select array_agg(g.tag_id ORDER BY g.tag_id) from gm_tag_tagged_ids_t g where g.tagged_id_assignment_id = a.id) as tag_ids,
-(select array_agg(g.meeting_mediafile_id ORDER BY g.meeting_mediafile_id) from gm_meeting_mediafile_attachment_ids_t g where g.attachment_id_assignment_id = a.id) as attachment_meeting_mediafile_ids,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.content_object_id_assignment_id = a.id) as projection_ids,
-(select array_agg(h.id ORDER BY h.id) from history_entry_t h where h.model_id_assignment_id = a.id) as history_entry_ids
-FROM assignment_t a;
+CREATE VIEW "assignment" AS SELECT
+*,
+(SELECT array_agg(ac.id
+ORDER BY ac.id) FROM assignment_candidate_t AS ac
+WHERE ac.assignment_id = a.id
+) AS candidate_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM poll_t AS p
+WHERE p.content_object_id_assignment_id = a.id
+) AS poll_ids,
+(SELECT ai.id FROM agenda_item_t AS ai
+WHERE ai.content_object_id_assignment_id = a.id
+) AS agenda_item_id,
+(SELECT l.id FROM list_of_speakers_t AS l
+WHERE l.content_object_id_assignment_id = a.id
+) AS list_of_speakers_id,
+(SELECT array_agg(g.tag_id
+ORDER BY g.tag_id) FROM gm_tag_tagged_ids_t AS g
+WHERE g.tagged_id_assignment_id = a.id
+) AS tag_ids,
+(SELECT array_agg(g.meeting_mediafile_id
+ORDER BY g.meeting_mediafile_id) FROM gm_meeting_mediafile_attachment_ids_t AS g
+WHERE g.attachment_id_assignment_id = a.id
+) AS attachment_meeting_mediafile_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.content_object_id_assignment_id = a.id
+) AS projection_ids,
+(SELECT array_agg(h.id
+ORDER BY h.id) FROM history_entry_t AS h
+WHERE h.model_id_assignment_id = a.id
+) AS history_entry_ids
+FROM assignment_t AS a;
 
 
-CREATE VIEW "assignment_candidate" AS SELECT * FROM assignment_candidate_t a;
+CREATE VIEW "assignment_candidate" AS SELECT * FROM assignment_candidate_t;
 
 
-CREATE VIEW "chat_group" AS SELECT *,
-(select array_agg(cm.id ORDER BY cm.id) from chat_message_t cm where cm.chat_group_id = c.id) as chat_message_ids,
-(select array_agg(n.group_id ORDER BY n.group_id) from nm_chat_group_read_group_ids_group_t n where n.chat_group_id = c.id) as read_group_ids,
-(select array_agg(n.group_id ORDER BY n.group_id) from nm_chat_group_write_group_ids_group_t n where n.chat_group_id = c.id) as write_group_ids
-FROM chat_group_t c;
+CREATE VIEW "chat_group" AS SELECT
+*,
+(SELECT array_agg(cm.id
+ORDER BY cm.id) FROM chat_message_t AS cm
+WHERE cm.chat_group_id = c.id
+) AS chat_message_ids,
+(SELECT array_agg(n.group_id
+ORDER BY n.group_id) FROM nm_chat_group_read_group_ids_group_t AS n
+WHERE n.chat_group_id = c.id
+) AS read_group_ids,
+(SELECT array_agg(n.group_id
+ORDER BY n.group_id) FROM nm_chat_group_write_group_ids_group_t AS n
+WHERE n.chat_group_id = c.id
+) AS write_group_ids
+FROM chat_group_t AS c;
 
 
-CREATE VIEW "chat_message" AS SELECT * FROM chat_message_t c;
+CREATE VIEW "chat_message" AS SELECT * FROM chat_message_t;
 
 
-CREATE VIEW "committee" AS SELECT *,
-(select array_agg(m.id ORDER BY m.id) from meeting_t m where m.committee_id = c.id) as meeting_ids,
+CREATE VIEW "committee" AS SELECT
+*,
+(SELECT array_agg(m.id
+ORDER BY m.id) FROM meeting_t AS m
+WHERE m.committee_id = c.id
+) AS meeting_ids,
 (
-  SELECT array_agg(DISTINCT user_id ORDER BY user_id)
+  SELECT array_agg(DISTINCT user_id
+ORDER BY user_id)
   FROM (
     -- Select user_ids from committees meetings
     SELECT mu.user_id
     FROM meeting_t AS m
-    INNER JOIN meeting_user_t AS mu ON mu.meeting_id = m.id
+    INNER JOIN meeting_user_t AS mu ON m.id = mu.meeting_id
     WHERE m.committee_id = c.id
 
     UNION
 
     -- Select user_ids from committee managers
     SELECT cmu.user_id
-    FROM nm_committee_manager_ids_user_t cmu
+    FROM nm_committee_manager_ids_user_t AS cmu
     WHERE cmu.committee_id = c.id
 
     UNION
 
     -- Select user_id from home committees
     SELECT u.id
-    FROM user_t u
+    FROM user_t AS u
     WHERE u.home_committee_id = c.id
-  ) _
+  ) AS _
 ) AS user_ids
 ,
-(select array_agg(n.user_id ORDER BY n.user_id) from nm_committee_manager_ids_user_t n where n.committee_id = c.id) as manager_ids,
-(select array_agg(ct.id ORDER BY ct.id) from committee_t ct where ct.parent_id = c.id) as child_ids,
-(select array_agg(n.all_parent_id ORDER BY n.all_parent_id) from nm_committee_all_child_ids_committee_t n where n.all_child_id = c.id) as all_parent_ids,
-(select array_agg(n.all_child_id ORDER BY n.all_child_id) from nm_committee_all_child_ids_committee_t n where n.all_parent_id = c.id) as all_child_ids,
-(select array_agg(u.id ORDER BY u.id) from user_t u where u.home_committee_id = c.id) as native_user_ids,
-(select array_agg(n.forward_to_committee_id ORDER BY n.forward_to_committee_id) from nm_committee_forward_to_committee_ids_committee_t n where n.receive_forwardings_from_committee_id = c.id) as forward_to_committee_ids,
-(select array_agg(n.receive_forwardings_from_committee_id ORDER BY n.receive_forwardings_from_committee_id) from nm_committee_forward_to_committee_ids_committee_t n where n.forward_to_committee_id = c.id) as receive_forwardings_from_committee_ids,
-(select array_agg(g.organization_tag_id ORDER BY g.organization_tag_id) from gm_organization_tag_tagged_ids_t g where g.tagged_id_committee_id = c.id) as organization_tag_ids
-FROM committee_t c;
+(SELECT array_agg(n.user_id
+ORDER BY n.user_id) FROM nm_committee_manager_ids_user_t AS n
+WHERE n.committee_id = c.id
+) AS manager_ids,
+(SELECT array_agg(ct.id
+ORDER BY ct.id) FROM committee_t AS ct
+WHERE ct.parent_id = c.id
+) AS child_ids,
+(SELECT array_agg(n.all_parent_id
+ORDER BY n.all_parent_id) FROM nm_committee_all_child_ids_committee_t AS n
+WHERE n.all_child_id = c.id
+) AS all_parent_ids,
+(SELECT array_agg(n.all_child_id
+ORDER BY n.all_child_id) FROM nm_committee_all_child_ids_committee_t AS n
+WHERE n.all_parent_id = c.id
+) AS all_child_ids,
+(SELECT array_agg(u.id
+ORDER BY u.id) FROM user_t AS u
+WHERE u.home_committee_id = c.id
+) AS native_user_ids,
+(SELECT array_agg(n.forward_to_committee_id
+ORDER BY n.forward_to_committee_id)
+FROM nm_committee_forward_to_committee_ids_committee_t AS n
+WHERE n.receive_forwardings_from_committee_id = c.id
+) AS forward_to_committee_ids,
+(SELECT array_agg(n.receive_forwardings_from_committee_id
+ORDER BY n.receive_forwardings_from_committee_id)
+FROM nm_committee_forward_to_committee_ids_committee_t AS n
+WHERE n.forward_to_committee_id = c.id
+) AS receive_forwardings_from_committee_ids,
+(SELECT array_agg(g.organization_tag_id
+ORDER BY g.organization_tag_id) FROM gm_organization_tag_tagged_ids_t AS g
+WHERE g.tagged_id_committee_id = c.id
+) AS organization_tag_ids
+FROM committee_t AS c;
 
-comment on column "committee".user_ids is 'Calculated field: All users which are in a group of a meeting, belonging to the committee or beeing manager of the committee';
+COMMENT ON COLUMN "committee".user_ids IS 'Calculated field: All users which are in a group of a meeting, belonging to the committee or beeing manager of the committee';
 
-CREATE VIEW "gender" AS SELECT *,
-(select array_agg(u.id ORDER BY u.id) from user_t u where u.gender_id = g.id) as user_ids
-FROM gender_t g;
+CREATE VIEW "gender" AS SELECT
+*,
+(SELECT array_agg(u.id
+ORDER BY u.id) FROM user_t AS u
+WHERE u.gender_id = g.id
+) AS user_ids
+FROM gender_t AS g;
 
 
-CREATE VIEW "group" AS SELECT *,
-(select array_agg(n.meeting_user_id ORDER BY n.meeting_user_id) from nm_group_meeting_user_ids_meeting_user_t n where n.group_id = g.id) as meeting_user_ids,
-(select m.id from meeting_t m where m.default_group_id = g.id) as default_group_for_meeting_id,
-(select m.id from meeting_t m where m.admin_group_id = g.id) as admin_group_for_meeting_id,
-(select m.id from meeting_t m where m.anonymous_group_id = g.id) as anonymous_group_for_meeting_id,
-(select array_agg(n.meeting_mediafile_id ORDER BY n.meeting_mediafile_id) from nm_group_mmagi_meeting_mediafile_t n where n.group_id = g.id) as meeting_mediafile_access_group_ids,
-(select array_agg(n.meeting_mediafile_id ORDER BY n.meeting_mediafile_id) from nm_group_mmiagi_meeting_mediafile_t n where n.group_id = g.id) as meeting_mediafile_inherited_access_group_ids,
-(select array_agg(n.motion_comment_section_id ORDER BY n.motion_comment_section_id) from nm_group_read_comment_section_ids_motion_comment_section_t n where n.group_id = g.id) as read_comment_section_ids,
-(select array_agg(n.motion_comment_section_id ORDER BY n.motion_comment_section_id) from nm_group_write_comment_section_ids_motion_comment_section_t n where n.group_id = g.id) as write_comment_section_ids,
-(select array_agg(n.chat_group_id ORDER BY n.chat_group_id) from nm_chat_group_read_group_ids_group_t n where n.group_id = g.id) as read_chat_group_ids,
-(select array_agg(n.chat_group_id ORDER BY n.chat_group_id) from nm_chat_group_write_group_ids_group_t n where n.group_id = g.id) as write_chat_group_ids,
-(select array_agg(n.poll_id ORDER BY n.poll_id) from nm_group_poll_ids_poll_t n where n.group_id = g.id) as poll_ids
-FROM group_t g;
+CREATE VIEW "group" AS SELECT
+*,
+(SELECT array_agg(n.meeting_user_id
+ORDER BY n.meeting_user_id) FROM nm_group_meeting_user_ids_meeting_user_t AS n
+WHERE n.group_id = g.id
+) AS meeting_user_ids,
+(SELECT m.id FROM meeting_t AS m
+WHERE m.default_group_id = g.id
+) AS default_group_for_meeting_id,
+(SELECT m.id FROM meeting_t AS m
+WHERE m.admin_group_id = g.id
+) AS admin_group_for_meeting_id,
+(SELECT m.id FROM meeting_t AS m
+WHERE m.anonymous_group_id = g.id
+) AS anonymous_group_for_meeting_id,
+(SELECT array_agg(n.meeting_mediafile_id
+ORDER BY n.meeting_mediafile_id) FROM nm_group_mmagi_meeting_mediafile_t AS n
+WHERE n.group_id = g.id
+) AS meeting_mediafile_access_group_ids,
+(SELECT array_agg(n.meeting_mediafile_id
+ORDER BY n.meeting_mediafile_id) FROM nm_group_mmiagi_meeting_mediafile_t AS n
+WHERE n.group_id = g.id
+) AS meeting_mediafile_inherited_access_group_ids,
+(SELECT array_agg(n.motion_comment_section_id
+ORDER BY n.motion_comment_section_id)
+FROM nm_group_read_comment_section_ids_motion_comment_section_t AS n
+WHERE n.group_id = g.id
+) AS read_comment_section_ids,
+(SELECT array_agg(n.motion_comment_section_id
+ORDER BY n.motion_comment_section_id)
+FROM nm_group_write_comment_section_ids_motion_comment_section_t AS n
+WHERE n.group_id = g.id
+) AS write_comment_section_ids,
+(SELECT array_agg(n.chat_group_id
+ORDER BY n.chat_group_id) FROM nm_chat_group_read_group_ids_group_t AS n
+WHERE n.group_id = g.id
+) AS read_chat_group_ids,
+(SELECT array_agg(n.chat_group_id
+ORDER BY n.chat_group_id) FROM nm_chat_group_write_group_ids_group_t AS n
+WHERE n.group_id = g.id
+) AS write_chat_group_ids,
+(SELECT array_agg(n.poll_id
+ORDER BY n.poll_id) FROM nm_group_poll_ids_poll_t AS n
+WHERE n.group_id = g.id
+) AS poll_ids
+FROM group_t AS g;
 
-comment on column "group".meeting_mediafile_inherited_access_group_ids is 'Calculated field.';
+COMMENT ON COLUMN "group".meeting_mediafile_inherited_access_group_ids IS 'Calculated field.';
 
-CREATE VIEW "history_entry" AS SELECT * FROM history_entry_t h;
+CREATE VIEW "history_entry" AS SELECT * FROM history_entry_t;
 
 
 CREATE VIEW "history_position" AS SELECT *,
@@ -3101,225 +3804,661 @@ FROM idm_mapper_t i;
 CREATE VIEW "idm_mapping" AS SELECT * FROM idm_mapping_t i;
 
 
-CREATE VIEW "import_preview" AS SELECT * FROM import_preview_t i;
+CREATE VIEW "import_preview" AS SELECT * FROM import_preview_t;
 
 
-CREATE VIEW "list_of_speakers" AS SELECT *,
-(select array_agg(s.id ORDER BY s.id) from speaker_t s where s.list_of_speakers_id = l.id) as speaker_ids,
-(select array_agg(s.id ORDER BY s.id) from structure_level_list_of_speakers_t s where s.list_of_speakers_id = l.id) as structure_level_list_of_speakers_ids,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.content_object_id_list_of_speakers_id = l.id) as projection_ids
-FROM list_of_speakers_t l;
+CREATE VIEW "list_of_speakers" AS SELECT
+*,
+(SELECT array_agg(s.id
+ORDER BY s.id) FROM speaker_t AS s
+WHERE s.list_of_speakers_id = l.id
+) AS speaker_ids,
+(SELECT array_agg(s.id
+ORDER BY s.id) FROM structure_level_list_of_speakers_t AS s
+WHERE s.list_of_speakers_id = l.id
+) AS structure_level_list_of_speakers_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.content_object_id_list_of_speakers_id = l.id
+) AS projection_ids
+FROM list_of_speakers_t AS l;
 
 
-CREATE VIEW "mediafile" AS SELECT *,
-(select array_agg(mt.id ORDER BY mt.id) from mediafile_t mt where mt.parent_id = m.id) as child_ids,
-(select array_agg(mm.id ORDER BY mm.id) from meeting_mediafile_t mm where mm.mediafile_id = m.id) as meeting_mediafile_ids
-FROM mediafile_t m;
+CREATE VIEW "mediafile" AS SELECT
+*,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM mediafile_t AS mt
+WHERE mt.parent_id = m.id
+) AS child_ids,
+(SELECT array_agg(mm.id
+ORDER BY mm.id) FROM meeting_mediafile_t AS mm
+WHERE mm.mediafile_id = m.id
+) AS meeting_mediafile_ids
+FROM mediafile_t AS m;
 
 
-CREATE VIEW "meeting" AS SELECT *,
-(select array_agg(g.id ORDER BY g.id) from group_t g where g.used_as_motion_poll_default_id = m.id) as motion_poll_default_group_ids,
-(select array_agg(p.id ORDER BY p.id) from poll_candidate_list_t p where p.meeting_id = m.id) as poll_candidate_list_ids,
-(select array_agg(p.id ORDER BY p.id) from poll_candidate_t p where p.meeting_id = m.id) as poll_candidate_ids,
-(select array_agg(mu.id ORDER BY mu.id) from meeting_user_t mu where mu.meeting_id = m.id) as meeting_user_ids,
-(select array_agg(g.id ORDER BY g.id) from group_t g where g.used_as_assignment_poll_default_id = m.id) as assignment_poll_default_group_ids,
-(select array_agg(g.id ORDER BY g.id) from group_t g where g.used_as_poll_default_id = m.id) as poll_default_group_ids,
-(select array_agg(g.id ORDER BY g.id) from group_t g where g.used_as_topic_poll_default_id = m.id) as topic_poll_default_group_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.meeting_id = m.id) as projector_ids,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.meeting_id = m.id) as all_projection_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_message_t p where p.meeting_id = m.id) as projector_message_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_countdown_t p where p.meeting_id = m.id) as projector_countdown_ids,
-(select array_agg(t.id ORDER BY t.id) from tag_t t where t.meeting_id = m.id) as tag_ids,
-(select array_agg(a.id ORDER BY a.id) from agenda_item_t a where a.meeting_id = m.id) as agenda_item_ids,
-(select array_agg(l.id ORDER BY l.id) from list_of_speakers_t l where l.meeting_id = m.id) as list_of_speakers_ids,
-(select array_agg(s.id ORDER BY s.id) from structure_level_list_of_speakers_t s where s.meeting_id = m.id) as structure_level_list_of_speakers_ids,
-(select array_agg(p.id ORDER BY p.id) from point_of_order_category_t p where p.meeting_id = m.id) as point_of_order_category_ids,
-(select array_agg(s.id ORDER BY s.id) from speaker_t s where s.meeting_id = m.id) as speaker_ids,
-(select array_agg(t.id ORDER BY t.id) from topic_t t where t.meeting_id = m.id) as topic_ids,
-(select array_agg(g.id ORDER BY g.id) from group_t g where g.meeting_id = m.id) as group_ids,
-(select array_agg(mm.id ORDER BY mm.id) from meeting_mediafile_t mm where mm.meeting_id = m.id) as meeting_mediafile_ids,
-(select array_agg(mt.id ORDER BY mt.id) from mediafile_t mt where mt.owner_id_meeting_id = m.id) as mediafile_ids,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.meeting_id = m.id) as motion_ids,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.origin_meeting_id = m.id) as forwarded_motion_ids,
-(select array_agg(mc.id ORDER BY mc.id) from motion_comment_section_t mc where mc.meeting_id = m.id) as motion_comment_section_ids,
-(select array_agg(mc.id ORDER BY mc.id) from motion_category_t mc where mc.meeting_id = m.id) as motion_category_ids,
-(select array_agg(mb.id ORDER BY mb.id) from motion_block_t mb where mb.meeting_id = m.id) as motion_block_ids,
-(select array_agg(mw.id ORDER BY mw.id) from motion_workflow_t mw where mw.meeting_id = m.id) as motion_workflow_ids,
-(select array_agg(mc.id ORDER BY mc.id) from motion_comment_t mc where mc.meeting_id = m.id) as motion_comment_ids,
-(select array_agg(ms.id ORDER BY ms.id) from motion_submitter_t ms where ms.meeting_id = m.id) as motion_submitter_ids,
-(select array_agg(ms.id ORDER BY ms.id) from motion_supporter_t ms where ms.meeting_id = m.id) as motion_supporter_ids,
-(select array_agg(me.id ORDER BY me.id) from motion_editor_t me where me.meeting_id = m.id) as motion_editor_ids,
-(select array_agg(mw.id ORDER BY mw.id) from motion_working_group_speaker_t mw where mw.meeting_id = m.id) as motion_working_group_speaker_ids,
-(select array_agg(mc.id ORDER BY mc.id) from motion_change_recommendation_t mc where mc.meeting_id = m.id) as motion_change_recommendation_ids,
-(select array_agg(ms.id ORDER BY ms.id) from motion_state_t ms where ms.meeting_id = m.id) as motion_state_ids,
-(select array_agg(p.id ORDER BY p.id) from poll_t p where p.meeting_id = m.id) as poll_ids,
-(select array_agg(o.id ORDER BY o.id) from option_t o where o.meeting_id = m.id) as option_ids,
-(select array_agg(v.id ORDER BY v.id) from vote_t v where v.meeting_id = m.id) as vote_ids,
-(select array_agg(a.id ORDER BY a.id) from assignment_t a where a.meeting_id = m.id) as assignment_ids,
-(select array_agg(a.id ORDER BY a.id) from assignment_candidate_t a where a.meeting_id = m.id) as assignment_candidate_ids,
-(select array_agg(p.id ORDER BY p.id) from personal_note_t p where p.meeting_id = m.id) as personal_note_ids,
-(select array_agg(c.id ORDER BY c.id) from chat_group_t c where c.meeting_id = m.id) as chat_group_ids,
-(select array_agg(c.id ORDER BY c.id) from chat_message_t c where c.meeting_id = m.id) as chat_message_ids,
-(select array_agg(s.id ORDER BY s.id) from structure_level_t s where s.meeting_id = m.id) as structure_level_ids,
-(select c.id from committee_t c where c.default_meeting_id = m.id) as default_meeting_for_committee_id,
-(select array_agg(g.organization_tag_id ORDER BY g.organization_tag_id) from gm_organization_tag_tagged_ids_t g where g.tagged_id_meeting_id = m.id) as organization_tag_ids,
-(select array_agg(n.user_id ORDER BY n.user_id) from nm_meeting_present_user_ids_user_t n where n.meeting_id = m.id) as present_user_ids,
+CREATE VIEW "meeting" AS SELECT
+*,
+(SELECT array_agg(g.id
+ORDER BY g.id) FROM group_t AS g
+WHERE g.used_as_motion_poll_default_id = m.id
+) AS motion_poll_default_group_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM poll_candidate_list_t AS p
+WHERE p.meeting_id = m.id
+) AS poll_candidate_list_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM poll_candidate_t AS p
+WHERE p.meeting_id = m.id
+) AS poll_candidate_ids,
+(SELECT array_agg(mu.id
+ORDER BY mu.id) FROM meeting_user_t AS mu
+WHERE mu.meeting_id = m.id
+) AS meeting_user_ids,
+(SELECT array_agg(g.id
+ORDER BY g.id) FROM group_t AS g
+WHERE g.used_as_assignment_poll_default_id = m.id
+) AS assignment_poll_default_group_ids,
+(SELECT array_agg(g.id
+ORDER BY g.id) FROM group_t AS g
+WHERE g.used_as_poll_default_id = m.id
+) AS poll_default_group_ids,
+(SELECT array_agg(g.id
+ORDER BY g.id) FROM group_t AS g
+WHERE g.used_as_topic_poll_default_id = m.id
+) AS topic_poll_default_group_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.meeting_id = m.id
+) AS projector_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.meeting_id = m.id
+) AS all_projection_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_message_t AS p
+WHERE p.meeting_id = m.id
+) AS projector_message_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_countdown_t AS p
+WHERE p.meeting_id = m.id
+) AS projector_countdown_ids,
+(SELECT array_agg(t.id
+ORDER BY t.id) FROM tag_t AS t
+WHERE t.meeting_id = m.id
+) AS tag_ids,
+(SELECT array_agg(a.id
+ORDER BY a.id) FROM agenda_item_t AS a
+WHERE a.meeting_id = m.id
+) AS agenda_item_ids,
+(SELECT array_agg(l.id
+ORDER BY l.id) FROM list_of_speakers_t AS l
+WHERE l.meeting_id = m.id
+) AS list_of_speakers_ids,
+(SELECT array_agg(s.id
+ORDER BY s.id) FROM structure_level_list_of_speakers_t AS s
+WHERE s.meeting_id = m.id
+) AS structure_level_list_of_speakers_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM point_of_order_category_t AS p
+WHERE p.meeting_id = m.id
+) AS point_of_order_category_ids,
+(SELECT array_agg(s.id
+ORDER BY s.id) FROM speaker_t AS s
+WHERE s.meeting_id = m.id
+) AS speaker_ids,
+(SELECT array_agg(t.id
+ORDER BY t.id) FROM topic_t AS t
+WHERE t.meeting_id = m.id
+) AS topic_ids,
+(SELECT array_agg(g.id
+ORDER BY g.id) FROM group_t AS g
+WHERE g.meeting_id = m.id
+) AS group_ids,
+(SELECT array_agg(mm.id
+ORDER BY mm.id) FROM meeting_mediafile_t AS mm
+WHERE mm.meeting_id = m.id
+) AS meeting_mediafile_ids,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM mediafile_t AS mt
+WHERE mt.owner_id_meeting_id = m.id
+) AS mediafile_ids,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.meeting_id = m.id
+) AS motion_ids,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.origin_meeting_id = m.id
+) AS forwarded_motion_ids,
+(SELECT array_agg(mc.id
+ORDER BY mc.id) FROM motion_comment_section_t AS mc
+WHERE mc.meeting_id = m.id
+) AS motion_comment_section_ids,
+(SELECT array_agg(mc.id
+ORDER BY mc.id) FROM motion_category_t AS mc
+WHERE mc.meeting_id = m.id
+) AS motion_category_ids,
+(SELECT array_agg(mb.id
+ORDER BY mb.id) FROM motion_block_t AS mb
+WHERE mb.meeting_id = m.id
+) AS motion_block_ids,
+(SELECT array_agg(mw.id
+ORDER BY mw.id) FROM motion_workflow_t AS mw
+WHERE mw.meeting_id = m.id
+) AS motion_workflow_ids,
+(SELECT array_agg(mc.id
+ORDER BY mc.id) FROM motion_comment_t AS mc
+WHERE mc.meeting_id = m.id
+) AS motion_comment_ids,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_submitter_t AS ms
+WHERE ms.meeting_id = m.id
+) AS motion_submitter_ids,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_supporter_t AS ms
+WHERE ms.meeting_id = m.id
+) AS motion_supporter_ids,
+(SELECT array_agg(me.id
+ORDER BY me.id) FROM motion_editor_t AS me
+WHERE me.meeting_id = m.id
+) AS motion_editor_ids,
+(SELECT array_agg(mw.id
+ORDER BY mw.id) FROM motion_working_group_speaker_t AS mw
+WHERE mw.meeting_id = m.id
+) AS motion_working_group_speaker_ids,
+(SELECT array_agg(mc.id
+ORDER BY mc.id) FROM motion_change_recommendation_t AS mc
+WHERE mc.meeting_id = m.id
+) AS motion_change_recommendation_ids,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_state_t AS ms
+WHERE ms.meeting_id = m.id
+) AS motion_state_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM poll_t AS p
+WHERE p.meeting_id = m.id
+) AS poll_ids,
+(SELECT array_agg(o.id
+ORDER BY o.id) FROM option_t AS o
+WHERE o.meeting_id = m.id
+) AS option_ids,
+(SELECT array_agg(v.id
+ORDER BY v.id) FROM vote_t AS v
+WHERE v.meeting_id = m.id
+) AS vote_ids,
+(SELECT array_agg(a.id
+ORDER BY a.id) FROM assignment_t AS a
+WHERE a.meeting_id = m.id
+) AS assignment_ids,
+(SELECT array_agg(a.id
+ORDER BY a.id) FROM assignment_candidate_t AS a
+WHERE a.meeting_id = m.id
+) AS assignment_candidate_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM personal_note_t AS p
+WHERE p.meeting_id = m.id
+) AS personal_note_ids,
+(SELECT array_agg(c.id
+ORDER BY c.id) FROM chat_group_t AS c
+WHERE c.meeting_id = m.id
+) AS chat_group_ids,
+(SELECT array_agg(c.id
+ORDER BY c.id) FROM chat_message_t AS c
+WHERE c.meeting_id = m.id
+) AS chat_message_ids,
+(SELECT array_agg(s.id
+ORDER BY s.id) FROM structure_level_t AS s
+WHERE s.meeting_id = m.id
+) AS structure_level_ids,
+(SELECT c.id FROM committee_t AS c
+WHERE c.default_meeting_id = m.id
+) AS default_meeting_for_committee_id,
+(SELECT array_agg(g.organization_tag_id
+ORDER BY g.organization_tag_id) FROM gm_organization_tag_tagged_ids_t AS g
+WHERE g.tagged_id_meeting_id = m.id
+) AS organization_tag_ids,
+(SELECT array_agg(n.user_id
+ORDER BY n.user_id) FROM nm_meeting_present_user_ids_user_t AS n
+WHERE n.meeting_id = m.id
+) AS present_user_ids,
 (
-  SELECT array_agg(DISTINCT mu.user_id ORDER BY mu.user_id)
-  FROM meeting_user_t mu
+  SELECT array_agg(DISTINCT mu.user_id
+ORDER BY mu.user_id)
+  FROM meeting_user_t AS mu
   WHERE mu.meeting_id = m.id
 ) AS user_ids
 ,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.content_object_id_meeting_id = m.id) as projection_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_agenda_item_list_in_meeting_id = m.id) as default_projector_agenda_item_list_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_topic_in_meeting_id = m.id) as default_projector_topic_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_list_of_speakers_in_meeting_id = m.id) as default_projector_list_of_speakers_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_current_los_in_meeting_id = m.id) as default_projector_current_los_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_motion_in_meeting_id = m.id) as default_projector_motion_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_amendment_in_meeting_id = m.id) as default_projector_amendment_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_motion_block_in_meeting_id = m.id) as default_projector_motion_block_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_assignment_in_meeting_id = m.id) as default_projector_assignment_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_mediafile_in_meeting_id = m.id) as default_projector_mediafile_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_message_in_meeting_id = m.id) as default_projector_message_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_countdown_in_meeting_id = m.id) as default_projector_countdown_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_assignment_poll_in_meeting_id = m.id) as default_projector_assignment_poll_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_motion_poll_in_meeting_id = m.id) as default_projector_motion_poll_ids,
-(select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_poll_in_meeting_id = m.id) as default_projector_poll_ids,
-(select array_agg(h.id ORDER BY h.id) from history_entry_t h where h.meeting_id = m.id) as relevant_history_entry_ids
-FROM meeting_t m;
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.content_object_id_meeting_id = m.id
+) AS projection_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_agenda_item_list_in_meeting_id = m.id
+) AS default_projector_agenda_item_list_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_topic_in_meeting_id = m.id
+) AS default_projector_topic_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_list_of_speakers_in_meeting_id = m.id
+) AS default_projector_list_of_speakers_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_current_los_in_meeting_id = m.id
+) AS default_projector_current_los_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_motion_in_meeting_id = m.id
+) AS default_projector_motion_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_amendment_in_meeting_id = m.id
+) AS default_projector_amendment_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_motion_block_in_meeting_id = m.id
+) AS default_projector_motion_block_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_assignment_in_meeting_id = m.id
+) AS default_projector_assignment_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_mediafile_in_meeting_id = m.id
+) AS default_projector_mediafile_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_message_in_meeting_id = m.id
+) AS default_projector_message_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_countdown_in_meeting_id = m.id
+) AS default_projector_countdown_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_assignment_poll_in_meeting_id = m.id
+) AS default_projector_assignment_poll_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_motion_poll_in_meeting_id = m.id
+) AS default_projector_motion_poll_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projector_t AS p
+WHERE p.used_as_default_projector_for_poll_in_meeting_id = m.id
+) AS default_projector_poll_ids,
+(SELECT array_agg(h.id
+ORDER BY h.id) FROM history_entry_t AS h
+WHERE h.meeting_id = m.id
+) AS relevant_history_entry_ids
+FROM meeting_t AS m;
 
-comment on column "meeting".user_ids is 'Calculated. All user ids from all users assigned to groups of this meeting.';
+COMMENT ON COLUMN "meeting".user_ids IS 'Calculated. All user ids from all users assigned to groups of this meeting.';
 
-CREATE VIEW "meeting_mediafile" AS SELECT *,
-(select array_agg(n.group_id ORDER BY n.group_id) from nm_group_mmiagi_meeting_mediafile_t n where n.meeting_mediafile_id = m.id) as inherited_access_group_ids,
-(select array_agg(n.group_id ORDER BY n.group_id) from nm_group_mmagi_meeting_mediafile_t n where n.meeting_mediafile_id = m.id) as access_group_ids,
-(select l.id from list_of_speakers_t l where l.content_object_id_meeting_mediafile_id = m.id) as list_of_speakers_id,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.content_object_id_meeting_mediafile_id = m.id) as projection_ids,
-(select array_agg(g.attachment_id ORDER BY g.attachment_id) from gm_meeting_mediafile_attachment_ids_t g where g.meeting_mediafile_id = m.id) as attachment_ids,
-(select m1.id from meeting_t m1 where m1.logo_projector_main_id = m.id) as used_as_logo_projector_main_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.logo_projector_header_id = m.id) as used_as_logo_projector_header_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.logo_web_header_id = m.id) as used_as_logo_web_header_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.logo_pdf_header_l_id = m.id) as used_as_logo_pdf_header_l_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.logo_pdf_header_r_id = m.id) as used_as_logo_pdf_header_r_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.logo_pdf_footer_l_id = m.id) as used_as_logo_pdf_footer_l_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.logo_pdf_footer_r_id = m.id) as used_as_logo_pdf_footer_r_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.logo_pdf_ballot_paper_id = m.id) as used_as_logo_pdf_ballot_paper_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.font_regular_id = m.id) as used_as_font_regular_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.font_italic_id = m.id) as used_as_font_italic_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.font_bold_id = m.id) as used_as_font_bold_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.font_bold_italic_id = m.id) as used_as_font_bold_italic_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.font_monospace_id = m.id) as used_as_font_monospace_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.font_chyron_speaker_name_id = m.id) as used_as_font_chyron_speaker_name_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.font_projector_h1_id = m.id) as used_as_font_projector_h1_in_meeting_id,
-(select m1.id from meeting_t m1 where m1.font_projector_h2_id = m.id) as used_as_font_projector_h2_in_meeting_id
-FROM meeting_mediafile_t m;
+CREATE VIEW "meeting_mediafile" AS SELECT
+*,
+(SELECT array_agg(n.group_id
+ORDER BY n.group_id) FROM nm_group_mmiagi_meeting_mediafile_t AS n
+WHERE n.meeting_mediafile_id = m.id
+) AS inherited_access_group_ids,
+(SELECT array_agg(n.group_id
+ORDER BY n.group_id) FROM nm_group_mmagi_meeting_mediafile_t AS n
+WHERE n.meeting_mediafile_id = m.id
+) AS access_group_ids,
+(SELECT l.id FROM list_of_speakers_t AS l
+WHERE l.content_object_id_meeting_mediafile_id = m.id
+) AS list_of_speakers_id,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.content_object_id_meeting_mediafile_id = m.id
+) AS projection_ids,
+(SELECT array_agg(g.attachment_id
+ORDER BY g.attachment_id) FROM gm_meeting_mediafile_attachment_ids_t AS g
+WHERE g.meeting_mediafile_id = m.id
+) AS attachment_ids,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.logo_projector_main_id = m.id
+) AS used_as_logo_projector_main_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.logo_projector_header_id = m.id
+) AS used_as_logo_projector_header_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.logo_web_header_id = m.id
+) AS used_as_logo_web_header_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.logo_pdf_header_l_id = m.id
+) AS used_as_logo_pdf_header_l_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.logo_pdf_header_r_id = m.id
+) AS used_as_logo_pdf_header_r_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.logo_pdf_footer_l_id = m.id
+) AS used_as_logo_pdf_footer_l_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.logo_pdf_footer_r_id = m.id
+) AS used_as_logo_pdf_footer_r_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.logo_pdf_ballot_paper_id = m.id
+) AS used_as_logo_pdf_ballot_paper_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.font_regular_id = m.id
+) AS used_as_font_regular_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.font_italic_id = m.id
+) AS used_as_font_italic_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.font_bold_id = m.id
+) AS used_as_font_bold_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.font_bold_italic_id = m.id
+) AS used_as_font_bold_italic_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.font_monospace_id = m.id
+) AS used_as_font_monospace_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.font_chyron_speaker_name_id = m.id
+) AS used_as_font_chyron_speaker_name_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.font_projector_h1_id = m.id
+) AS used_as_font_projector_h1_in_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.font_projector_h2_id = m.id
+) AS used_as_font_projector_h2_in_meeting_id
+FROM meeting_mediafile_t AS m;
 
-comment on column "meeting_mediafile".inherited_access_group_ids is 'Calculated in actions. Shows what access group permissions are actually relevant. Calculated as the intersection of this meeting_mediafiles access_group_ids and the related mediafiles potential parent mediafiles inherited_access_group_ids. If the parent has no meeting_mediafile for this meeting, its inherited access group is assumed to be the meetings admin group. If there is no parent, the inherited_access_group_ids is equal to the access_group_ids. If the access_group_ids are empty, the interpretations is that every group has access rights, therefore the parent inherited_access_group_ids are used as-is.';
+COMMENT ON COLUMN "meeting_mediafile".inherited_access_group_ids IS 'Calculated in actions. Shows what access group permissions are actually relevant. Calculated as the intersection of this meeting_mediafiles access_group_ids and the related mediafiles potential parent mediafiles inherited_access_group_ids. If the parent has no meeting_mediafile for this meeting, its inherited access group is assumed to be the meetings admin group. If there is no parent, the inherited_access_group_ids is equal to the access_group_ids. If the access_group_ids are empty, the interpretations is that every group has access rights, therefore the parent inherited_access_group_ids are used as-is.';
 
-CREATE VIEW "meeting_user" AS SELECT *,
-(select array_agg(p.id ORDER BY p.id) from personal_note_t p where p.meeting_user_id = m.id) as personal_note_ids,
-(select array_agg(s.id ORDER BY s.id) from speaker_t s where s.meeting_user_id = m.id) as speaker_ids,
-(select array_agg(ms.id ORDER BY ms.id) from motion_supporter_t ms where ms.meeting_user_id = m.id) as motion_supporter_ids,
-(select array_agg(me.id ORDER BY me.id) from motion_editor_t me where me.meeting_user_id = m.id) as motion_editor_ids,
-(select array_agg(mw.id ORDER BY mw.id) from motion_working_group_speaker_t mw where mw.meeting_user_id = m.id) as motion_working_group_speaker_ids,
-(select array_agg(ms.id ORDER BY ms.id) from motion_submitter_t ms where ms.meeting_user_id = m.id) as motion_submitter_ids,
-(select array_agg(a.id ORDER BY a.id) from assignment_candidate_t a where a.meeting_user_id = m.id) as assignment_candidate_ids,
-(select array_agg(mu.id ORDER BY mu.id) from meeting_user_t mu where mu.vote_delegated_to_id = m.id) as vote_delegations_from_ids,
-(select array_agg(c.id ORDER BY c.id) from chat_message_t c where c.meeting_user_id = m.id) as chat_message_ids,
-(select array_agg(n.group_id ORDER BY n.group_id) from nm_group_meeting_user_ids_meeting_user_t n where n.meeting_user_id = m.id) as group_ids,
-(select array_agg(n.structure_level_id ORDER BY n.structure_level_id) from nm_meeting_user_structure_level_ids_structure_level_t n where n.meeting_user_id = m.id) as structure_level_ids
-FROM meeting_user_t m;
-
-
-CREATE VIEW "motion" AS SELECT *,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.lead_motion_id = m.id) as amendment_ids,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.sort_parent_id = m.id) as sort_child_ids,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.origin_id = m.id) as derived_motion_ids,
-(select array_agg(n.all_origin_id ORDER BY n.all_origin_id) from nm_motion_all_derived_motion_ids_motion_t n where n.all_derived_motion_id = m.id) as all_origin_ids,
-(select array_agg(n.all_derived_motion_id ORDER BY n.all_derived_motion_id) from nm_motion_all_derived_motion_ids_motion_t n where n.all_origin_id = m.id) as all_derived_motion_ids,
-(select array_cat((select array_agg(n.identical_motion_id_1 ORDER BY n.identical_motion_id_1) from nm_motion_identical_motion_ids_motion_t n where n.identical_motion_id_2 = m.id), (select array_agg(n.identical_motion_id_2 ORDER BY n.identical_motion_id_2) from nm_motion_identical_motion_ids_motion_t n where n.identical_motion_id_1 = m.id))) as identical_motion_ids,
-(select array_agg(g.state_extension_reference_id ORDER BY g.state_extension_reference_id) from gm_motion_state_extension_reference_ids_t g where g.motion_id = m.id) as state_extension_reference_ids,
-(select array_agg(g.motion_id ORDER BY g.motion_id) from gm_motion_state_extension_reference_ids_t g where g.state_extension_reference_id_motion_id = m.id) as referenced_in_motion_state_extension_ids,
-(select array_agg(g.recommendation_extension_reference_id ORDER BY g.recommendation_extension_reference_id) from gm_motion_recommendation_extension_reference_ids_t g where g.motion_id = m.id) as recommendation_extension_reference_ids,
-(select array_agg(g.motion_id ORDER BY g.motion_id) from gm_motion_recommendation_extension_reference_ids_t g where g.recommendation_extension_reference_id_motion_id = m.id) as referenced_in_motion_recommendation_extension_ids,
-(select array_agg(ms.id ORDER BY ms.id) from motion_submitter_t ms where ms.motion_id = m.id) as submitter_ids,
-(select array_agg(ms.id ORDER BY ms.id) from motion_supporter_t ms where ms.motion_id = m.id) as supporter_ids,
-(select array_agg(me.id ORDER BY me.id) from motion_editor_t me where me.motion_id = m.id) as editor_ids,
-(select array_agg(mw.id ORDER BY mw.id) from motion_working_group_speaker_t mw where mw.motion_id = m.id) as working_group_speaker_ids,
-(select array_agg(p.id ORDER BY p.id) from poll_t p where p.content_object_id_motion_id = m.id) as poll_ids,
-(select array_agg(o.id ORDER BY o.id) from option_t o where o.content_object_id_motion_id = m.id) as option_ids,
-(select array_agg(mc.id ORDER BY mc.id) from motion_change_recommendation_t mc where mc.motion_id = m.id) as change_recommendation_ids,
-(select array_agg(mc.id ORDER BY mc.id) from motion_comment_t mc where mc.motion_id = m.id) as comment_ids,
-(select a.id from agenda_item_t a where a.content_object_id_motion_id = m.id) as agenda_item_id,
-(select l.id from list_of_speakers_t l where l.content_object_id_motion_id = m.id) as list_of_speakers_id,
-(select array_agg(g.tag_id ORDER BY g.tag_id) from gm_tag_tagged_ids_t g where g.tagged_id_motion_id = m.id) as tag_ids,
-(select array_agg(g.meeting_mediafile_id ORDER BY g.meeting_mediafile_id) from gm_meeting_mediafile_attachment_ids_t g where g.attachment_id_motion_id = m.id) as attachment_meeting_mediafile_ids,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.content_object_id_motion_id = m.id) as projection_ids,
-(select array_agg(p.id ORDER BY p.id) from personal_note_t p where p.content_object_id_motion_id = m.id) as personal_note_ids,
-(select array_agg(h.id ORDER BY h.id) from history_entry_t h where h.model_id_motion_id = m.id) as history_entry_ids
-FROM motion_t m;
-
-
-CREATE VIEW "motion_block" AS SELECT *,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.block_id = m.id) as motion_ids,
-(select a.id from agenda_item_t a where a.content_object_id_motion_block_id = m.id) as agenda_item_id,
-(select l.id from list_of_speakers_t l where l.content_object_id_motion_block_id = m.id) as list_of_speakers_id,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.content_object_id_motion_block_id = m.id) as projection_ids
-FROM motion_block_t m;
-
-
-CREATE VIEW "motion_category" AS SELECT *,
-(select array_agg(mc.id ORDER BY mc.id) from motion_category_t mc where mc.parent_id = m.id) as child_ids,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.category_id = m.id) as motion_ids
-FROM motion_category_t m;
-
-
-CREATE VIEW "motion_change_recommendation" AS SELECT * FROM motion_change_recommendation_t m;
-
-
-CREATE VIEW "motion_comment" AS SELECT * FROM motion_comment_t m;
-
-
-CREATE VIEW "motion_comment_section" AS SELECT *,
-(select array_agg(mc.id ORDER BY mc.id) from motion_comment_t mc where mc.section_id = m.id) as comment_ids,
-(select array_agg(n.group_id ORDER BY n.group_id) from nm_group_read_comment_section_ids_motion_comment_section_t n where n.motion_comment_section_id = m.id) as read_group_ids,
-(select array_agg(n.group_id ORDER BY n.group_id) from nm_group_write_comment_section_ids_motion_comment_section_t n where n.motion_comment_section_id = m.id) as write_group_ids
-FROM motion_comment_section_t m;
-
-
-CREATE VIEW "motion_editor" AS SELECT * FROM motion_editor_t m;
-
-
-CREATE VIEW "motion_state" AS SELECT *,
-(select array_agg(ms.id ORDER BY ms.id) from motion_state_t ms where ms.submitter_withdraw_state_id = m.id) as submitter_withdraw_back_ids,
-(select array_agg(n.next_state_id ORDER BY n.next_state_id) from nm_motion_state_next_state_ids_motion_state_t n where n.previous_state_id = m.id) as next_state_ids,
-(select array_agg(n.previous_state_id ORDER BY n.previous_state_id) from nm_motion_state_next_state_ids_motion_state_t n where n.next_state_id = m.id) as previous_state_ids,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.state_id = m.id) as motion_ids,
-(select array_agg(mt.id ORDER BY mt.id) from motion_t mt where mt.recommendation_id = m.id) as motion_recommendation_ids,
-(select mw.id from motion_workflow_t mw where mw.first_state_id = m.id) as first_state_of_workflow_id
-FROM motion_state_t m;
-
-
-CREATE VIEW "motion_submitter" AS SELECT * FROM motion_submitter_t m;
-
-
-CREATE VIEW "motion_supporter" AS SELECT * FROM motion_supporter_t m;
-
-
-CREATE VIEW "motion_workflow" AS SELECT *,
-(select array_agg(ms.id ORDER BY ms.id) from motion_state_t ms where ms.workflow_id = m.id) as state_ids,
-(select m1.id from meeting_t m1 where m1.motions_default_workflow_id = m.id) as default_workflow_meeting_id,
-(select m1.id from meeting_t m1 where m1.motions_default_amendment_workflow_id = m.id) as default_amendment_workflow_meeting_id
-FROM motion_workflow_t m;
-
-
-CREATE VIEW "motion_working_group_speaker" AS SELECT * FROM motion_working_group_speaker_t m;
+CREATE VIEW "meeting_user" AS SELECT
+*,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM personal_note_t AS p
+WHERE p.meeting_user_id = m.id
+) AS personal_note_ids,
+(SELECT array_agg(s.id
+ORDER BY s.id) FROM speaker_t AS s
+WHERE s.meeting_user_id = m.id
+) AS speaker_ids,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_supporter_t AS ms
+WHERE ms.meeting_user_id = m.id
+) AS motion_supporter_ids,
+(SELECT array_agg(me.id
+ORDER BY me.id) FROM motion_editor_t AS me
+WHERE me.meeting_user_id = m.id
+) AS motion_editor_ids,
+(SELECT array_agg(mw.id
+ORDER BY mw.id) FROM motion_working_group_speaker_t AS mw
+WHERE mw.meeting_user_id = m.id
+) AS motion_working_group_speaker_ids,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_submitter_t AS ms
+WHERE ms.meeting_user_id = m.id
+) AS motion_submitter_ids,
+(SELECT array_agg(a.id
+ORDER BY a.id) FROM assignment_candidate_t AS a
+WHERE a.meeting_user_id = m.id
+) AS assignment_candidate_ids,
+(SELECT array_agg(mu.id
+ORDER BY mu.id) FROM meeting_user_t AS mu
+WHERE mu.vote_delegated_to_id = m.id
+) AS vote_delegations_from_ids,
+(SELECT array_agg(c.id
+ORDER BY c.id) FROM chat_message_t AS c
+WHERE c.meeting_user_id = m.id
+) AS chat_message_ids,
+(SELECT array_agg(n.group_id
+ORDER BY n.group_id) FROM nm_group_meeting_user_ids_meeting_user_t AS n
+WHERE n.meeting_user_id = m.id
+) AS group_ids,
+(SELECT array_agg(n.structure_level_id
+ORDER BY n.structure_level_id)
+FROM nm_meeting_user_structure_level_ids_structure_level_t AS n
+WHERE n.meeting_user_id = m.id
+) AS structure_level_ids
+FROM meeting_user_t AS m;
 
 
-CREATE VIEW "option" AS SELECT *,
-(select p.id from poll_t p where p.global_option_id = o.id) as used_as_global_option_in_poll_id,
-(select array_agg(v.id ORDER BY v.id) from vote_t v where v.option_id = o.id) as vote_ids
-FROM option_t o;
+CREATE VIEW "motion" AS SELECT
+*,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.lead_motion_id = m.id
+) AS amendment_ids,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.sort_parent_id = m.id
+) AS sort_child_ids,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.origin_id = m.id
+) AS derived_motion_ids,
+(SELECT array_agg(n.all_origin_id
+ORDER BY n.all_origin_id) FROM nm_motion_all_derived_motion_ids_motion_t AS n
+WHERE n.all_derived_motion_id = m.id
+) AS all_origin_ids,
+(SELECT array_agg(n.all_derived_motion_id
+ORDER BY n.all_derived_motion_id)
+FROM nm_motion_all_derived_motion_ids_motion_t AS n
+WHERE n.all_origin_id = m.id
+) AS all_derived_motion_ids,
+(SELECT array_cat((SELECT array_agg(n.identical_motion_id_1
+ORDER BY n.identical_motion_id_1)
+FROM nm_motion_identical_motion_ids_motion_t AS n
+WHERE n.identical_motion_id_2 = m.id), (SELECT array_agg(n.identical_motion_id_2
+ORDER BY n.identical_motion_id_2)
+FROM nm_motion_identical_motion_ids_motion_t AS n
+WHERE n.identical_motion_id_1 = m.id))
+) AS identical_motion_ids,
+(SELECT array_agg(g.state_extension_reference_id
+ORDER BY g.state_extension_reference_id)
+FROM gm_motion_state_extension_reference_ids_t AS g
+WHERE g.motion_id = m.id
+) AS state_extension_reference_ids,
+(SELECT array_agg(g.motion_id
+ORDER BY g.motion_id) FROM gm_motion_state_extension_reference_ids_t AS g
+WHERE g.state_extension_reference_id_motion_id = m.id
+) AS referenced_in_motion_state_extension_ids,
+(SELECT array_agg(g.recommendation_extension_reference_id
+ORDER BY g.recommendation_extension_reference_id)
+FROM gm_motion_recommendation_extension_reference_ids_t AS g
+WHERE g.motion_id = m.id
+) AS recommendation_extension_reference_ids,
+(SELECT array_agg(g.motion_id
+ORDER BY g.motion_id)
+FROM gm_motion_recommendation_extension_reference_ids_t AS g
+WHERE g.recommendation_extension_reference_id_motion_id = m.id
+) AS referenced_in_motion_recommendation_extension_ids,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_submitter_t AS ms
+WHERE ms.motion_id = m.id
+) AS submitter_ids,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_supporter_t AS ms
+WHERE ms.motion_id = m.id
+) AS supporter_ids,
+(SELECT array_agg(me.id
+ORDER BY me.id) FROM motion_editor_t AS me
+WHERE me.motion_id = m.id
+) AS editor_ids,
+(SELECT array_agg(mw.id
+ORDER BY mw.id) FROM motion_working_group_speaker_t AS mw
+WHERE mw.motion_id = m.id
+) AS working_group_speaker_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM poll_t AS p
+WHERE p.content_object_id_motion_id = m.id
+) AS poll_ids,
+(SELECT array_agg(o.id
+ORDER BY o.id) FROM option_t AS o
+WHERE o.content_object_id_motion_id = m.id
+) AS option_ids,
+(SELECT array_agg(mc.id
+ORDER BY mc.id) FROM motion_change_recommendation_t AS mc
+WHERE mc.motion_id = m.id
+) AS change_recommendation_ids,
+(SELECT array_agg(mc.id
+ORDER BY mc.id) FROM motion_comment_t AS mc
+WHERE mc.motion_id = m.id
+) AS comment_ids,
+(SELECT a.id FROM agenda_item_t AS a
+WHERE a.content_object_id_motion_id = m.id
+) AS agenda_item_id,
+(SELECT l.id FROM list_of_speakers_t AS l
+WHERE l.content_object_id_motion_id = m.id
+) AS list_of_speakers_id,
+(SELECT array_agg(g.tag_id
+ORDER BY g.tag_id) FROM gm_tag_tagged_ids_t AS g
+WHERE g.tagged_id_motion_id = m.id
+) AS tag_ids,
+(SELECT array_agg(g.meeting_mediafile_id
+ORDER BY g.meeting_mediafile_id) FROM gm_meeting_mediafile_attachment_ids_t AS g
+WHERE g.attachment_id_motion_id = m.id
+) AS attachment_meeting_mediafile_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.content_object_id_motion_id = m.id
+) AS projection_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM personal_note_t AS p
+WHERE p.content_object_id_motion_id = m.id
+) AS personal_note_ids,
+(SELECT array_agg(h.id
+ORDER BY h.id) FROM history_entry_t AS h
+WHERE h.model_id_motion_id = m.id
+) AS history_entry_ids
+FROM motion_t AS m;
+
+
+CREATE VIEW "motion_block" AS SELECT
+*,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.block_id = m.id
+) AS motion_ids,
+(SELECT a.id FROM agenda_item_t AS a
+WHERE a.content_object_id_motion_block_id = m.id
+) AS agenda_item_id,
+(SELECT l.id FROM list_of_speakers_t AS l
+WHERE l.content_object_id_motion_block_id = m.id
+) AS list_of_speakers_id,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.content_object_id_motion_block_id = m.id
+) AS projection_ids
+FROM motion_block_t AS m;
+
+
+CREATE VIEW "motion_category" AS SELECT
+*,
+(SELECT array_agg(mc.id
+ORDER BY mc.id) FROM motion_category_t AS mc
+WHERE mc.parent_id = m.id
+) AS child_ids,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.category_id = m.id
+) AS motion_ids
+FROM motion_category_t AS m;
+
+
+CREATE VIEW "motion_change_recommendation" AS
+SELECT *
+FROM motion_change_recommendation_t;
+
+
+CREATE VIEW "motion_comment" AS SELECT * FROM motion_comment_t;
+
+
+CREATE VIEW "motion_comment_section" AS SELECT
+*,
+(SELECT array_agg(mc.id
+ORDER BY mc.id) FROM motion_comment_t AS mc
+WHERE mc.section_id = m.id
+) AS comment_ids,
+(SELECT array_agg(n.group_id
+ORDER BY n.group_id)
+FROM nm_group_read_comment_section_ids_motion_comment_section_t AS n
+WHERE n.motion_comment_section_id = m.id
+) AS read_group_ids,
+(SELECT array_agg(n.group_id
+ORDER BY n.group_id)
+FROM nm_group_write_comment_section_ids_motion_comment_section_t AS n
+WHERE n.motion_comment_section_id = m.id
+) AS write_group_ids
+FROM motion_comment_section_t AS m;
+
+
+CREATE VIEW "motion_editor" AS SELECT * FROM motion_editor_t;
+
+
+CREATE VIEW "motion_state" AS SELECT
+*,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_state_t AS ms
+WHERE ms.submitter_withdraw_state_id = m.id
+) AS submitter_withdraw_back_ids,
+(SELECT array_agg(n.next_state_id
+ORDER BY n.next_state_id)
+FROM nm_motion_state_next_state_ids_motion_state_t AS n
+WHERE n.previous_state_id = m.id
+) AS next_state_ids,
+(SELECT array_agg(n.previous_state_id
+ORDER BY n.previous_state_id)
+FROM nm_motion_state_next_state_ids_motion_state_t AS n
+WHERE n.next_state_id = m.id
+) AS previous_state_ids,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.state_id = m.id
+) AS motion_ids,
+(SELECT array_agg(mt.id
+ORDER BY mt.id) FROM motion_t AS mt
+WHERE mt.recommendation_id = m.id
+) AS motion_recommendation_ids,
+(SELECT mw.id FROM motion_workflow_t AS mw
+WHERE mw.first_state_id = m.id
+) AS first_state_of_workflow_id
+FROM motion_state_t AS m;
+
+
+CREATE VIEW "motion_submitter" AS SELECT * FROM motion_submitter_t;
+
+
+CREATE VIEW "motion_supporter" AS SELECT * FROM motion_supporter_t;
+
+
+CREATE VIEW "motion_workflow" AS SELECT
+*,
+(SELECT array_agg(ms.id
+ORDER BY ms.id) FROM motion_state_t AS ms
+WHERE ms.workflow_id = m.id
+) AS state_ids,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.motions_default_workflow_id = m.id
+) AS default_workflow_meeting_id,
+(SELECT m1.id FROM meeting_t AS m1
+WHERE m1.motions_default_amendment_workflow_id = m.id
+) AS default_amendment_workflow_meeting_id
+FROM motion_workflow_t AS m;
+
+
+CREATE VIEW "motion_working_group_speaker" AS
+SELECT *
+FROM motion_working_group_speaker_t;
+
+
+CREATE VIEW "option" AS SELECT
+*,
+(SELECT p.id FROM poll_t AS p
+WHERE p.global_option_id = o.id
+) AS used_as_global_option_in_poll_id,
+(SELECT array_agg(v.id
+ORDER BY v.id) FROM vote_t AS v
+WHERE v.option_id = o.id
+) AS vote_ids
+FROM option_t AS o;
 
 
 CREATE VIEW "organization" AS SELECT *,
@@ -3337,141 +4476,257 @@ CREATE VIEW "organization" AS SELECT *,
 FROM organization_t o;
 
 
-CREATE VIEW "organization_tag" AS SELECT *,
-(select array_agg(g.tagged_id ORDER BY g.tagged_id) from gm_organization_tag_tagged_ids_t g where g.organization_tag_id = o.id) as tagged_ids
-FROM organization_tag_t o;
+CREATE VIEW "organization_tag" AS SELECT
+*,
+(SELECT array_agg(g.tagged_id
+ORDER BY g.tagged_id) FROM gm_organization_tag_tagged_ids_t AS g
+WHERE g.organization_tag_id = o.id
+) AS tagged_ids
+FROM organization_tag_t AS o;
 
 
-CREATE VIEW "personal_note" AS SELECT * FROM personal_note_t p;
+CREATE VIEW "personal_note" AS SELECT * FROM personal_note_t;
 
 
-CREATE VIEW "point_of_order_category" AS SELECT *,
-(select array_agg(s.id ORDER BY s.id) from speaker_t s where s.point_of_order_category_id = p.id) as speaker_ids
-FROM point_of_order_category_t p;
+CREATE VIEW "point_of_order_category" AS SELECT
+*,
+(SELECT array_agg(s.id
+ORDER BY s.id) FROM speaker_t AS s
+WHERE s.point_of_order_category_id = p.id
+) AS speaker_ids
+FROM point_of_order_category_t AS p;
 
 
-CREATE VIEW "poll" AS SELECT *,
-(select array_agg(o.id ORDER BY o.id) from option_t o where o.poll_id = p.id) as option_ids,
-(select array_agg(n.user_id ORDER BY n.user_id) from nm_poll_voted_ids_user_t n where n.poll_id = p.id) as voted_ids,
-(select array_agg(n.group_id ORDER BY n.group_id) from nm_group_poll_ids_poll_t n where n.poll_id = p.id) as entitled_group_ids,
-(select array_agg(pt.id ORDER BY pt.id) from projection_t pt where pt.content_object_id_poll_id = p.id) as projection_ids
-FROM poll_t p;
+CREATE VIEW "poll" AS SELECT
+*,
+(SELECT array_agg(o.id
+ORDER BY o.id) FROM option_t AS o
+WHERE o.poll_id = p.id
+) AS option_ids,
+(SELECT array_agg(n.user_id
+ORDER BY n.user_id) FROM nm_poll_voted_ids_user_t AS n
+WHERE n.poll_id = p.id
+) AS voted_ids,
+(SELECT array_agg(n.group_id
+ORDER BY n.group_id) FROM nm_group_poll_ids_poll_t AS n
+WHERE n.poll_id = p.id
+) AS entitled_group_ids,
+(SELECT array_agg(pt.id
+ORDER BY pt.id) FROM projection_t AS pt
+WHERE pt.content_object_id_poll_id = p.id
+) AS projection_ids
+FROM poll_t AS p;
 
 
-CREATE VIEW "poll_candidate" AS SELECT * FROM poll_candidate_t p;
+CREATE VIEW "poll_candidate" AS SELECT * FROM poll_candidate_t;
 
 
-CREATE VIEW "poll_candidate_list" AS SELECT *,
-(select array_agg(pc.id ORDER BY pc.id) from poll_candidate_t pc where pc.poll_candidate_list_id = p.id) as poll_candidate_ids,
-(select o.id from option_t o where o.content_object_id_poll_candidate_list_id = p.id) as option_id
-FROM poll_candidate_list_t p;
+CREATE VIEW "poll_candidate_list" AS SELECT
+*,
+(SELECT array_agg(pc.id
+ORDER BY pc.id) FROM poll_candidate_t AS pc
+WHERE pc.poll_candidate_list_id = p.id
+) AS poll_candidate_ids,
+(SELECT o.id FROM option_t AS o
+WHERE o.content_object_id_poll_candidate_list_id = p.id
+) AS option_id
+FROM poll_candidate_list_t AS p;
 
 
-CREATE VIEW "projection" AS SELECT * FROM projection_t p;
+CREATE VIEW "projection" AS SELECT * FROM projection_t;
 
 
-CREATE VIEW "projector" AS SELECT *,
-(select array_agg(pt.id ORDER BY pt.id) from projection_t pt where pt.current_projector_id = p.id) as current_projection_ids,
-(select array_agg(pt.id ORDER BY pt.id) from projection_t pt where pt.preview_projector_id = p.id) as preview_projection_ids,
-(select array_agg(pt.id ORDER BY pt.id) from projection_t pt where pt.history_projector_id = p.id) as history_projection_ids,
-(select m.id from meeting_t m where m.reference_projector_id = p.id) as used_as_reference_projector_meeting_id
-FROM projector_t p;
+CREATE VIEW "projector" AS SELECT
+*,
+(SELECT array_agg(pt.id
+ORDER BY pt.id) FROM projection_t AS pt
+WHERE pt.current_projector_id = p.id
+) AS current_projection_ids,
+(SELECT array_agg(pt.id
+ORDER BY pt.id) FROM projection_t AS pt
+WHERE pt.preview_projector_id = p.id
+) AS preview_projection_ids,
+(SELECT array_agg(pt.id
+ORDER BY pt.id) FROM projection_t AS pt
+WHERE pt.history_projector_id = p.id
+) AS history_projection_ids,
+(SELECT m.id FROM meeting_t AS m
+WHERE m.reference_projector_id = p.id
+) AS used_as_reference_projector_meeting_id
+FROM projector_t AS p;
 
 
-CREATE VIEW "projector_countdown" AS SELECT *,
-(select array_agg(pt.id ORDER BY pt.id) from projection_t pt where pt.content_object_id_projector_countdown_id = p.id) as projection_ids,
-(select m.id from meeting_t m where m.list_of_speakers_countdown_id = p.id) as used_as_list_of_speakers_countdown_meeting_id,
-(select m.id from meeting_t m where m.poll_countdown_id = p.id) as used_as_poll_countdown_meeting_id
-FROM projector_countdown_t p;
+CREATE VIEW "projector_countdown" AS SELECT
+*,
+(SELECT array_agg(pt.id
+ORDER BY pt.id) FROM projection_t AS pt
+WHERE pt.content_object_id_projector_countdown_id = p.id
+) AS projection_ids,
+(SELECT m.id FROM meeting_t AS m
+WHERE m.list_of_speakers_countdown_id = p.id
+) AS used_as_list_of_speakers_countdown_meeting_id,
+(SELECT m.id FROM meeting_t AS m
+WHERE m.poll_countdown_id = p.id
+) AS used_as_poll_countdown_meeting_id
+FROM projector_countdown_t AS p;
 
 
-CREATE VIEW "projector_message" AS SELECT *,
-(select array_agg(pt.id ORDER BY pt.id) from projection_t pt where pt.content_object_id_projector_message_id = p.id) as projection_ids
-FROM projector_message_t p;
+CREATE VIEW "projector_message" AS SELECT
+*,
+(SELECT array_agg(pt.id
+ORDER BY pt.id) FROM projection_t AS pt
+WHERE pt.content_object_id_projector_message_id = p.id
+) AS projection_ids
+FROM projector_message_t AS p;
 
 
-CREATE VIEW "speaker" AS SELECT * FROM speaker_t s;
+CREATE VIEW "speaker" AS SELECT * FROM speaker_t;
 
 
-CREATE VIEW "structure_level" AS SELECT *,
-(select array_agg(n.meeting_user_id ORDER BY n.meeting_user_id) from nm_meeting_user_structure_level_ids_structure_level_t n where n.structure_level_id = s.id) as meeting_user_ids,
-(select array_agg(sl.id ORDER BY sl.id) from structure_level_list_of_speakers_t sl where sl.structure_level_id = s.id) as structure_level_list_of_speakers_ids
-FROM structure_level_t s;
+CREATE VIEW "structure_level" AS SELECT
+*,
+(SELECT array_agg(n.meeting_user_id
+ORDER BY n.meeting_user_id)
+FROM nm_meeting_user_structure_level_ids_structure_level_t AS n
+WHERE n.structure_level_id = s.id
+) AS meeting_user_ids,
+(SELECT array_agg(sl.id
+ORDER BY sl.id) FROM structure_level_list_of_speakers_t AS sl
+WHERE sl.structure_level_id = s.id
+) AS structure_level_list_of_speakers_ids
+FROM structure_level_t AS s;
 
 
-CREATE VIEW "structure_level_list_of_speakers" AS SELECT *,
-(select array_agg(st.id ORDER BY st.id) from speaker_t st where st.structure_level_list_of_speakers_id = s.id) as speaker_ids
-FROM structure_level_list_of_speakers_t s;
+CREATE VIEW "structure_level_list_of_speakers" AS SELECT
+*,
+(SELECT array_agg(st.id
+ORDER BY st.id) FROM speaker_t AS st
+WHERE st.structure_level_list_of_speakers_id = s.id
+) AS speaker_ids
+FROM structure_level_list_of_speakers_t AS s;
 
 
-CREATE VIEW "tag" AS SELECT *,
-(select array_agg(g.tagged_id ORDER BY g.tagged_id) from gm_tag_tagged_ids_t g where g.tag_id = t.id) as tagged_ids
-FROM tag_t t;
+CREATE VIEW "tag" AS SELECT
+*,
+(SELECT array_agg(g.tagged_id
+ORDER BY g.tagged_id) FROM gm_tag_tagged_ids_t AS g
+WHERE g.tag_id = t.id
+) AS tagged_ids
+FROM tag_t AS t;
 
 
-CREATE VIEW "theme" AS SELECT *,
-(select o.id from organization_t o where o.theme_id = t.id) as theme_for_organization_id
-FROM theme_t t;
+CREATE VIEW "theme" AS SELECT
+*,
+(SELECT o.id FROM organization_t AS o
+WHERE o.theme_id = t.id
+) AS theme_for_organization_id
+FROM theme_t AS t;
 
 
-CREATE VIEW "topic" AS SELECT *,
-(select array_agg(g.meeting_mediafile_id ORDER BY g.meeting_mediafile_id) from gm_meeting_mediafile_attachment_ids_t g where g.attachment_id_topic_id = t.id) as attachment_meeting_mediafile_ids,
-(select a.id from agenda_item_t a where a.content_object_id_topic_id = t.id) as agenda_item_id,
-(select l.id from list_of_speakers_t l where l.content_object_id_topic_id = t.id) as list_of_speakers_id,
-(select array_agg(p.id ORDER BY p.id) from poll_t p where p.content_object_id_topic_id = t.id) as poll_ids,
-(select array_agg(p.id ORDER BY p.id) from projection_t p where p.content_object_id_topic_id = t.id) as projection_ids
-FROM topic_t t;
+CREATE VIEW "topic" AS SELECT
+*,
+(SELECT array_agg(g.meeting_mediafile_id
+ORDER BY g.meeting_mediafile_id) FROM gm_meeting_mediafile_attachment_ids_t AS g
+WHERE g.attachment_id_topic_id = t.id
+) AS attachment_meeting_mediafile_ids,
+(SELECT a.id FROM agenda_item_t AS a
+WHERE a.content_object_id_topic_id = t.id
+) AS agenda_item_id,
+(SELECT l.id FROM list_of_speakers_t AS l
+WHERE l.content_object_id_topic_id = t.id
+) AS list_of_speakers_id,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM poll_t AS p
+WHERE p.content_object_id_topic_id = t.id
+) AS poll_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM projection_t AS p
+WHERE p.content_object_id_topic_id = t.id
+) AS projection_ids
+FROM topic_t AS t;
 
 
-CREATE VIEW "user" AS SELECT *,
-(select array_agg(n.meeting_id ORDER BY n.meeting_id) from nm_meeting_present_user_ids_user_t n where n.user_id = u.id) as is_present_in_meeting_ids,
+CREATE VIEW "user" AS SELECT
+*,
+(SELECT array_agg(n.meeting_id
+ORDER BY n.meeting_id) FROM nm_meeting_present_user_ids_user_t AS n
+WHERE n.user_id = u.id
+) AS is_present_in_meeting_ids,
 (
-  SELECT array_agg(DISTINCT ci.committee_id ORDER BY ci.committee_id)
+  SELECT array_agg(DISTINCT ci.committee_id
+ORDER BY ci.committee_id)
   FROM (
     -- Select committee_ids from meetings the user is part of
     SELECT m.committee_id
     FROM meeting_user_t AS mu
-    INNER JOIN meeting_t AS m ON m.id = mu.meeting_id
+    INNER JOIN meeting_t AS m ON mu.meeting_id = m.id
     WHERE mu.user_id = u.id
 
     UNION
 
     -- Select committee_ids from committee managers
     SELECT cmu.committee_id
-    FROM nm_committee_manager_ids_user_t cmu
+    FROM nm_committee_manager_ids_user_t AS cmu
     WHERE cmu.user_id = u.id
 
     UNION
 
     -- Select home_committee_id from user
     SELECT u_hc.home_committee_id
-    FROM user_t u_hc
-    WHERE u_hc.home_committee_id IS NOT NULL AND u_hc.id = u.id
+    FROM user_t AS u_hc
+    WHERE u_hc.home_committee_id IS NOT Null AND u_hc.id = u.id
   ) AS ci
 ) AS committee_ids
 ,
-(select array_agg(n.committee_id ORDER BY n.committee_id) from nm_committee_manager_ids_user_t n where n.user_id = u.id) as committee_management_ids,
-(select array_agg(m.id ORDER BY m.id) from meeting_user_t m where m.user_id = u.id) as meeting_user_ids,
-(select array_agg(n.poll_id ORDER BY n.poll_id) from nm_poll_voted_ids_user_t n where n.user_id = u.id) as poll_voted_ids,
-(select array_agg(o.id ORDER BY o.id) from option_t o where o.content_object_id_user_id = u.id) as option_ids,
-(select array_agg(v.id ORDER BY v.id) from vote_t v where v.user_id = u.id) as vote_ids,
-(select array_agg(v.id ORDER BY v.id) from vote_t v where v.delegated_user_id = u.id) as delegated_vote_ids,
-(select array_agg(p.id ORDER BY p.id) from poll_candidate_t p where p.user_id = u.id) as poll_candidate_ids,
-(select array_agg(h.id ORDER BY h.id) from history_position_t h where h.user_id = u.id) as history_position_ids,
-(select array_agg(h.id ORDER BY h.id) from history_entry_t h where h.model_id_user_id = u.id) as history_entry_ids,
+(SELECT array_agg(n.committee_id
+ORDER BY n.committee_id) FROM nm_committee_manager_ids_user_t AS n
+WHERE n.user_id = u.id
+) AS committee_management_ids,
+(SELECT array_agg(m.id
+ORDER BY m.id) FROM meeting_user_t AS m
+WHERE m.user_id = u.id
+) AS meeting_user_ids,
+(SELECT array_agg(n.poll_id
+ORDER BY n.poll_id) FROM nm_poll_voted_ids_user_t AS n
+WHERE n.user_id = u.id
+) AS poll_voted_ids,
+(SELECT array_agg(o.id
+ORDER BY o.id) FROM option_t AS o
+WHERE o.content_object_id_user_id = u.id
+) AS option_ids,
+(SELECT array_agg(v.id
+ORDER BY v.id) FROM vote_t AS v
+WHERE v.user_id = u.id
+) AS vote_ids,
+(SELECT array_agg(v.id
+ORDER BY v.id) FROM vote_t AS v
+WHERE v.delegated_user_id = u.id
+) AS delegated_vote_ids,
+(SELECT array_agg(p.id
+ORDER BY p.id) FROM poll_candidate_t AS p
+WHERE p.user_id = u.id
+) AS poll_candidate_ids,
+(SELECT array_agg(h.id
+ORDER BY h.id) FROM history_position_t AS h
+WHERE h.user_id = u.id
+) AS history_position_ids,
+(SELECT array_agg(h.id
+ORDER BY h.id) FROM history_entry_t AS h
+WHERE h.model_id_user_id = u.id
+) AS history_entry_ids,
 (
-  SELECT array_agg(DISTINCT mu.meeting_id ORDER BY mu.meeting_id)
-  FROM meeting_user_t mu
+  SELECT array_agg(DISTINCT mu.meeting_id
+ORDER BY mu.meeting_id)
+  FROM meeting_user_t AS mu
   WHERE mu.user_id = u.id
 ) AS meeting_ids
 
-FROM user_t u;
+FROM user_t AS u;
 
-comment on column "user".committee_ids is 'Calculated field: Returns committee_ids, where the user is manager or member in a meeting';
-comment on column "user".meeting_ids is 'Calculated. All ids from meetings calculated via meeting_user.';
+COMMENT ON COLUMN "user".committee_ids IS 'Calculated field: Returns committee_ids, where the user is manager or member in a meeting';
+COMMENT ON COLUMN "user".meeting_ids IS 'Calculated. All ids from meetings calculated via meeting_user.';
 
-CREATE VIEW "vote" AS SELECT * FROM vote_t v;
-
+CREATE VIEW "vote" AS SELECT * FROM vote_t;
 
 
 -- Alter table relations
@@ -3481,61 +4736,105 @@ ALTER TABLE agenda_item_t ADD CONSTRAINT fk_agenda_item_t_content_object_id_assi
 ALTER TABLE agenda_item_t ADD CONSTRAINT fk_agenda_item_t_content_object_id_topic_id_topic_t_id FOREIGN KEY(content_object_id_topic_id) REFERENCES topic_t(id) INITIALLY DEFERRED;
 ALTER TABLE agenda_item_t ADD CONSTRAINT fk_agenda_item_t_parent_id_agenda_item_t_id FOREIGN KEY(parent_id) REFERENCES agenda_item_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_agenda_item_t_parent_id ON agenda_item_t (parent_id);
-ALTER TABLE agenda_item_t ADD CONSTRAINT fk_agenda_item_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE agenda_item_t ADD CONSTRAINT fk_agenda_item_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_agenda_item_t_meeting_id ON agenda_item_t (meeting_id);
 
-ALTER TABLE assignment_t ADD CONSTRAINT fk_assignment_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE assignment_t ADD CONSTRAINT fk_assignment_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_assignment_t_meeting_id ON assignment_t (meeting_id);
 
-ALTER TABLE assignment_candidate_t ADD CONSTRAINT fk_assignment_candidate_t_assignment_id_assignment_t_id FOREIGN KEY(assignment_id) REFERENCES assignment_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_assignment_candidate_t_assignment_id ON assignment_candidate_t (assignment_id);
-ALTER TABLE assignment_candidate_t ADD CONSTRAINT fk_assignment_candidate_t_meeting_user_id_meeting_user_t_id FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_assignment_candidate_t_meeting_user_id ON assignment_candidate_t (meeting_user_id);
-ALTER TABLE assignment_candidate_t ADD CONSTRAINT fk_assignment_candidate_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_assignment_candidate_t_meeting_id ON assignment_candidate_t (meeting_id);
+ALTER TABLE assignment_candidate_t ADD CONSTRAINT fk_assignment_candidate_t_assignment_id_assignment_t_id
+    FOREIGN KEY (assignment_id) REFERENCES assignment_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_assignment_candidate_t_assignment_id ON assignment_candidate_t (
+    assignment_id
+);
+ALTER TABLE assignment_candidate_t ADD CONSTRAINT fk_assignment_candidate_t_meeting_user_id_meeting_user_t_id
+    FOREIGN KEY (meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_assignment_candidate_t_meeting_user_id ON assignment_candidate_t (
+    meeting_user_id
+);
+ALTER TABLE assignment_candidate_t ADD CONSTRAINT fk_assignment_candidate_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_assignment_candidate_t_meeting_id ON assignment_candidate_t (
+    meeting_id
+);
 
-ALTER TABLE chat_group_t ADD CONSTRAINT fk_chat_group_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE chat_group_t ADD CONSTRAINT fk_chat_group_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_chat_group_t_meeting_id ON chat_group_t (meeting_id);
 
-ALTER TABLE chat_message_t ADD CONSTRAINT fk_chat_message_t_meeting_user_id_meeting_user_t_id FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_chat_message_t_meeting_user_id ON chat_message_t (meeting_user_id);
-ALTER TABLE chat_message_t ADD CONSTRAINT fk_chat_message_t_chat_group_id_chat_group_t_id FOREIGN KEY(chat_group_id) REFERENCES chat_group_t(id) INITIALLY DEFERRED;
+ALTER TABLE chat_message_t ADD CONSTRAINT fk_chat_message_t_meeting_user_id_meeting_user_t_id
+    FOREIGN KEY (meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_chat_message_t_meeting_user_id ON chat_message_t (
+    meeting_user_id
+);
+ALTER TABLE chat_message_t ADD CONSTRAINT fk_chat_message_t_chat_group_id_chat_group_t_id
+    FOREIGN KEY (chat_group_id) REFERENCES chat_group_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_chat_message_t_chat_group_id ON chat_message_t (chat_group_id);
-ALTER TABLE chat_message_t ADD CONSTRAINT fk_chat_message_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE chat_message_t ADD CONSTRAINT fk_chat_message_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_chat_message_t_meeting_id ON chat_message_t (meeting_id);
 
 ALTER TABLE committee_t ADD CONSTRAINT fk_committee_t_default_meeting_id_meeting_t_id FOREIGN KEY(default_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 ALTER TABLE committee_t ADD CONSTRAINT fk_committee_t_parent_id_committee_t_id FOREIGN KEY(parent_id) REFERENCES committee_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_committee_t_parent_id ON committee_t (parent_id);
-ALTER TABLE committee_t ADD CONSTRAINT fk_committee_t_organization_id_organization_t_id FOREIGN KEY(organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
+ALTER TABLE committee_t ADD CONSTRAINT fk_committee_t_organization_id_organization_t_id
+    FOREIGN KEY (organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_committee_t_organization_id ON committee_t (organization_id);
 
-ALTER TABLE gender_t ADD CONSTRAINT fk_gender_t_organization_id_organization_t_id FOREIGN KEY(organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
+ALTER TABLE gender_t ADD CONSTRAINT fk_gender_t_organization_id_organization_t_id
+    FOREIGN KEY (organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_gender_t_organization_id ON gender_t (organization_id);
 
-ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_motion_poll_default_id_meeting_t_id FOREIGN KEY(used_as_motion_poll_default_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_group_t_used_as_motion_poll_default_id ON group_t (used_as_motion_poll_default_id);
-ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_assignment_poll_default_id_meeting_t_id FOREIGN KEY(used_as_assignment_poll_default_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_group_t_used_as_assignment_poll_default_id ON group_t (used_as_assignment_poll_default_id);
-ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_topic_poll_default_id_meeting_t_id FOREIGN KEY(used_as_topic_poll_default_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_group_t_used_as_topic_poll_default_id ON group_t (used_as_topic_poll_default_id);
-ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_poll_default_id_meeting_t_id FOREIGN KEY(used_as_poll_default_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_group_t_used_as_poll_default_id ON group_t (used_as_poll_default_id);
-ALTER TABLE group_t ADD CONSTRAINT fk_group_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_motion_poll_default_id_meeting_t_id
+    FOREIGN KEY (used_as_motion_poll_default_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_group_t_used_as_motion_poll_default_id ON group_t (
+    used_as_motion_poll_default_id
+);
+ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_assignment_poll_default_id_meeting_t_id
+    FOREIGN KEY (used_as_assignment_poll_default_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_group_t_used_as_assignment_poll_default_id ON group_t (
+    used_as_assignment_poll_default_id
+);
+ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_topic_poll_default_id_meeting_t_id
+    FOREIGN KEY (used_as_topic_poll_default_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_group_t_used_as_topic_poll_default_id ON group_t (
+    used_as_topic_poll_default_id
+);
+ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_poll_default_id_meeting_t_id
+    FOREIGN KEY (used_as_poll_default_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_group_t_used_as_poll_default_id ON group_t (
+    used_as_poll_default_id
+);
+ALTER TABLE group_t ADD CONSTRAINT fk_group_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_group_t_meeting_id ON group_t (meeting_id);
 
-ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_model_id_user_id_user_t_id FOREIGN KEY(model_id_user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_history_entry_t_model_id_user_id ON history_entry_t (model_id_user_id);
-ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_model_id_motion_id_motion_t_id FOREIGN KEY(model_id_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_history_entry_t_model_id_motion_id ON history_entry_t (model_id_motion_id);
-ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_model_id_assignment_id_assignment_t_id FOREIGN KEY(model_id_assignment_id) REFERENCES assignment_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_history_entry_t_model_id_assignment_id ON history_entry_t (model_id_assignment_id);
-ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_position_id_history_position_t_id FOREIGN KEY(position_id) REFERENCES history_position_t(id) INITIALLY DEFERRED;
+ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_model_id_user_id_user_t_id
+    FOREIGN KEY (model_id_user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_history_entry_t_model_id_user_id ON history_entry_t (
+    model_id_user_id
+);
+ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_model_id_motion_id_motion_t_id
+    FOREIGN KEY (model_id_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_history_entry_t_model_id_motion_id ON history_entry_t (
+    model_id_motion_id
+);
+ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_model_id_assignment_id_assignment_t_id
+    FOREIGN KEY (model_id_assignment_id) REFERENCES assignment_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_history_entry_t_model_id_assignment_id ON history_entry_t (
+    model_id_assignment_id
+);
+ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_position_id_history_position_t_id
+    FOREIGN KEY (position_id) REFERENCES history_position_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_history_entry_t_position_id ON history_entry_t (position_id);
-ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE history_entry_t ADD CONSTRAINT fk_history_entry_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_history_entry_t_meeting_id ON history_entry_t (meeting_id);
 
-ALTER TABLE history_position_t ADD CONSTRAINT fk_history_position_t_user_id_user_t_id FOREIGN KEY(user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
+ALTER TABLE history_position_t ADD CONSTRAINT fk_history_position_t_user_id_user_t_id
+    FOREIGN KEY (user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_history_position_t_user_id ON history_position_t (user_id);
 
 ALTER TABLE idm_condition_t ADD CONSTRAINT fk_idm_condition_t_mapper_id_idm_mapper_t_id FOREIGN KEY(mapper_id) REFERENCES idm_mapper_t(id) INITIALLY DEFERRED;
@@ -3555,14 +4854,24 @@ ALTER TABLE list_of_speakers_t ADD CONSTRAINT fk_list_of_speakers_t_content_obje
 ALTER TABLE list_of_speakers_t ADD CONSTRAINT fk_list_of_speakers_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_list_of_speakers_t_meeting_id ON list_of_speakers_t (meeting_id);
 
-ALTER TABLE mediafile_t ADD CONSTRAINT fk_mediafile_t_published_to_meetings_in_organization_id_471fd9a FOREIGN KEY(published_to_meetings_in_organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_mediafile_t_published_to_meetings_in_organization_id ON mediafile_t (published_to_meetings_in_organization_id);
-ALTER TABLE mediafile_t ADD CONSTRAINT fk_mediafile_t_parent_id_mediafile_t_id FOREIGN KEY(parent_id) REFERENCES mediafile_t(id) INITIALLY DEFERRED;
+ALTER TABLE mediafile_t ADD CONSTRAINT fk_mediafile_t_published_to_meetings_in_organization_id_471fd9a
+    FOREIGN KEY (published_to_meetings_in_organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_mediafile_t_published_to_meetings_in_organization_id ON mediafile_t (
+    published_to_meetings_in_organization_id
+);
+ALTER TABLE mediafile_t ADD CONSTRAINT fk_mediafile_t_parent_id_mediafile_t_id
+    FOREIGN KEY (parent_id) REFERENCES mediafile_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_mediafile_t_parent_id ON mediafile_t (parent_id);
-ALTER TABLE mediafile_t ADD CONSTRAINT fk_mediafile_t_owner_id_meeting_id_meeting_t_id FOREIGN KEY(owner_id_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_mediafile_t_owner_id_meeting_id ON mediafile_t (owner_id_meeting_id);
-ALTER TABLE mediafile_t ADD CONSTRAINT fk_mediafile_t_owner_id_organization_id_organization_t_id FOREIGN KEY(owner_id_organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_mediafile_t_owner_id_organization_id ON mediafile_t (owner_id_organization_id);
+ALTER TABLE mediafile_t ADD CONSTRAINT fk_mediafile_t_owner_id_meeting_id_meeting_t_id
+    FOREIGN KEY (owner_id_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_mediafile_t_owner_id_meeting_id ON mediafile_t (
+    owner_id_meeting_id
+);
+ALTER TABLE mediafile_t ADD CONSTRAINT fk_mediafile_t_owner_id_organization_id_organization_t_id
+    FOREIGN KEY (owner_id_organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_mediafile_t_owner_id_organization_id ON mediafile_t (
+    owner_id_organization_id
+);
 
 ALTER TABLE meeting_t ADD CONSTRAINT fk_meeting_t_is_active_in_organization_id_organization_t_id FOREIGN KEY(is_active_in_organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_meeting_t_is_active_in_organization_id ON meeting_t (is_active_in_organization_id);
@@ -3597,100 +4906,169 @@ ALTER TABLE meeting_t ADD CONSTRAINT fk_meeting_t_default_group_id_group_t_id FO
 ALTER TABLE meeting_t ADD CONSTRAINT fk_meeting_t_admin_group_id_group_t_id FOREIGN KEY(admin_group_id) REFERENCES group_t(id) INITIALLY DEFERRED;
 ALTER TABLE meeting_t ADD CONSTRAINT fk_meeting_t_anonymous_group_id_group_t_id FOREIGN KEY(anonymous_group_id) REFERENCES group_t(id) INITIALLY DEFERRED;
 
-ALTER TABLE meeting_mediafile_t ADD CONSTRAINT fk_meeting_mediafile_t_mediafile_id_mediafile_t_id FOREIGN KEY(mediafile_id) REFERENCES mediafile_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_meeting_mediafile_t_mediafile_id ON meeting_mediafile_t (mediafile_id);
-ALTER TABLE meeting_mediafile_t ADD CONSTRAINT fk_meeting_mediafile_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_meeting_mediafile_t_meeting_id ON meeting_mediafile_t (meeting_id);
+ALTER TABLE meeting_mediafile_t ADD CONSTRAINT fk_meeting_mediafile_t_mediafile_id_mediafile_t_id
+    FOREIGN KEY (mediafile_id) REFERENCES mediafile_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_meeting_mediafile_t_mediafile_id ON meeting_mediafile_t (
+    mediafile_id
+);
+ALTER TABLE meeting_mediafile_t ADD CONSTRAINT fk_meeting_mediafile_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_meeting_mediafile_t_meeting_id ON meeting_mediafile_t (
+    meeting_id
+);
 
-ALTER TABLE meeting_user_t ADD CONSTRAINT fk_meeting_user_t_user_id_user_t_id FOREIGN KEY(user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
+ALTER TABLE meeting_user_t ADD CONSTRAINT fk_meeting_user_t_user_id_user_t_id
+    FOREIGN KEY (user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_meeting_user_t_user_id ON meeting_user_t (user_id);
-ALTER TABLE meeting_user_t ADD CONSTRAINT fk_meeting_user_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE meeting_user_t ADD CONSTRAINT fk_meeting_user_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_meeting_user_t_meeting_id ON meeting_user_t (meeting_id);
-ALTER TABLE meeting_user_t ADD CONSTRAINT fk_meeting_user_t_vote_delegated_to_id_meeting_user_t_id FOREIGN KEY(vote_delegated_to_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_meeting_user_t_vote_delegated_to_id ON meeting_user_t (vote_delegated_to_id);
+ALTER TABLE meeting_user_t ADD CONSTRAINT fk_meeting_user_t_vote_delegated_to_id_meeting_user_t_id
+    FOREIGN KEY (vote_delegated_to_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_meeting_user_t_vote_delegated_to_id ON meeting_user_t (
+    vote_delegated_to_id
+);
 
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_lead_motion_id_motion_t_id FOREIGN KEY(lead_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_lead_motion_id_motion_t_id
+    FOREIGN KEY (lead_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_lead_motion_id ON motion_t (lead_motion_id);
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_sort_parent_id_motion_t_id FOREIGN KEY(sort_parent_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_sort_parent_id_motion_t_id
+    FOREIGN KEY (sort_parent_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_sort_parent_id ON motion_t (sort_parent_id);
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_origin_id_motion_t_id FOREIGN KEY(origin_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_origin_id_motion_t_id
+    FOREIGN KEY (origin_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_origin_id ON motion_t (origin_id);
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_origin_meeting_id_meeting_t_id FOREIGN KEY(origin_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_origin_meeting_id_meeting_t_id
+    FOREIGN KEY (origin_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_origin_meeting_id ON motion_t (origin_meeting_id);
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_state_id_motion_state_t_id FOREIGN KEY(state_id) REFERENCES motion_state_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_state_id_motion_state_t_id
+    FOREIGN KEY (state_id) REFERENCES motion_state_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_state_id ON motion_t (state_id);
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_recommendation_id_motion_state_t_id FOREIGN KEY(recommendation_id) REFERENCES motion_state_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_recommendation_id_motion_state_t_id
+    FOREIGN KEY (recommendation_id) REFERENCES motion_state_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_recommendation_id ON motion_t (recommendation_id);
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_category_id_motion_category_t_id FOREIGN KEY(category_id) REFERENCES motion_category_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_category_id_motion_category_t_id
+    FOREIGN KEY (category_id) REFERENCES motion_category_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_category_id ON motion_t (category_id);
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_block_id_motion_block_t_id FOREIGN KEY(block_id) REFERENCES motion_block_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_block_id_motion_block_t_id
+    FOREIGN KEY (block_id) REFERENCES motion_block_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_block_id ON motion_t (block_id);
-ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_t ADD CONSTRAINT fk_motion_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_t_meeting_id ON motion_t (meeting_id);
 
-ALTER TABLE motion_block_t ADD CONSTRAINT fk_motion_block_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_block_t ADD CONSTRAINT fk_motion_block_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_block_t_meeting_id ON motion_block_t (meeting_id);
 
-ALTER TABLE motion_category_t ADD CONSTRAINT fk_motion_category_t_parent_id_motion_category_t_id FOREIGN KEY(parent_id) REFERENCES motion_category_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_category_t ADD CONSTRAINT fk_motion_category_t_parent_id_motion_category_t_id
+    FOREIGN KEY (parent_id) REFERENCES motion_category_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_category_t_parent_id ON motion_category_t (parent_id);
-ALTER TABLE motion_category_t ADD CONSTRAINT fk_motion_category_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_category_t ADD CONSTRAINT fk_motion_category_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_category_t_meeting_id ON motion_category_t (meeting_id);
 
-ALTER TABLE motion_change_recommendation_t ADD CONSTRAINT fk_motion_change_recommendation_t_motion_id_motion_t_id FOREIGN KEY(motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_change_recommendation_t_motion_id ON motion_change_recommendation_t (motion_id);
-ALTER TABLE motion_change_recommendation_t ADD CONSTRAINT fk_motion_change_recommendation_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_change_recommendation_t_meeting_id ON motion_change_recommendation_t (meeting_id);
+ALTER TABLE motion_change_recommendation_t ADD CONSTRAINT fk_motion_change_recommendation_t_motion_id_motion_t_id
+    FOREIGN KEY (motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_change_recommendation_t_motion_id ON motion_change_recommendation_t (
+    motion_id
+);
+ALTER TABLE motion_change_recommendation_t ADD CONSTRAINT fk_motion_change_recommendation_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_change_recommendation_t_meeting_id ON motion_change_recommendation_t (
+    meeting_id
+);
 
-ALTER TABLE motion_comment_t ADD CONSTRAINT fk_motion_comment_t_motion_id_motion_t_id FOREIGN KEY(motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_comment_t ADD CONSTRAINT fk_motion_comment_t_motion_id_motion_t_id
+    FOREIGN KEY (motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_comment_t_motion_id ON motion_comment_t (motion_id);
-ALTER TABLE motion_comment_t ADD CONSTRAINT fk_motion_comment_t_section_id_motion_comment_section_t_id FOREIGN KEY(section_id) REFERENCES motion_comment_section_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_comment_t ADD CONSTRAINT fk_motion_comment_t_section_id_motion_comment_section_t_id
+    FOREIGN KEY (section_id) REFERENCES motion_comment_section_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_comment_t_section_id ON motion_comment_t (section_id);
-ALTER TABLE motion_comment_t ADD CONSTRAINT fk_motion_comment_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_comment_t ADD CONSTRAINT fk_motion_comment_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_comment_t_meeting_id ON motion_comment_t (meeting_id);
 
-ALTER TABLE motion_comment_section_t ADD CONSTRAINT fk_motion_comment_section_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_comment_section_t_meeting_id ON motion_comment_section_t (meeting_id);
+ALTER TABLE motion_comment_section_t ADD CONSTRAINT fk_motion_comment_section_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_comment_section_t_meeting_id ON motion_comment_section_t (
+    meeting_id
+);
 
-ALTER TABLE motion_editor_t ADD CONSTRAINT fk_motion_editor_t_meeting_user_id_meeting_user_t_id FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_editor_t_meeting_user_id ON motion_editor_t (meeting_user_id);
-ALTER TABLE motion_editor_t ADD CONSTRAINT fk_motion_editor_t_motion_id_motion_t_id FOREIGN KEY(motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_editor_t ADD CONSTRAINT fk_motion_editor_t_meeting_user_id_meeting_user_t_id
+    FOREIGN KEY (meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_editor_t_meeting_user_id ON motion_editor_t (
+    meeting_user_id
+);
+ALTER TABLE motion_editor_t ADD CONSTRAINT fk_motion_editor_t_motion_id_motion_t_id
+    FOREIGN KEY (motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_editor_t_motion_id ON motion_editor_t (motion_id);
-ALTER TABLE motion_editor_t ADD CONSTRAINT fk_motion_editor_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_editor_t ADD CONSTRAINT fk_motion_editor_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_editor_t_meeting_id ON motion_editor_t (meeting_id);
 
-ALTER TABLE motion_state_t ADD CONSTRAINT fk_motion_state_t_submitter_withdraw_state_id_motion_state_t_id FOREIGN KEY(submitter_withdraw_state_id) REFERENCES motion_state_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_state_t_submitter_withdraw_state_id ON motion_state_t (submitter_withdraw_state_id);
-ALTER TABLE motion_state_t ADD CONSTRAINT fk_motion_state_t_workflow_id_motion_workflow_t_id FOREIGN KEY(workflow_id) REFERENCES motion_workflow_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_state_t ADD CONSTRAINT fk_motion_state_t_submitter_withdraw_state_id_motion_state_t_id
+    FOREIGN KEY (submitter_withdraw_state_id) REFERENCES motion_state_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_state_t_submitter_withdraw_state_id ON motion_state_t (
+    submitter_withdraw_state_id
+);
+ALTER TABLE motion_state_t ADD CONSTRAINT fk_motion_state_t_workflow_id_motion_workflow_t_id
+    FOREIGN KEY (workflow_id) REFERENCES motion_workflow_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_state_t_workflow_id ON motion_state_t (workflow_id);
-ALTER TABLE motion_state_t ADD CONSTRAINT fk_motion_state_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_state_t ADD CONSTRAINT fk_motion_state_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_state_t_meeting_id ON motion_state_t (meeting_id);
 
-ALTER TABLE motion_submitter_t ADD CONSTRAINT fk_motion_submitter_t_meeting_user_id_meeting_user_t_id FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_submitter_t_meeting_user_id ON motion_submitter_t (meeting_user_id);
-ALTER TABLE motion_submitter_t ADD CONSTRAINT fk_motion_submitter_t_motion_id_motion_t_id FOREIGN KEY(motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_submitter_t ADD CONSTRAINT fk_motion_submitter_t_meeting_user_id_meeting_user_t_id
+    FOREIGN KEY (meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_submitter_t_meeting_user_id ON motion_submitter_t (
+    meeting_user_id
+);
+ALTER TABLE motion_submitter_t ADD CONSTRAINT fk_motion_submitter_t_motion_id_motion_t_id
+    FOREIGN KEY (motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_submitter_t_motion_id ON motion_submitter_t (motion_id);
-ALTER TABLE motion_submitter_t ADD CONSTRAINT fk_motion_submitter_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_submitter_t_meeting_id ON motion_submitter_t (meeting_id);
+ALTER TABLE motion_submitter_t ADD CONSTRAINT fk_motion_submitter_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_submitter_t_meeting_id ON motion_submitter_t (
+    meeting_id
+);
 
-ALTER TABLE motion_supporter_t ADD CONSTRAINT fk_motion_supporter_t_meeting_user_id_meeting_user_t_id FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_supporter_t_meeting_user_id ON motion_supporter_t (meeting_user_id);
-ALTER TABLE motion_supporter_t ADD CONSTRAINT fk_motion_supporter_t_motion_id_motion_t_id FOREIGN KEY(motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+ALTER TABLE motion_supporter_t ADD CONSTRAINT fk_motion_supporter_t_meeting_user_id_meeting_user_t_id
+    FOREIGN KEY (meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_supporter_t_meeting_user_id ON motion_supporter_t (
+    meeting_user_id
+);
+ALTER TABLE motion_supporter_t ADD CONSTRAINT fk_motion_supporter_t_motion_id_motion_t_id
+    FOREIGN KEY (motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_supporter_t_motion_id ON motion_supporter_t (motion_id);
-ALTER TABLE motion_supporter_t ADD CONSTRAINT fk_motion_supporter_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_supporter_t_meeting_id ON motion_supporter_t (meeting_id);
+ALTER TABLE motion_supporter_t ADD CONSTRAINT fk_motion_supporter_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_supporter_t_meeting_id ON motion_supporter_t (
+    meeting_id
+);
 
 ALTER TABLE motion_workflow_t ADD CONSTRAINT fk_motion_workflow_t_first_state_id_motion_state_t_id FOREIGN KEY(first_state_id) REFERENCES motion_state_t(id) INITIALLY DEFERRED;
 ALTER TABLE motion_workflow_t ADD CONSTRAINT fk_motion_workflow_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_motion_workflow_t_meeting_id ON motion_workflow_t (meeting_id);
 
-ALTER TABLE motion_working_group_speaker_t ADD CONSTRAINT fk_motion_working_group_speaker_t_meeting_user_id_meetinbc3a7bb FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_working_group_speaker_t_meeting_user_id ON motion_working_group_speaker_t (meeting_user_id);
-ALTER TABLE motion_working_group_speaker_t ADD CONSTRAINT fk_motion_working_group_speaker_t_motion_id_motion_t_id FOREIGN KEY(motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_working_group_speaker_t_motion_id ON motion_working_group_speaker_t (motion_id);
-ALTER TABLE motion_working_group_speaker_t ADD CONSTRAINT fk_motion_working_group_speaker_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_motion_working_group_speaker_t_meeting_id ON motion_working_group_speaker_t (meeting_id);
+ALTER TABLE motion_working_group_speaker_t ADD CONSTRAINT fk_motion_working_group_speaker_t_meeting_user_id_meetinbc3a7bb
+    FOREIGN KEY (meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_working_group_speaker_t_meeting_user_id ON motion_working_group_speaker_t (
+    meeting_user_id
+);
+ALTER TABLE motion_working_group_speaker_t ADD CONSTRAINT fk_motion_working_group_speaker_t_motion_id_motion_t_id
+    FOREIGN KEY (motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_working_group_speaker_t_motion_id ON motion_working_group_speaker_t (
+    motion_id
+);
+ALTER TABLE motion_working_group_speaker_t ADD CONSTRAINT fk_motion_working_group_speaker_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_motion_working_group_speaker_t_meeting_id ON motion_working_group_speaker_t (
+    meeting_id
+);
 
-ALTER TABLE option_t ADD CONSTRAINT fk_option_t_poll_id_poll_t_id FOREIGN KEY(poll_id) REFERENCES poll_t(id) INITIALLY DEFERRED;
+ALTER TABLE option_t ADD CONSTRAINT fk_option_t_poll_id_poll_t_id
+    FOREIGN KEY (poll_id) REFERENCES poll_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_option_t_poll_id ON option_t (poll_id);
 ALTER TABLE option_t ADD CONSTRAINT fk_option_t_content_object_id_motion_id_motion_t_id FOREIGN KEY(content_object_id_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_option_t_content_object_id_motion_id ON option_t (content_object_id_motion_id);
@@ -3702,18 +5080,31 @@ CREATE INDEX idx_option_t_meeting_id ON option_t (meeting_id);
 
 ALTER TABLE organization_t ADD CONSTRAINT fk_organization_t_theme_id_theme_t_id FOREIGN KEY(theme_id) REFERENCES theme_t(id) INITIALLY DEFERRED;
 
-ALTER TABLE organization_tag_t ADD CONSTRAINT fk_organization_tag_t_organization_id_organization_t_id FOREIGN KEY(organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_organization_tag_t_organization_id ON organization_tag_t (organization_id);
+ALTER TABLE organization_tag_t ADD CONSTRAINT fk_organization_tag_t_organization_id_organization_t_id
+    FOREIGN KEY (organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_organization_tag_t_organization_id ON organization_tag_t (
+    organization_id
+);
 
-ALTER TABLE personal_note_t ADD CONSTRAINT fk_personal_note_t_meeting_user_id_meeting_user_t_id FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_personal_note_t_meeting_user_id ON personal_note_t (meeting_user_id);
-ALTER TABLE personal_note_t ADD CONSTRAINT fk_personal_note_t_content_object_id_motion_id_motion_t_id FOREIGN KEY(content_object_id_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_personal_note_t_content_object_id_motion_id ON personal_note_t (content_object_id_motion_id);
-ALTER TABLE personal_note_t ADD CONSTRAINT fk_personal_note_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE personal_note_t ADD CONSTRAINT fk_personal_note_t_meeting_user_id_meeting_user_t_id
+    FOREIGN KEY (meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_personal_note_t_meeting_user_id ON personal_note_t (
+    meeting_user_id
+);
+ALTER TABLE personal_note_t ADD CONSTRAINT fk_personal_note_t_content_object_id_motion_id_motion_t_id
+    FOREIGN KEY (content_object_id_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_personal_note_t_content_object_id_motion_id ON personal_note_t (
+    content_object_id_motion_id
+);
+ALTER TABLE personal_note_t ADD CONSTRAINT fk_personal_note_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_personal_note_t_meeting_id ON personal_note_t (meeting_id);
 
-ALTER TABLE point_of_order_category_t ADD CONSTRAINT fk_point_of_order_category_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_point_of_order_category_t_meeting_id ON point_of_order_category_t (meeting_id);
+ALTER TABLE point_of_order_category_t ADD CONSTRAINT fk_point_of_order_category_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_point_of_order_category_t_meeting_id ON point_of_order_category_t (
+    meeting_id
+);
 
 ALTER TABLE poll_t ADD CONSTRAINT fk_poll_t_content_object_id_motion_id_motion_t_id FOREIGN KEY(content_object_id_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_poll_t_content_object_id_motion_id ON poll_t (content_object_id_motion_id);
@@ -3725,217 +5116,394 @@ ALTER TABLE poll_t ADD CONSTRAINT fk_poll_t_global_option_id_option_t_id FOREIGN
 ALTER TABLE poll_t ADD CONSTRAINT fk_poll_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_poll_t_meeting_id ON poll_t (meeting_id);
 
-ALTER TABLE poll_candidate_t ADD CONSTRAINT fk_poll_candidate_t_poll_candidate_list_id_poll_candidat7fec070 FOREIGN KEY(poll_candidate_list_id) REFERENCES poll_candidate_list_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_poll_candidate_t_poll_candidate_list_id ON poll_candidate_t (poll_candidate_list_id);
-ALTER TABLE poll_candidate_t ADD CONSTRAINT fk_poll_candidate_t_user_id_user_t_id FOREIGN KEY(user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
+ALTER TABLE poll_candidate_t ADD CONSTRAINT fk_poll_candidate_t_poll_candidate_list_id_poll_candidat7fec070
+    FOREIGN KEY (poll_candidate_list_id) REFERENCES poll_candidate_list_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_poll_candidate_t_poll_candidate_list_id ON poll_candidate_t (
+    poll_candidate_list_id
+);
+ALTER TABLE poll_candidate_t ADD CONSTRAINT fk_poll_candidate_t_user_id_user_t_id
+    FOREIGN KEY (user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_poll_candidate_t_user_id ON poll_candidate_t (user_id);
-ALTER TABLE poll_candidate_t ADD CONSTRAINT fk_poll_candidate_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE poll_candidate_t ADD CONSTRAINT fk_poll_candidate_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_poll_candidate_t_meeting_id ON poll_candidate_t (meeting_id);
 
-ALTER TABLE poll_candidate_list_t ADD CONSTRAINT fk_poll_candidate_list_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_poll_candidate_list_t_meeting_id ON poll_candidate_list_t (meeting_id);
+ALTER TABLE poll_candidate_list_t ADD CONSTRAINT fk_poll_candidate_list_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_poll_candidate_list_t_meeting_id ON poll_candidate_list_t (
+    meeting_id
+);
 
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_current_projector_id_projector_t_id FOREIGN KEY(current_projector_id) REFERENCES projector_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_current_projector_id ON projection_t (current_projector_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_preview_projector_id_projector_t_id FOREIGN KEY(preview_projector_id) REFERENCES projector_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_preview_projector_id ON projection_t (preview_projector_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_history_projector_id_projector_t_id FOREIGN KEY(history_projector_id) REFERENCES projector_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_history_projector_id ON projection_t (history_projector_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_meeting_id_meeting_t_id FOREIGN KEY(content_object_id_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_meeting_id ON projection_t (content_object_id_meeting_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_motion_id_motion_t_id FOREIGN KEY(content_object_id_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_motion_id ON projection_t (content_object_id_motion_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_meeting_mediafile_id_m09270d6 FOREIGN KEY(content_object_id_meeting_mediafile_id) REFERENCES meeting_mediafile_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_meeting_mediafile_id ON projection_t (content_object_id_meeting_mediafile_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_list_of_speakers_id_li392b5e1 FOREIGN KEY(content_object_id_list_of_speakers_id) REFERENCES list_of_speakers_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_list_of_speakers_id ON projection_t (content_object_id_list_of_speakers_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_motion_block_id_motioncbb3c5b FOREIGN KEY(content_object_id_motion_block_id) REFERENCES motion_block_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_motion_block_id ON projection_t (content_object_id_motion_block_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_assignment_id_assignment_t_id FOREIGN KEY(content_object_id_assignment_id) REFERENCES assignment_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_assignment_id ON projection_t (content_object_id_assignment_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_agenda_item_id_agenda_bd5d814 FOREIGN KEY(content_object_id_agenda_item_id) REFERENCES agenda_item_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_agenda_item_id ON projection_t (content_object_id_agenda_item_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_topic_id_topic_t_id FOREIGN KEY(content_object_id_topic_id) REFERENCES topic_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_topic_id ON projection_t (content_object_id_topic_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_poll_id_poll_t_id FOREIGN KEY(content_object_id_poll_id) REFERENCES poll_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_poll_id ON projection_t (content_object_id_poll_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_projector_message_id_p5c0a05e FOREIGN KEY(content_object_id_projector_message_id) REFERENCES projector_message_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_projector_message_id ON projection_t (content_object_id_projector_message_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_projector_countdown_id1942f3a FOREIGN KEY(content_object_id_projector_countdown_id) REFERENCES projector_countdown_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projection_t_content_object_id_projector_countdown_id ON projection_t (content_object_id_projector_countdown_id);
-ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_current_projector_id_projector_t_id
+    FOREIGN KEY (current_projector_id) REFERENCES projector_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_current_projector_id ON projection_t (
+    current_projector_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_preview_projector_id_projector_t_id
+    FOREIGN KEY (preview_projector_id) REFERENCES projector_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_preview_projector_id ON projection_t (
+    preview_projector_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_history_projector_id_projector_t_id
+    FOREIGN KEY (history_projector_id) REFERENCES projector_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_history_projector_id ON projection_t (
+    history_projector_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_meeting_id_meeting_t_id
+    FOREIGN KEY (content_object_id_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_meeting_id ON projection_t (
+    content_object_id_meeting_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_motion_id_motion_t_id
+    FOREIGN KEY (content_object_id_motion_id) REFERENCES motion_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_motion_id ON projection_t (
+    content_object_id_motion_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_meeting_mediafile_id_m09270d6
+    FOREIGN KEY (content_object_id_meeting_mediafile_id) REFERENCES meeting_mediafile_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_meeting_mediafile_id ON projection_t (
+    content_object_id_meeting_mediafile_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_list_of_speakers_id_li392b5e1
+    FOREIGN KEY (content_object_id_list_of_speakers_id) REFERENCES list_of_speakers_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_list_of_speakers_id ON projection_t (
+    content_object_id_list_of_speakers_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_motion_block_id_motioncbb3c5b
+    FOREIGN KEY (content_object_id_motion_block_id) REFERENCES motion_block_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_motion_block_id ON projection_t (
+    content_object_id_motion_block_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_assignment_id_assignment_t_id
+    FOREIGN KEY (content_object_id_assignment_id) REFERENCES assignment_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_assignment_id ON projection_t (
+    content_object_id_assignment_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_agenda_item_id_agenda_bd5d814
+    FOREIGN KEY (content_object_id_agenda_item_id) REFERENCES agenda_item_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_agenda_item_id ON projection_t (
+    content_object_id_agenda_item_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_topic_id_topic_t_id
+    FOREIGN KEY (content_object_id_topic_id) REFERENCES topic_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_topic_id ON projection_t (
+    content_object_id_topic_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_poll_id_poll_t_id
+    FOREIGN KEY (content_object_id_poll_id) REFERENCES poll_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_poll_id ON projection_t (
+    content_object_id_poll_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_projector_message_id_p5c0a05e
+    FOREIGN KEY (content_object_id_projector_message_id) REFERENCES projector_message_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_projector_message_id ON projection_t (
+    content_object_id_projector_message_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_content_object_id_projector_countdown_id1942f3a
+    FOREIGN KEY (content_object_id_projector_countdown_id) REFERENCES projector_countdown_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projection_t_content_object_id_projector_countdown_id ON projection_t (
+    content_object_id_projector_countdown_id
+);
+ALTER TABLE projection_t ADD CONSTRAINT fk_projection_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_projection_t_meeting_id ON projection_t (meeting_id);
 
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_agenda_itemca4cc75 FOREIGN KEY(used_as_default_projector_for_agenda_item_list_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_agenda_ite41b5bd9 ON projector_t (used_as_default_projector_for_agenda_item_list_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_topic_in_me0971ea7 FOREIGN KEY(used_as_default_projector_for_topic_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_topic_in_mab361e8 ON projector_t (used_as_default_projector_for_topic_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_list_of_spe619d36f FOREIGN KEY(used_as_default_projector_for_list_of_speakers_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_list_of_spb099704 ON projector_t (used_as_default_projector_for_list_of_speakers_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_current_lose8cefef FOREIGN KEY(used_as_default_projector_for_current_los_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_current_locdd5b27 ON projector_t (used_as_default_projector_for_current_los_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_motion_in_m3a0e1e4 FOREIGN KEY(used_as_default_projector_for_motion_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_motion_in_f66691f ON projector_t (used_as_default_projector_for_motion_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_amendment_i4b417bf FOREIGN KEY(used_as_default_projector_for_amendment_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_amendment_2235e12 ON projector_t (used_as_default_projector_for_amendment_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_motion_blocd05a71e FOREIGN KEY(used_as_default_projector_for_motion_block_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_motion_blo7b0c3c8 ON projector_t (used_as_default_projector_for_motion_block_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_assignment_ddcffde FOREIGN KEY(used_as_default_projector_for_assignment_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_assignment78622ce ON projector_t (used_as_default_projector_for_assignment_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_mediafile_i9b33fdb FOREIGN KEY(used_as_default_projector_for_mediafile_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_mediafile_1c31a99 ON projector_t (used_as_default_projector_for_mediafile_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_message_in_21dcbf0 FOREIGN KEY(used_as_default_projector_for_message_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_message_in339958e ON projector_t (used_as_default_projector_for_message_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_countdown_if9b333e FOREIGN KEY(used_as_default_projector_for_countdown_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_countdown_07665b4 ON projector_t (used_as_default_projector_for_countdown_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_assignment_8b61ac6 FOREIGN KEY(used_as_default_projector_for_assignment_poll_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_assignment5a08584 ON projector_t (used_as_default_projector_for_assignment_poll_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_motion_poll5bff78e FOREIGN KEY(used_as_default_projector_for_motion_poll_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_motion_pol0605aa8 ON projector_t (used_as_default_projector_for_motion_poll_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_poll_in_mee417a148 FOREIGN KEY(used_as_default_projector_for_poll_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_t_used_as_default_projector_for_poll_in_me446bdba ON projector_t (used_as_default_projector_for_poll_in_meeting_id);
-ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_agenda_itemca4cc75
+    FOREIGN KEY (used_as_default_projector_for_agenda_item_list_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_agenda_ite41b5bd9 ON projector_t (
+    used_as_default_projector_for_agenda_item_list_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_topic_in_me0971ea7
+    FOREIGN KEY (used_as_default_projector_for_topic_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_topic_in_mab361e8 ON projector_t (
+    used_as_default_projector_for_topic_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_list_of_spe619d36f
+    FOREIGN KEY (used_as_default_projector_for_list_of_speakers_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_list_of_spb099704 ON projector_t (
+    used_as_default_projector_for_list_of_speakers_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_current_lose8cefef
+    FOREIGN KEY (used_as_default_projector_for_current_los_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_current_locdd5b27 ON projector_t (
+    used_as_default_projector_for_current_los_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_motion_in_m3a0e1e4
+    FOREIGN KEY (used_as_default_projector_for_motion_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_motion_in_f66691f ON projector_t (
+    used_as_default_projector_for_motion_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_amendment_i4b417bf
+    FOREIGN KEY (used_as_default_projector_for_amendment_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_amendment_2235e12 ON projector_t (
+    used_as_default_projector_for_amendment_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_motion_blocd05a71e
+    FOREIGN KEY (used_as_default_projector_for_motion_block_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_motion_blo7b0c3c8 ON projector_t (
+    used_as_default_projector_for_motion_block_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_assignment_ddcffde
+    FOREIGN KEY (used_as_default_projector_for_assignment_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_assignment78622ce ON projector_t (
+    used_as_default_projector_for_assignment_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_mediafile_i9b33fdb
+    FOREIGN KEY (used_as_default_projector_for_mediafile_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_mediafile_1c31a99 ON projector_t (
+    used_as_default_projector_for_mediafile_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_message_in_21dcbf0
+    FOREIGN KEY (used_as_default_projector_for_message_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_message_in339958e ON projector_t (
+    used_as_default_projector_for_message_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_countdown_if9b333e
+    FOREIGN KEY (used_as_default_projector_for_countdown_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_countdown_07665b4 ON projector_t (
+    used_as_default_projector_for_countdown_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_assignment_8b61ac6
+    FOREIGN KEY (used_as_default_projector_for_assignment_poll_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_assignment5a08584 ON projector_t (
+    used_as_default_projector_for_assignment_poll_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_motion_poll5bff78e
+    FOREIGN KEY (used_as_default_projector_for_motion_poll_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_motion_pol0605aa8 ON projector_t (
+    used_as_default_projector_for_motion_poll_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_used_as_default_projector_for_poll_in_mee417a148
+    FOREIGN KEY (used_as_default_projector_for_poll_in_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_t_used_as_default_projector_for_poll_in_me446bdba ON projector_t (
+    used_as_default_projector_for_poll_in_meeting_id
+);
+ALTER TABLE projector_t ADD CONSTRAINT fk_projector_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_projector_t_meeting_id ON projector_t (meeting_id);
 
-ALTER TABLE projector_countdown_t ADD CONSTRAINT fk_projector_countdown_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_countdown_t_meeting_id ON projector_countdown_t (meeting_id);
+ALTER TABLE projector_countdown_t ADD CONSTRAINT fk_projector_countdown_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_countdown_t_meeting_id ON projector_countdown_t (
+    meeting_id
+);
 
-ALTER TABLE projector_message_t ADD CONSTRAINT fk_projector_message_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_projector_message_t_meeting_id ON projector_message_t (meeting_id);
+ALTER TABLE projector_message_t ADD CONSTRAINT fk_projector_message_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_projector_message_t_meeting_id ON projector_message_t (
+    meeting_id
+);
 
-ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_list_of_speakers_id_list_of_speakers_t_id FOREIGN KEY(list_of_speakers_id) REFERENCES list_of_speakers_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_speaker_t_list_of_speakers_id ON speaker_t (list_of_speakers_id);
-ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_structure_level_list_of_speakers_id_structu559f22d FOREIGN KEY(structure_level_list_of_speakers_id) REFERENCES structure_level_list_of_speakers_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_speaker_t_structure_level_list_of_speakers_id ON speaker_t (structure_level_list_of_speakers_id);
-ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_meeting_user_id_meeting_user_t_id FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_list_of_speakers_id_list_of_speakers_t_id
+    FOREIGN KEY (list_of_speakers_id) REFERENCES list_of_speakers_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_speaker_t_list_of_speakers_id ON speaker_t (
+    list_of_speakers_id
+);
+ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_structure_level_list_of_speakers_id_structu559f22d
+    FOREIGN KEY (structure_level_list_of_speakers_id) REFERENCES structure_level_list_of_speakers_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_speaker_t_structure_level_list_of_speakers_id ON speaker_t (
+    structure_level_list_of_speakers_id
+);
+ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_meeting_user_id_meeting_user_t_id
+    FOREIGN KEY (meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_speaker_t_meeting_user_id ON speaker_t (meeting_user_id);
-ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_point_of_order_category_id_point_of_order_ce6dbc9a FOREIGN KEY(point_of_order_category_id) REFERENCES point_of_order_category_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_speaker_t_point_of_order_category_id ON speaker_t (point_of_order_category_id);
-ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_point_of_order_category_id_point_of_order_ce6dbc9a
+    FOREIGN KEY (point_of_order_category_id) REFERENCES point_of_order_category_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_speaker_t_point_of_order_category_id ON speaker_t (
+    point_of_order_category_id
+);
+ALTER TABLE speaker_t ADD CONSTRAINT fk_speaker_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_speaker_t_meeting_id ON speaker_t (meeting_id);
 
-ALTER TABLE structure_level_t ADD CONSTRAINT fk_structure_level_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE structure_level_t ADD CONSTRAINT fk_structure_level_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_structure_level_t_meeting_id ON structure_level_t (meeting_id);
 
-ALTER TABLE structure_level_list_of_speakers_t ADD CONSTRAINT fk_structure_level_list_of_speakers_t_structure_level_idee3e20c FOREIGN KEY(structure_level_id) REFERENCES structure_level_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_structure_level_list_of_speakers_t_structure_level_id ON structure_level_list_of_speakers_t (structure_level_id);
-ALTER TABLE structure_level_list_of_speakers_t ADD CONSTRAINT fk_structure_level_list_of_speakers_t_list_of_speakers_idbd2794 FOREIGN KEY(list_of_speakers_id) REFERENCES list_of_speakers_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_structure_level_list_of_speakers_t_list_of_speakers_id ON structure_level_list_of_speakers_t (list_of_speakers_id);
-ALTER TABLE structure_level_list_of_speakers_t ADD CONSTRAINT fk_structure_level_list_of_speakers_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
-CREATE INDEX idx_structure_level_list_of_speakers_t_meeting_id ON structure_level_list_of_speakers_t (meeting_id);
+ALTER TABLE structure_level_list_of_speakers_t ADD CONSTRAINT fk_structure_level_list_of_speakers_t_structure_level_idee3e20c
+    FOREIGN KEY (structure_level_id) REFERENCES structure_level_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_structure_level_list_of_speakers_t_structure_level_id ON structure_level_list_of_speakers_t (
+    structure_level_id
+);
+ALTER TABLE structure_level_list_of_speakers_t ADD CONSTRAINT fk_structure_level_list_of_speakers_t_list_of_speakers_idbd2794
+    FOREIGN KEY (list_of_speakers_id) REFERENCES list_of_speakers_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_structure_level_list_of_speakers_t_list_of_speakers_id ON structure_level_list_of_speakers_t (
+    list_of_speakers_id
+);
+ALTER TABLE structure_level_list_of_speakers_t ADD CONSTRAINT fk_structure_level_list_of_speakers_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_structure_level_list_of_speakers_t_meeting_id ON structure_level_list_of_speakers_t (
+    meeting_id
+);
 
-ALTER TABLE tag_t ADD CONSTRAINT fk_tag_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE tag_t ADD CONSTRAINT fk_tag_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_tag_t_meeting_id ON tag_t (meeting_id);
 
-ALTER TABLE theme_t ADD CONSTRAINT fk_theme_t_organization_id_organization_t_id FOREIGN KEY(organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
+ALTER TABLE theme_t ADD CONSTRAINT fk_theme_t_organization_id_organization_t_id
+    FOREIGN KEY (organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_theme_t_organization_id ON theme_t (organization_id);
 
-ALTER TABLE topic_t ADD CONSTRAINT fk_topic_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE topic_t ADD CONSTRAINT fk_topic_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_topic_t_meeting_id ON topic_t (meeting_id);
 
-ALTER TABLE user_t ADD CONSTRAINT fk_user_t_gender_id_gender_t_id FOREIGN KEY(gender_id) REFERENCES gender_t(id) INITIALLY DEFERRED;
+ALTER TABLE user_t ADD CONSTRAINT fk_user_t_gender_id_gender_t_id
+    FOREIGN KEY (gender_id) REFERENCES gender_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_user_t_gender_id ON user_t (gender_id);
-ALTER TABLE user_t ADD CONSTRAINT fk_user_t_home_committee_id_committee_t_id FOREIGN KEY(home_committee_id) REFERENCES committee_t(id) INITIALLY DEFERRED;
+ALTER TABLE user_t ADD CONSTRAINT fk_user_t_home_committee_id_committee_t_id
+    FOREIGN KEY (home_committee_id) REFERENCES committee_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_user_t_home_committee_id ON user_t (home_committee_id);
-ALTER TABLE user_t ADD CONSTRAINT fk_user_t_organization_id_organization_t_id FOREIGN KEY(organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
+ALTER TABLE user_t ADD CONSTRAINT fk_user_t_organization_id_organization_t_id
+    FOREIGN KEY (organization_id) REFERENCES organization_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_user_t_organization_id ON user_t (organization_id);
 
-ALTER TABLE vote_t ADD CONSTRAINT fk_vote_t_option_id_option_t_id FOREIGN KEY(option_id) REFERENCES option_t(id) INITIALLY DEFERRED;
+ALTER TABLE vote_t ADD CONSTRAINT fk_vote_t_option_id_option_t_id
+    FOREIGN KEY (option_id) REFERENCES option_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_vote_t_option_id ON vote_t (option_id);
-ALTER TABLE vote_t ADD CONSTRAINT fk_vote_t_user_id_user_t_id FOREIGN KEY(user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
+ALTER TABLE vote_t ADD CONSTRAINT fk_vote_t_user_id_user_t_id
+    FOREIGN KEY (user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_vote_t_user_id ON vote_t (user_id);
-ALTER TABLE vote_t ADD CONSTRAINT fk_vote_t_delegated_user_id_user_t_id FOREIGN KEY(delegated_user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
+ALTER TABLE vote_t ADD CONSTRAINT fk_vote_t_delegated_user_id_user_t_id
+    FOREIGN KEY (delegated_user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_vote_t_delegated_user_id ON vote_t (delegated_user_id);
-ALTER TABLE vote_t ADD CONSTRAINT fk_vote_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+ALTER TABLE vote_t ADD CONSTRAINT fk_vote_t_meeting_id_meeting_t_id
+    FOREIGN KEY (meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_vote_t_meeting_id ON vote_t (meeting_id);
-
 
 
 -- Create triggers generating partitioned sequences
 
 -- definition trigger generate partitioned sequence number for assignment_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_assignment_sequential_number BEFORE INSERT ON assignment_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('assignment_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'assignment_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for list_of_speakers_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_list_of_speakers_sequential_number BEFORE INSERT ON list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('list_of_speakers_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'list_of_speakers_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for motion_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_motion_sequential_number BEFORE INSERT ON motion_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('motion_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'motion_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for motion_block_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_motion_block_sequential_number BEFORE INSERT ON motion_block_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('motion_block_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'motion_block_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for motion_category_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_motion_category_sequential_number BEFORE INSERT ON motion_category_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('motion_category_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'motion_category_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for motion_comment_section_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_motion_comment_section_sequential_number BEFORE INSERT ON motion_comment_section_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('motion_comment_section_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'motion_comment_section_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for motion_workflow_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_motion_workflow_sequential_number BEFORE INSERT ON motion_workflow_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('motion_workflow_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'motion_workflow_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for poll_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_poll_sequential_number BEFORE INSERT ON poll_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('poll_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'poll_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for projector_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_projector_sequential_number BEFORE INSERT ON projector_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('projector_t', 'sequential_number', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'projector_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- definition trigger generate partitioned sequence number for topic_t.sequential_number partitioned by meeting_id
 CREATE TRIGGER tr_generate_sequence_topic_sequential_number BEFORE INSERT ON topic_t
-FOR EACH ROW EXECUTE FUNCTION generate_sequence('topic_t', 'sequential_number', 'meeting_id');
-
+FOR EACH ROW EXECUTE FUNCTION generate_sequence(
+    'topic_t', 'sequential_number', 'meeting_id'
+);
 
 
 -- Create triggers checking foreign_id not null for view-relations and no duplicates in 1:1 relationships
 
 -- definition trigger not null for assignment.list_of_speakers_id against list_of_speakers.content_object_id_assignment_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_assignment_list_of_speakers_id AFTER INSERT ON assignment_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('assignment', 'list_of_speakers_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'assignment', 'list_of_speakers_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_assignment_list_of_speakers_id AFTER UPDATE OF content_object_id_assignment_id OR DELETE ON list_of_speakers_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('assignment', 'list_of_speakers_id', 'list_of_speakers', 'content_object_id_assignment_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'assignment',
+    'list_of_speakers_id',
+    'list_of_speakers',
+    'content_object_id_assignment_id'
+);
 
 
 -- definition trigger not null for motion.list_of_speakers_id against list_of_speakers.content_object_id_motion_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_motion_list_of_speakers_id AFTER INSERT ON motion_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('motion', 'list_of_speakers_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'motion', 'list_of_speakers_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_motion_list_of_speakers_id AFTER UPDATE OF content_object_id_motion_id OR DELETE ON list_of_speakers_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('motion', 'list_of_speakers_id', 'list_of_speakers', 'content_object_id_motion_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'motion',
+    'list_of_speakers_id',
+    'list_of_speakers',
+    'content_object_id_motion_id'
+);
 
 
 -- definition trigger not null for motion_block.list_of_speakers_id against list_of_speakers.content_object_id_motion_block_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_motion_block_list_of_speakers_id AFTER INSERT ON motion_block_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('motion_block', 'list_of_speakers_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'motion_block', 'list_of_speakers_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_motion_block_list_of_speakers_id AFTER UPDATE OF content_object_id_motion_block_id OR DELETE ON list_of_speakers_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('motion_block', 'list_of_speakers_id', 'list_of_speakers', 'content_object_id_motion_block_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'motion_block',
+    'list_of_speakers_id',
+    'list_of_speakers',
+    'content_object_id_motion_block_id'
+);
 
 
 -- definition trigger not null for poll_candidate_list.option_id against option.content_object_id_poll_candidate_list_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_poll_candidate_list_option_id AFTER INSERT ON poll_candidate_list_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('poll_candidate_list', 'option_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'poll_candidate_list', 'option_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_poll_candidate_list_option_id AFTER UPDATE OF content_object_id_poll_candidate_list_id OR DELETE ON option_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('poll_candidate_list', 'option_id', 'option', 'content_object_id_poll_candidate_list_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'poll_candidate_list',
+    'option_id',
+    'option',
+    'content_object_id_poll_candidate_list_id'
+);
 
 
 -- definition trigger not null for topic.agenda_item_id against agenda_item.content_object_id_topic_id
@@ -3943,143 +5511,300 @@ CREATE CONSTRAINT TRIGGER tr_i_not_null_topic_agenda_item_id AFTER INSERT ON top
 FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('topic', 'agenda_item_id');
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_topic_agenda_item_id AFTER UPDATE OF content_object_id_topic_id OR DELETE ON agenda_item_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('topic', 'agenda_item_id', 'agenda_item', 'content_object_id_topic_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'topic', 'agenda_item_id', 'agenda_item', 'content_object_id_topic_id'
+);
 
 -- definition trigger not null for topic.list_of_speakers_id against list_of_speakers.content_object_id_topic_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_topic_list_of_speakers_id AFTER INSERT ON topic_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('topic', 'list_of_speakers_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'topic', 'list_of_speakers_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_topic_list_of_speakers_id AFTER UPDATE OF content_object_id_topic_id OR DELETE ON list_of_speakers_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1('topic', 'list_of_speakers_id', 'list_of_speakers', 'content_object_id_topic_id');
-
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_1(
+    'topic',
+    'list_of_speakers_id',
+    'list_of_speakers',
+    'content_object_id_topic_id'
+);
 
 
 -- Create triggers checking foreign_id not null for 1:n relationships
 
 -- definition trigger not null for meeting.default_projector_agenda_item_list_ids against projector.used_as_default_projector_for_agenda_item_list_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_agenda_item_list_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_agenda_item_list_ids', 'projector_t', 'used_as_default_projector_for_agenda_item_list_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_agenda_item_list_ids',
+    'projector_t',
+    'used_as_default_projector_for_agenda_item_list_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_agenda_item_list_ids AFTER UPDATE OF used_as_default_projector_for_agenda_item_list_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_agenda_item_list_ids', 'projector_t', 'used_as_default_projector_for_agenda_item_list_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_agenda_item_list_ids',
+    'projector_t',
+    'used_as_default_projector_for_agenda_item_list_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_topic_ids against projector.used_as_default_projector_for_topic_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_topic_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_topic_ids', 'projector_t', 'used_as_default_projector_for_topic_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_topic_ids',
+    'projector_t',
+    'used_as_default_projector_for_topic_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_topic_ids AFTER UPDATE OF used_as_default_projector_for_topic_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_topic_ids', 'projector_t', 'used_as_default_projector_for_topic_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_topic_ids',
+    'projector_t',
+    'used_as_default_projector_for_topic_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_list_of_speakers_ids against projector.used_as_default_projector_for_list_of_speakers_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_list_of_speakers_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_list_of_speakers_ids', 'projector_t', 'used_as_default_projector_for_list_of_speakers_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_list_of_speakers_ids',
+    'projector_t',
+    'used_as_default_projector_for_list_of_speakers_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_list_of_speakers_ids AFTER UPDATE OF used_as_default_projector_for_list_of_speakers_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_list_of_speakers_ids', 'projector_t', 'used_as_default_projector_for_list_of_speakers_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_list_of_speakers_ids',
+    'projector_t',
+    'used_as_default_projector_for_list_of_speakers_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_current_los_ids against projector.used_as_default_projector_for_current_los_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_current_los_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_current_los_ids', 'projector_t', 'used_as_default_projector_for_current_los_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_current_los_ids',
+    'projector_t',
+    'used_as_default_projector_for_current_los_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_current_los_ids AFTER UPDATE OF used_as_default_projector_for_current_los_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_current_los_ids', 'projector_t', 'used_as_default_projector_for_current_los_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_current_los_ids',
+    'projector_t',
+    'used_as_default_projector_for_current_los_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_motion_ids against projector.used_as_default_projector_for_motion_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_motion_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_motion_ids', 'projector_t', 'used_as_default_projector_for_motion_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_motion_ids',
+    'projector_t',
+    'used_as_default_projector_for_motion_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_motion_ids AFTER UPDATE OF used_as_default_projector_for_motion_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_motion_ids', 'projector_t', 'used_as_default_projector_for_motion_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_motion_ids',
+    'projector_t',
+    'used_as_default_projector_for_motion_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_amendment_ids against projector.used_as_default_projector_for_amendment_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_amendment_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_amendment_ids', 'projector_t', 'used_as_default_projector_for_amendment_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_amendment_ids',
+    'projector_t',
+    'used_as_default_projector_for_amendment_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_amendment_ids AFTER UPDATE OF used_as_default_projector_for_amendment_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_amendment_ids', 'projector_t', 'used_as_default_projector_for_amendment_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_amendment_ids',
+    'projector_t',
+    'used_as_default_projector_for_amendment_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_motion_block_ids against projector.used_as_default_projector_for_motion_block_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_motion_block_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_motion_block_ids', 'projector_t', 'used_as_default_projector_for_motion_block_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_motion_block_ids',
+    'projector_t',
+    'used_as_default_projector_for_motion_block_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_motion_block_ids AFTER UPDATE OF used_as_default_projector_for_motion_block_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_motion_block_ids', 'projector_t', 'used_as_default_projector_for_motion_block_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_motion_block_ids',
+    'projector_t',
+    'used_as_default_projector_for_motion_block_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_assignment_ids against projector.used_as_default_projector_for_assignment_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_assignment_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_assignment_ids', 'projector_t', 'used_as_default_projector_for_assignment_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_assignment_ids',
+    'projector_t',
+    'used_as_default_projector_for_assignment_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_assignment_ids AFTER UPDATE OF used_as_default_projector_for_assignment_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_assignment_ids', 'projector_t', 'used_as_default_projector_for_assignment_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_assignment_ids',
+    'projector_t',
+    'used_as_default_projector_for_assignment_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_mediafile_ids against projector.used_as_default_projector_for_mediafile_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_mediafile_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_mediafile_ids', 'projector_t', 'used_as_default_projector_for_mediafile_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_mediafile_ids',
+    'projector_t',
+    'used_as_default_projector_for_mediafile_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_mediafile_ids AFTER UPDATE OF used_as_default_projector_for_mediafile_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_mediafile_ids', 'projector_t', 'used_as_default_projector_for_mediafile_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_mediafile_ids',
+    'projector_t',
+    'used_as_default_projector_for_mediafile_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_message_ids against projector.used_as_default_projector_for_message_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_message_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_message_ids', 'projector_t', 'used_as_default_projector_for_message_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_message_ids',
+    'projector_t',
+    'used_as_default_projector_for_message_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_message_ids AFTER UPDATE OF used_as_default_projector_for_message_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_message_ids', 'projector_t', 'used_as_default_projector_for_message_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_message_ids',
+    'projector_t',
+    'used_as_default_projector_for_message_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_countdown_ids against projector.used_as_default_projector_for_countdown_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_countdown_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_countdown_ids', 'projector_t', 'used_as_default_projector_for_countdown_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_countdown_ids',
+    'projector_t',
+    'used_as_default_projector_for_countdown_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_countdown_ids AFTER UPDATE OF used_as_default_projector_for_countdown_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_countdown_ids', 'projector_t', 'used_as_default_projector_for_countdown_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_countdown_ids',
+    'projector_t',
+    'used_as_default_projector_for_countdown_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_assignment_poll_ids against projector.used_as_default_projector_for_assignment_poll_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_assignment_poll_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_assignment_poll_ids', 'projector_t', 'used_as_default_projector_for_assignment_poll_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_assignment_poll_ids',
+    'projector_t',
+    'used_as_default_projector_for_assignment_poll_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_assignment_poll_ids AFTER UPDATE OF used_as_default_projector_for_assignment_poll_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_assignment_poll_ids', 'projector_t', 'used_as_default_projector_for_assignment_poll_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_assignment_poll_ids',
+    'projector_t',
+    'used_as_default_projector_for_assignment_poll_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_motion_poll_ids against projector.used_as_default_projector_for_motion_poll_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_motion_poll_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_motion_poll_ids', 'projector_t', 'used_as_default_projector_for_motion_poll_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_motion_poll_ids',
+    'projector_t',
+    'used_as_default_projector_for_motion_poll_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_motion_poll_ids AFTER UPDATE OF used_as_default_projector_for_motion_poll_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_motion_poll_ids', 'projector_t', 'used_as_default_projector_for_motion_poll_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_motion_poll_ids',
+    'projector_t',
+    'used_as_default_projector_for_motion_poll_in_meeting_id'
+);
 
 
 -- definition trigger not null for meeting.default_projector_poll_ids against projector.used_as_default_projector_for_poll_in_meeting_id
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_default_projector_poll_ids AFTER INSERT ON meeting_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_poll_ids', 'projector_t', 'used_as_default_projector_for_poll_in_meeting_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_poll_ids',
+    'projector_t',
+    'used_as_default_projector_for_poll_in_meeting_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_ud_not_null_meeting_default_projector_poll_ids AFTER UPDATE OF used_as_default_projector_for_poll_in_meeting_id OR DELETE ON projector_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n('meeting_t', 'default_projector_poll_ids', 'projector_t', 'used_as_default_projector_for_poll_in_meeting_id');
-
-
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_1_n(
+    'meeting_t',
+    'default_projector_poll_ids',
+    'projector_t',
+    'used_as_default_projector_for_poll_in_meeting_id'
+);
 
 
 -- Create triggers checking foreign_ids not null for n:m relationships
 
 -- definition trigger not null for meeting_user.group_ids against group.meeting_user_ids through nm_group_meeting_user_ids_meeting_user_t
 CREATE CONSTRAINT TRIGGER tr_i_not_null_meeting_user_group_ids AFTER INSERT ON meeting_user_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_n_m('nm_group_meeting_user_ids_meeting_user_t', 'meeting_user_t', 'group_ids', 'meeting_user_id');
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_n_m(
+    'nm_group_meeting_user_ids_meeting_user_t',
+    'meeting_user_t',
+    'group_ids',
+    'meeting_user_id'
+);
 
 CREATE CONSTRAINT TRIGGER tr_d_not_null_meeting_user_group_ids AFTER DELETE ON nm_group_meeting_user_ids_meeting_user_t INITIALLY DEFERRED
-FOR EACH ROW EXECUTE FUNCTION check_not_null_for_n_m('nm_group_meeting_user_ids_meeting_user_t', 'meeting_user_t', 'group_ids', 'meeting_user_id', 'group_id', 'group', 'meeting_user_ids');
-
-
+FOR EACH ROW EXECUTE FUNCTION check_not_null_for_n_m(
+    'nm_group_meeting_user_ids_meeting_user_t',
+    'meeting_user_t',
+    'group_ids',
+    'meeting_user_id',
+    'group_id',
+    'group',
+    'meeting_user_ids'
+);
 
 
 -- Create triggers for constant fields
@@ -4091,7 +5816,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('action_worker', 'user_id');
 
 -- definition trigger prevent_updates for agenda_item.content_object_id
 CREATE TRIGGER tr_constant_agenda_item_content_object_id BEFORE UPDATE OF content_object_id ON agenda_item_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('agenda_item', 'content_object_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'agenda_item', 'content_object_id'
+);
 
 -- definition trigger prevent_updates for agenda_item.meeting_id
 CREATE TRIGGER tr_constant_agenda_item_meeting_id BEFORE UPDATE OF meeting_id ON agenda_item_t
@@ -4100,7 +5827,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('agenda_item', 'meeting_id');
 
 -- definition trigger prevent_updates for assignment.sequential_number
 CREATE TRIGGER tr_constant_assignment_sequential_number BEFORE UPDATE OF sequential_number ON assignment_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('assignment', 'sequential_number');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'assignment', 'sequential_number'
+);
 
 -- definition trigger prevent_updates for assignment.meeting_id
 CREATE TRIGGER tr_constant_assignment_meeting_id BEFORE UPDATE OF meeting_id ON assignment_t
@@ -4109,11 +5838,15 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('assignment', 'meeting_id');
 
 -- definition trigger prevent_updates for assignment_candidate.assignment_id
 CREATE TRIGGER tr_constant_assignment_candidate_assignment_id BEFORE UPDATE OF assignment_id ON assignment_candidate_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('assignment_candidate', 'assignment_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'assignment_candidate', 'assignment_id'
+);
 
 -- definition trigger prevent_updates for assignment_candidate.meeting_id
 CREATE TRIGGER tr_constant_assignment_candidate_meeting_id BEFORE UPDATE OF meeting_id ON assignment_candidate_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('assignment_candidate', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'assignment_candidate', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for chat_group.meeting_id
@@ -4147,7 +5880,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('group', 'meeting_id');
 
 -- definition trigger prevent_updates for history_entry.original_model_id
 CREATE TRIGGER tr_constant_history_entry_original_model_id BEFORE UPDATE OF original_model_id ON history_entry_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('history_entry', 'original_model_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'history_entry', 'original_model_id'
+);
 
 -- definition trigger prevent_updates for history_entry.position_id
 CREATE TRIGGER tr_constant_history_entry_position_id BEFORE UPDATE OF position_id ON history_entry_t
@@ -4166,11 +5901,15 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('idm_mapper', 'organization_id');
 
 -- definition trigger prevent_updates for list_of_speakers.sequential_number
 CREATE TRIGGER tr_constant_list_of_speakers_sequential_number BEFORE UPDATE OF sequential_number ON list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('list_of_speakers', 'sequential_number');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'list_of_speakers', 'sequential_number'
+);
 
 -- definition trigger prevent_updates for list_of_speakers.content_object_id
 CREATE TRIGGER tr_constant_list_of_speakers_content_object_id BEFORE UPDATE OF content_object_id ON list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('list_of_speakers', 'content_object_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'list_of_speakers', 'content_object_id'
+);
 
 -- definition trigger prevent_updates for list_of_speakers.meeting_id
 CREATE TRIGGER tr_constant_list_of_speakers_meeting_id BEFORE UPDATE OF meeting_id ON list_of_speakers_t
@@ -4193,7 +5932,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('meeting', 'committee_id');
 
 -- definition trigger prevent_updates for meeting_mediafile.meeting_id
 CREATE TRIGGER tr_constant_meeting_mediafile_meeting_id BEFORE UPDATE OF meeting_id ON meeting_mediafile_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('meeting_mediafile', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'meeting_mediafile', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for meeting_user.user_id
@@ -4216,7 +5957,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion', 'meeting_id');
 
 -- definition trigger prevent_updates for motion_block.sequential_number
 CREATE TRIGGER tr_constant_motion_block_sequential_number BEFORE UPDATE OF sequential_number ON motion_block_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_block', 'sequential_number');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_block', 'sequential_number'
+);
 
 -- definition trigger prevent_updates for motion_block.meeting_id
 CREATE TRIGGER tr_constant_motion_block_meeting_id BEFORE UPDATE OF meeting_id ON motion_block_t
@@ -4225,7 +5968,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_block', 'meeting_id');
 
 -- definition trigger prevent_updates for motion_category.sequential_number
 CREATE TRIGGER tr_constant_motion_category_sequential_number BEFORE UPDATE OF sequential_number ON motion_category_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_category', 'sequential_number');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_category', 'sequential_number'
+);
 
 -- definition trigger prevent_updates for motion_category.meeting_id
 CREATE TRIGGER tr_constant_motion_category_meeting_id BEFORE UPDATE OF meeting_id ON motion_category_t
@@ -4234,11 +5979,15 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_category', 'meeting_id');
 
 -- definition trigger prevent_updates for motion_change_recommendation.motion_id
 CREATE TRIGGER tr_constant_motion_change_recommendation_motion_id BEFORE UPDATE OF motion_id ON motion_change_recommendation_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_change_recommendation', 'motion_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_change_recommendation', 'motion_id'
+);
 
 -- definition trigger prevent_updates for motion_change_recommendation.meeting_id
 CREATE TRIGGER tr_constant_motion_change_recommendation_meeting_id BEFORE UPDATE OF meeting_id ON motion_change_recommendation_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_change_recommendation', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_change_recommendation', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for motion_comment.motion_id
@@ -4256,11 +6005,15 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_comment', 'meeting_id');
 
 -- definition trigger prevent_updates for motion_comment_section.sequential_number
 CREATE TRIGGER tr_constant_motion_comment_section_sequential_number BEFORE UPDATE OF sequential_number ON motion_comment_section_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_comment_section', 'sequential_number');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_comment_section', 'sequential_number'
+);
 
 -- definition trigger prevent_updates for motion_comment_section.meeting_id
 CREATE TRIGGER tr_constant_motion_comment_section_meeting_id BEFORE UPDATE OF meeting_id ON motion_comment_section_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_comment_section', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_comment_section', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for motion_editor.motion_id
@@ -4297,7 +6050,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_supporter', 'meeting_id');
 
 -- definition trigger prevent_updates for motion_workflow.sequential_number
 CREATE TRIGGER tr_constant_motion_workflow_sequential_number BEFORE UPDATE OF sequential_number ON motion_workflow_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_workflow', 'sequential_number');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_workflow', 'sequential_number'
+);
 
 -- definition trigger prevent_updates for motion_workflow.meeting_id
 CREATE TRIGGER tr_constant_motion_workflow_meeting_id BEFORE UPDATE OF meeting_id ON motion_workflow_t
@@ -4306,11 +6061,15 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_workflow', 'meeting_id');
 
 -- definition trigger prevent_updates for motion_working_group_speaker.motion_id
 CREATE TRIGGER tr_constant_motion_working_group_speaker_motion_id BEFORE UPDATE OF motion_id ON motion_working_group_speaker_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_working_group_speaker', 'motion_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_working_group_speaker', 'motion_id'
+);
 
 -- definition trigger prevent_updates for motion_working_group_speaker.meeting_id
 CREATE TRIGGER tr_constant_motion_working_group_speaker_meeting_id BEFORE UPDATE OF meeting_id ON motion_working_group_speaker_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('motion_working_group_speaker', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'motion_working_group_speaker', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for option.poll_id
@@ -4324,16 +6083,22 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('option', 'meeting_id');
 
 -- definition trigger prevent_updates for organization_tag.organization_id
 CREATE TRIGGER tr_constant_organization_tag_organization_id BEFORE UPDATE OF organization_id ON organization_tag_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('organization_tag', 'organization_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'organization_tag', 'organization_id'
+);
 
 
 -- definition trigger prevent_updates for personal_note.meeting_user_id
 CREATE TRIGGER tr_constant_personal_note_meeting_user_id BEFORE UPDATE OF meeting_user_id ON personal_note_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('personal_note', 'meeting_user_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'personal_note', 'meeting_user_id'
+);
 
 -- definition trigger prevent_updates for personal_note.content_object_id
 CREATE TRIGGER tr_constant_personal_note_content_object_id BEFORE UPDATE OF content_object_id ON personal_note_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('personal_note', 'content_object_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'personal_note', 'content_object_id'
+);
 
 -- definition trigger prevent_updates for personal_note.meeting_id
 CREATE TRIGGER tr_constant_personal_note_meeting_id BEFORE UPDATE OF meeting_id ON personal_note_t
@@ -4342,7 +6107,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('personal_note', 'meeting_id');
 
 -- definition trigger prevent_updates for point_of_order_category.meeting_id
 CREATE TRIGGER tr_constant_point_of_order_category_meeting_id BEFORE UPDATE OF meeting_id ON point_of_order_category_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('point_of_order_category', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'point_of_order_category', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for poll.sequential_number
@@ -4360,7 +6127,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll', 'meeting_id');
 
 -- definition trigger prevent_updates for poll_candidate.poll_candidate_list_id
 CREATE TRIGGER tr_constant_poll_candidate_poll_candidate_list_id BEFORE UPDATE OF poll_candidate_list_id ON poll_candidate_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_candidate', 'poll_candidate_list_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'poll_candidate', 'poll_candidate_list_id'
+);
 
 -- definition trigger prevent_updates for poll_candidate.meeting_id
 CREATE TRIGGER tr_constant_poll_candidate_meeting_id BEFORE UPDATE OF meeting_id ON poll_candidate_t
@@ -4369,12 +6138,16 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_candidate', 'meeting_id');
 
 -- definition trigger prevent_updates for poll_candidate_list.meeting_id
 CREATE TRIGGER tr_constant_poll_candidate_list_meeting_id BEFORE UPDATE OF meeting_id ON poll_candidate_list_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_candidate_list', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'poll_candidate_list', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for projection.content_object_id
 CREATE TRIGGER tr_constant_projection_content_object_id BEFORE UPDATE OF content_object_id ON projection_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('projection', 'content_object_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'projection', 'content_object_id'
+);
 
 -- definition trigger prevent_updates for projection.meeting_id
 CREATE TRIGGER tr_constant_projection_meeting_id BEFORE UPDATE OF meeting_id ON projection_t
@@ -4392,12 +6165,16 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('projector', 'meeting_id');
 
 -- definition trigger prevent_updates for projector_countdown.meeting_id
 CREATE TRIGGER tr_constant_projector_countdown_meeting_id BEFORE UPDATE OF meeting_id ON projector_countdown_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('projector_countdown', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'projector_countdown', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for projector_message.meeting_id
 CREATE TRIGGER tr_constant_projector_message_meeting_id BEFORE UPDATE OF meeting_id ON projector_message_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('projector_message', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'projector_message', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for speaker.list_of_speakers_id
@@ -4416,7 +6193,9 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('structure_level', 'meeting_id');
 
 -- definition trigger prevent_updates for structure_level_list_of_speakers.meeting_id
 CREATE TRIGGER tr_constant_structure_level_list_of_speakers_meeting_id BEFORE UPDATE OF meeting_id ON structure_level_list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION prevent_updates('structure_level_list_of_speakers', 'meeting_id');
+FOR EACH ROW EXECUTE FUNCTION prevent_updates(
+    'structure_level_list_of_speakers', 'meeting_id'
+);
 
 
 -- definition trigger prevent_updates for tag.meeting_id
@@ -4460,14 +6239,11 @@ CREATE TRIGGER tr_constant_vote_meeting_id BEFORE UPDATE OF meeting_id ON vote_t
 FOR EACH ROW EXECUTE FUNCTION prevent_updates('vote', 'meeting_id');
 
 
-
 -- Create triggers preventing mirrored duplicates in fields referencing themselves
 
 -- definition trigger unique ids pair for motion.identical_motion_ids
 CREATE TRIGGER tr_restrict_unique_ids_pair_motion_identical_motion_ids BEFORE INSERT OR UPDATE ON nm_motion_identical_motion_ids_motion_t
 FOR EACH ROW EXECUTE FUNCTION check_unique_ids_pair('identical_motion_id');
-
-
 
 
 -- Create triggers for notify
@@ -4486,15 +6262,21 @@ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_e
 
 -- notify trigger for agenda_item_t.content_object_id_motion_id
 CREATE TRIGGER tr_log_motion_content_object_id_motion_id AFTER INSERT OR UPDATE OF content_object_id_motion_id OR DELETE ON agenda_item_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion','content_object_id_motion_id','agenda_item_id');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion', 'content_object_id_motion_id', 'agenda_item_id'
+);
 
 -- notify trigger for agenda_item_t.content_object_id_motion_block_id
 CREATE TRIGGER tr_log_motion_block_content_object_id_motion_block_id AFTER INSERT OR UPDATE OF content_object_id_motion_block_id OR DELETE ON agenda_item_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion_block','content_object_id_motion_block_id','agenda_item_id');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion_block', 'content_object_id_motion_block_id', 'agenda_item_id'
+);
 
 -- notify trigger for agenda_item_t.content_object_id_assignment_id
 CREATE TRIGGER tr_log_assignment_content_object_id_assignment_id AFTER INSERT OR UPDATE OF content_object_id_assignment_id OR DELETE ON agenda_item_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('assignment','content_object_id_assignment_id','agenda_item_id');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'assignment', 'content_object_id_assignment_id', 'agenda_item_id'
+);
 
 -- notify trigger for agenda_item_t.content_object_id_topic_id
 CREATE TRIGGER tr_log_topic_content_object_id_topic_id AFTER INSERT OR UPDATE OF content_object_id_topic_id OR DELETE ON agenda_item_t
@@ -4699,11 +6481,15 @@ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_e
 
 -- notify trigger for history_entry_t.model_id_user_id
 CREATE TRIGGER tr_log_user_model_id_user_id AFTER INSERT OR UPDATE OF model_id_user_id OR DELETE ON history_entry_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('user','model_id_user_id','history_entry_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'user', 'model_id_user_id', 'history_entry_ids'
+);
 
 -- notify trigger for history_entry_t.model_id_motion_id
 CREATE TRIGGER tr_log_motion_model_id_motion_id AFTER INSERT OR UPDATE OF model_id_motion_id OR DELETE ON history_entry_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion','model_id_motion_id','history_entry_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion', 'model_id_motion_id', 'history_entry_ids'
+);
 
 -- notify trigger for history_entry_t.model_id_assignment_id
 CREATE TRIGGER tr_log_assignment_model_id_assignment_id AFTER INSERT OR UPDATE OF model_id_assignment_id OR DELETE ON history_entry_t
@@ -4770,19 +6556,27 @@ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_e
 
 -- notify trigger for list_of_speakers_t.content_object_id_motion_id
 CREATE TRIGGER tr_log_motion_content_object_id_motion_id AFTER INSERT OR UPDATE OF content_object_id_motion_id OR DELETE ON list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion','content_object_id_motion_id','list_of_speakers_id');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion', 'content_object_id_motion_id', 'list_of_speakers_id'
+);
 
 -- notify trigger for list_of_speakers_t.content_object_id_motion_block_id
 CREATE TRIGGER tr_log_motion_block_content_object_id_motion_block_id AFTER INSERT OR UPDATE OF content_object_id_motion_block_id OR DELETE ON list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion_block','content_object_id_motion_block_id','list_of_speakers_id');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion_block', 'content_object_id_motion_block_id', 'list_of_speakers_id'
+);
 
 -- notify trigger for list_of_speakers_t.content_object_id_assignment_id
 CREATE TRIGGER tr_log_assignment_content_object_id_assignment_id AFTER INSERT OR UPDATE OF content_object_id_assignment_id OR DELETE ON list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('assignment','content_object_id_assignment_id','list_of_speakers_id');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'assignment', 'content_object_id_assignment_id', 'list_of_speakers_id'
+);
 
 -- notify trigger for list_of_speakers_t.content_object_id_topic_id
 CREATE TRIGGER tr_log_topic_content_object_id_topic_id AFTER INSERT OR UPDATE OF content_object_id_topic_id OR DELETE ON list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('topic','content_object_id_topic_id','list_of_speakers_id');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'topic', 'content_object_id_topic_id', 'list_of_speakers_id'
+);
 
 -- notify trigger for list_of_speakers_t.content_object_id_meeting_mediafile_id
 CREATE TRIGGER tr_log_meeting_mediafile_content_object_id_meeting_mediafile_id AFTER INSERT OR UPDATE OF content_object_id_meeting_mediafile_id OR DELETE ON list_of_speakers_t
@@ -4806,11 +6600,15 @@ FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('mediafile', 'parent_i
 
 -- notify trigger for mediafile_t.owner_id_meeting_id
 CREATE TRIGGER tr_log_meeting_owner_id_meeting_id AFTER INSERT OR UPDATE OF owner_id_meeting_id OR DELETE ON mediafile_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting','owner_id_meeting_id','mediafile_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'meeting', 'owner_id_meeting_id', 'mediafile_ids'
+);
 
 -- notify trigger for mediafile_t.owner_id_organization_id
 CREATE TRIGGER tr_log_organization_owner_id_organization_id AFTER INSERT OR UPDATE OF owner_id_organization_id OR DELETE ON mediafile_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('organization','owner_id_organization_id','mediafile_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'organization', 'owner_id_organization_id', 'mediafile_ids'
+);
 
 -- notify triggers for meeting_t fields
 CREATE TRIGGER tr_log_meeting AFTER INSERT OR UPDATE OR DELETE ON meeting_t
@@ -5047,7 +6845,9 @@ FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting', 'meeting_id
 
 -- notify triggers for motion_change_recommendation_t fields
 CREATE TRIGGER tr_log_motion_change_recommendation AFTER INSERT OR UPDATE OR DELETE ON motion_change_recommendation_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_models('motion_change_recommendation');
+FOR EACH ROW EXECUTE FUNCTION log_modified_models(
+    'motion_change_recommendation'
+);
 CREATE CONSTRAINT TRIGGER notify_transaction_end AFTER INSERT OR UPDATE OR DELETE ON motion_change_recommendation_t
 DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_end();
 
@@ -5169,7 +6969,9 @@ FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting', 'meeting_id
 
 -- notify triggers for motion_working_group_speaker_t fields
 CREATE TRIGGER tr_log_motion_working_group_speaker AFTER INSERT OR UPDATE OR DELETE ON motion_working_group_speaker_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_models('motion_working_group_speaker');
+FOR EACH ROW EXECUTE FUNCTION log_modified_models(
+    'motion_working_group_speaker'
+);
 CREATE CONSTRAINT TRIGGER notify_transaction_end AFTER INSERT OR UPDATE OR DELETE ON motion_working_group_speaker_t
 DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_end();
 
@@ -5195,11 +6997,15 @@ FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('poll', 'poll_id', 'op
 
 -- notify trigger for option_t.content_object_id_motion_id
 CREATE TRIGGER tr_log_motion_content_object_id_motion_id AFTER INSERT OR UPDATE OF content_object_id_motion_id OR DELETE ON option_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion','content_object_id_motion_id','option_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion', 'content_object_id_motion_id', 'option_ids'
+);
 
 -- notify trigger for option_t.content_object_id_user_id
 CREATE TRIGGER tr_log_user_content_object_id_user_id AFTER INSERT OR UPDATE OF content_object_id_user_id OR DELETE ON option_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('user','content_object_id_user_id','option_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'user', 'content_object_id_user_id', 'option_ids'
+);
 
 -- notify trigger for option_t.content_object_id_poll_candidate_list_id
 CREATE TRIGGER tr_log_poll_candidate_list_content_object_id_poll_candidc235209 AFTER INSERT OR UPDATE OF content_object_id_poll_candidate_list_id OR DELETE ON option_t
@@ -5274,11 +7080,15 @@ DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_e
 
 -- notify trigger for poll_t.content_object_id_motion_id
 CREATE TRIGGER tr_log_motion_content_object_id_motion_id AFTER INSERT OR UPDATE OF content_object_id_motion_id OR DELETE ON poll_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion','content_object_id_motion_id','poll_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion', 'content_object_id_motion_id', 'poll_ids'
+);
 
 -- notify trigger for poll_t.content_object_id_assignment_id
 CREATE TRIGGER tr_log_assignment_content_object_id_assignment_id AFTER INSERT OR UPDATE OF content_object_id_assignment_id OR DELETE ON poll_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('assignment','content_object_id_assignment_id','poll_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'assignment', 'content_object_id_assignment_id', 'poll_ids'
+);
 
 -- notify trigger for poll_t.content_object_id_topic_id
 CREATE TRIGGER tr_log_topic_content_object_id_topic_id AFTER INSERT OR UPDATE OF content_object_id_topic_id OR DELETE ON poll_t
@@ -5340,43 +7150,69 @@ FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('projector', 'history_
 
 -- notify trigger for projection_t.content_object_id_meeting_id
 CREATE TRIGGER tr_log_meeting_content_object_id_meeting_id AFTER INSERT OR UPDATE OF content_object_id_meeting_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting','content_object_id_meeting_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'meeting', 'content_object_id_meeting_id', 'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_motion_id
 CREATE TRIGGER tr_log_motion_content_object_id_motion_id AFTER INSERT OR UPDATE OF content_object_id_motion_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion','content_object_id_motion_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion', 'content_object_id_motion_id', 'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_meeting_mediafile_id
 CREATE TRIGGER tr_log_meeting_mediafile_content_object_id_meeting_mediafile_id AFTER INSERT OR UPDATE OF content_object_id_meeting_mediafile_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting_mediafile','content_object_id_meeting_mediafile_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'meeting_mediafile',
+    'content_object_id_meeting_mediafile_id',
+    'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_list_of_speakers_id
 CREATE TRIGGER tr_log_list_of_speakers_content_object_id_list_of_speakers_id AFTER INSERT OR UPDATE OF content_object_id_list_of_speakers_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('list_of_speakers','content_object_id_list_of_speakers_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'list_of_speakers',
+    'content_object_id_list_of_speakers_id',
+    'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_motion_block_id
 CREATE TRIGGER tr_log_motion_block_content_object_id_motion_block_id AFTER INSERT OR UPDATE OF content_object_id_motion_block_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('motion_block','content_object_id_motion_block_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'motion_block', 'content_object_id_motion_block_id', 'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_assignment_id
 CREATE TRIGGER tr_log_assignment_content_object_id_assignment_id AFTER INSERT OR UPDATE OF content_object_id_assignment_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('assignment','content_object_id_assignment_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'assignment', 'content_object_id_assignment_id', 'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_agenda_item_id
 CREATE TRIGGER tr_log_agenda_item_content_object_id_agenda_item_id AFTER INSERT OR UPDATE OF content_object_id_agenda_item_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('agenda_item','content_object_id_agenda_item_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'agenda_item', 'content_object_id_agenda_item_id', 'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_topic_id
 CREATE TRIGGER tr_log_topic_content_object_id_topic_id AFTER INSERT OR UPDATE OF content_object_id_topic_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('topic','content_object_id_topic_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'topic', 'content_object_id_topic_id', 'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_poll_id
 CREATE TRIGGER tr_log_poll_content_object_id_poll_id AFTER INSERT OR UPDATE OF content_object_id_poll_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('poll','content_object_id_poll_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'poll', 'content_object_id_poll_id', 'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_projector_message_id
 CREATE TRIGGER tr_log_projector_message_content_object_id_projector_message_id AFTER INSERT OR UPDATE OF content_object_id_projector_message_id OR DELETE ON projection_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('projector_message','content_object_id_projector_message_id','projection_ids');
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models(
+    'projector_message',
+    'content_object_id_projector_message_id',
+    'projection_ids'
+);
 
 -- notify trigger for projection_t.content_object_id_projector_countdown_id
 CREATE TRIGGER tr_log_projector_countdown_content_object_id_projector_c35fae82 AFTER INSERT OR UPDATE OF content_object_id_projector_countdown_id OR DELETE ON projection_t
@@ -5491,7 +7327,9 @@ FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting', 'meeting_id
 
 -- notify triggers for structure_level_list_of_speakers_t fields
 CREATE TRIGGER tr_log_structure_level_list_of_speakers AFTER INSERT OR UPDATE OR DELETE ON structure_level_list_of_speakers_t
-FOR EACH ROW EXECUTE FUNCTION log_modified_models('structure_level_list_of_speakers');
+FOR EACH ROW EXECUTE FUNCTION log_modified_models(
+    'structure_level_list_of_speakers'
+);
 CREATE CONSTRAINT TRIGGER notify_transaction_end AFTER INSERT OR UPDATE OR DELETE ON structure_level_list_of_speakers_t
 DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_end();
 
