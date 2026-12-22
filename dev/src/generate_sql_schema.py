@@ -3,7 +3,7 @@ import string
 from collections import defaultdict
 from collections.abc import Callable
 from decimal import Decimal
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from string import Formatter
 from textwrap import dedent, indent
@@ -50,7 +50,7 @@ class SchemaZoneTexts(TypedDict, total=False):
     errors: list[str]
 
 
-class SQL_Delete_Update_Options(str, Enum):
+class SQL_Delete_Update_Options(StrEnum):
     RESTRICT = "RESTRICT"
     CASCADE = "CASCADE"
     SET_NULL = "SET NULL"
@@ -1433,10 +1433,6 @@ class Helper:
             replace_tables JSONB
         );
 
-        CREATE TABLE blocked_sessions (
-            session_id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-        );
-
         -- Log functions
 
         CREATE OR REPLACE PROCEDURE log_field_change(
@@ -1457,6 +1453,9 @@ class Helper:
                     FROM unnest(COALESCE(EXCLUDED.updated_fields, '{}'::varchar[])) AS e
                 )
             );
+            IF fqid_var LIKE 'blocked_sessions/%' THEN
+                PERFORM pg_notify('blocked_sessions_notify', fqid_var);
+            END IF;
         END;
         $log_field_change$ LANGUAGE plpgsql;
 

@@ -19,12 +19,6 @@ fields:
     unique: true
     restriction_mode: B
     description: unique-key from IDP for login
-  saml_id:
-    type: string
-    minLength: 1
-    unique: true
-    restriction_mode: B
-    description: unique-key from IdP for SAML login
   pronoun:
     type: string
     maxLength: 32
@@ -46,12 +40,6 @@ fields:
     type: boolean
     default: true
     restriction_mode: A
-  password:
-    type: string
-    restriction_mode: G
-  default_password:
-    type: string
-    restriction_mode: H
   can_change_own_password:
     type: boolean
     default: true

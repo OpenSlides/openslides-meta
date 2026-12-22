@@ -1,0 +1,15 @@
+fields:
+  id:
+    type: number
+    restriction_mode: A
+    constant: true
+    required: true
+  session_id:
+    type: string
+    restriction_mode: A
+    constant: true
+    required: true
+  timestamp:
+    type: timestamp
+    required: true
+    restriction_mode: A

@@ -18,7 +18,7 @@ fields:
     type: text
     restriction_mode: A
   login_text:
-    type: text
+    type: HTMLStrict
     restriction_mode: A
   reset_password_verbose_errors:
     type: boolean
@@ -161,7 +161,10 @@ fields:
 
       Username: {username}
 
-      Password: {password}
+      Sign in to OpenSlides: {magicLink}
+
+      Alternatively scan this QR Code on your phone:
+      {qrCode}
 
 
 
