@@ -34,7 +34,28 @@ mypy:
 	mypy src/
 
 sqruff:
-	sqruff fix $(paths) --config setup.cfg
+	sqruff fix sql/ --config setup.cfg
+
+check-sqruff:
+	@tmp=$$(mktemp -d); \
+	trap 'rm -rf "$$tmp"' EXIT; \
+	cp -a sql/ setup.cfg "$$tmp"/; \
+	echo "copied sql/ to $$tmp/"
+	(cd "$$tmp" && sqruff fix sql/ --config setup.cfg --format none || true); \
+	status=0; \
+	for p in sql/; do \
+		diff -ruN "$$p" "$$tmp/$$p" || status=1; \
+	done; \
+	if [ $$status -ne 0 ]; then \
+		echo "SQL doesn't fit sqruff format – please 'make sqruff' again and commit."; \
+		exit 1; \
+	fi
+
+sqruff-relational:
+	@tmp=$$(mktemp); \
+	trap 'mv $$tmp .sqruffignore' EXIT; \
+	mv .sqruffignore $$tmp; \
+	sqruff fix sql/schema_relational.sql --config setup.cfg
 
 validate-models:
 	python -m src.validate

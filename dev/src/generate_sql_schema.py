@@ -1,7 +1,8 @@
-import logging
-import string
+import os
+import subprocess
 from collections import defaultdict
 from collections.abc import Callable
+from datetime import datetime
 from pathlib import Path
 from textwrap import dedent, indent
 from typing import Any, cast
@@ -1344,11 +1345,26 @@ def main() -> None:
             dest.write(
                 f"\n/*   Missing handling for collections _meta attributes: {', '.join(missing_handled_collections_meta_attributes)} */"
             )
+        dest.write("\n")
     if errors:
-        print(f"Models file {DESTINATION} created with {len(errors)} errors/warnings\n")
+        print(
+            f"SQL schema file {DESTINATION} created with {len(errors)} errors/warnings\n"
+        )
         print("".join(errors))
     else:
-        print(f"Models file {DESTINATION} successfully created.")
+        print(f"SQL schema file {DESTINATION} successfully created.")
+
+    print("running sqruff ..")
+    print("cwd:", os.getcwd())
+    start = datetime.now()
+    process = subprocess.run(
+        ["sqruff", "fix", "--config", "setup.cfg", DESTINATION],
+    )
+    print(datetime.now() - start)
+    if process.returncode != 0:
+        raise RuntimeError(
+            f"sqruff fix failed for {DESTINATION} (exit {process.returncode})"
+        )
 
 
 if __name__ == "__main__":
