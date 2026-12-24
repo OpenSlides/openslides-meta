@@ -57,6 +57,10 @@ sqruff-relational:
 	mv .sqruffignore $$tmp; \
 	sqruff fix sql/schema_relational.sql --config setup.cfg
 
+
+pg_format-relational:
+	pg_format -o sql/schema_relational.sql sql/schema_relational.sql
+
 validate-models:
 	python -m src.validate
 

@@ -1,6 +1,8 @@
 FROM python:3.12.13-slim-trixie
 
-RUN apt-get update && apt-get install --yes make bash-completion postgresql-client wget
+COPY pg_formatter.pref /etc/apt/preferences.d/
+COPY pg_formatter.sources /etc/apt/sources.list.d/
+RUN apt update && apt install --yes make bash-completion postgresql-client wget pgformatter
 
 # Starting with debian forky this package will be packaged as yq-go
 RUN wget https://github.com/mikefarah/yq/releases/download/v4.53.3/yq_linux_amd64 -O /usr/local/bin/yq &&\

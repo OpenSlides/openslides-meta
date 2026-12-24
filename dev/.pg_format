@@ -1,0 +1,9 @@
+keyword-case=2
+type-case=1
+no-space-function=1
+no-extra-line=1
+wrap-limit=80
+# wrap-after=3
+# placeholder=CREATE TYPE .* AS ENUM \(.*\);
+placeholder=FOREIGN KEY
+placeholder=EXECUTE.*;
