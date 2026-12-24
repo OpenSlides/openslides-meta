@@ -1,5 +1,4 @@
 import os
-from collections.abc import Callable
 from unittest import TestCase
 
 import psycopg
@@ -16,7 +15,7 @@ from src.python_sql import Table
 class BaseTestCase(TestCase):
     temporary_template_db = "openslides_template"
     work_on_test_db = "openslides_test"
-    db_connection: psycopg.Connection
+    db_connection: psycopg.Connection[psycopg.rows.DictRow]
 
     # id's of pre loaded rows, see method populate_database
     meeting1_id = 0
@@ -35,18 +34,19 @@ class BaseTestCase(TestCase):
         cls,
         db_name: str,
         autocommit: bool = False,
-        row_factory: Callable = psycopg.rows.dict_row,
     ) -> None:
         env = os.environ
         try:
             cls.db_connection = psycopg.connect(
                 f"dbname='{db_name}' user='{env['DATABASE_USER']}' host='{env['DATABASE_HOST']}' password='{env['PGPASSWORD']}'",
                 autocommit=autocommit,
-                row_factory=row_factory,
+                row_factory=psycopg.rows.dict_row,
             )
-            cls.db_connection.isolation_level = psycopg.IsolationLevel.SERIALIZABLE
+            cls.db_connection.set_isolation_level(psycopg.IsolationLevel.SERIALIZABLE)
+        except psycopg.DatabaseError as e:
+            raise Exception(f"Cannot connect to postgres: {e}")
         except Exception as e:
-            raise Exception(f"Cannot connect to postgres: {e.message}")
+            raise Exception(f"Unexpected exception during connection setup. {e}") from e
 
     @classmethod
     def setup_class(cls) -> None:
@@ -69,6 +69,8 @@ class BaseTestCase(TestCase):
                         template_db=sql.Identifier(env["DATABASE_NAME"]),
                     )
                 )
+                # with open("meta/dev/sql/schema_relational.sql") as f:
+                #     curs.execute(f.read())
         cls.set_db_connection(cls.temporary_template_db)
         with cls.db_connection:
             with cls.db_connection.cursor() as curs:
@@ -124,7 +126,7 @@ class BaseTestCase(TestCase):
 
         with cls.db_connection.transaction():
             with cls.db_connection.cursor() as curs:
-                cls.theme1_id = curs.execute(
+                row = curs.execute(
                     *theme_t.insert(
                         columns=[
                             theme_t.name,
@@ -135,14 +137,15 @@ class BaseTestCase(TestCase):
                         values=[["OpenSlides Blue", "#2196f3", "#317796", "#f06400"]],
                         returning=[theme_t.id],
                     )
-                ).fetchone()["id"]
+                ).fetchone()
+                assert row is not None
+                cls.theme1_id = row["id"]
                 data = [
                     {
                         "name": "Test Organization",
                         "legal_notice": '<a href="http://www.openslides.org">OpenSlides</a> is a free web based presentation and assembly system for visualizing and controlling agenda, motions and elections of an assembly.',
                         "login_text": "Good Morning!",
                         "default_language": "en",
-                        "genders": ["male", "female", "diverse", "non-binary"],
                         "enable_electronic_voting": True,
                         "enable_chat": True,
                         "reset_password_verbose_errors": True,
@@ -173,11 +176,13 @@ class BaseTestCase(TestCase):
                 columns, values = DbUtils.get_columns_and_values_for_insert(
                     organization_t, data
                 )
-                cls.organization_id = curs.execute(
+                row = curs.execute(
                     *organization_t.insert(
                         columns, values, returning=[organization_t.id]
                     )
-                ).fetchone()["id"]
+                ).fetchone()
+                assert row is not None
+                cls.organization_id = row["id"]
                 data = [
                     {
                         "username": "admin",
@@ -187,7 +192,6 @@ class BaseTestCase(TestCase):
                         "password": "316af7b2ddc20ead599c38541fbe87e9a9e4e960d4017d6e59de188b41b2758flD5BVZAZ8jLy4nYW9iomHcnkXWkfk3PgBjeiTSxjGG7+fBjMBxsaS1vIiAMxYh+K38l0gDW4wcP+i8tgoc4UBg==",
                         "default_password": "admin",
                         "can_change_own_password": True,
-                        "gender": "male",
                         "default_vote_weight": "1.000000",
                         "organization_management_level": "superadmin",
                     }
@@ -195,16 +199,20 @@ class BaseTestCase(TestCase):
                 columns, values = DbUtils.get_columns_and_values_for_insert(
                     user_t, data
                 )
-                cls.user1_id = curs.execute(
+                row = curs.execute(
                     *user_t.insert(columns, values, returning=[user_t.id])
-                ).fetchone()["id"]
-                cls.committee1_id = curs.execute(
+                ).fetchone()
+                assert row is not None
+                cls.user1_id = row["id"]
+                row = curs.execute(
                     *committee_t.insert(
                         columns=[committee_t.name, committee_t.description],
                         values=[["Default committee", "Add description here"]],
                         returning=[committee_t.id],
                     )
-                ).fetchone()["id"]
+                ).fetchone()
+                assert row is not None
+                cls.committee1_id = row["id"]
                 result_ids = cls.create_meeting(curs, committee_id=cls.committee1_id)
                 cls.meeting1_id = result_ids["meeting_id"]
                 cls.groupM1_default_id = result_ids["default_group_id"]
@@ -222,7 +230,7 @@ class BaseTestCase(TestCase):
     @classmethod
     def create_meeting(
         cls,
-        curs: psycopg.Cursor,
+        curs: psycopg.Cursor[psycopg.rows.DictRow],
         committee_id: int,
         meeting_id: int = 0,
     ) -> dict[str, int]:
@@ -249,24 +257,30 @@ class BaseTestCase(TestCase):
 
         result = {}
         if meeting_id:
-            sequence_name = curs.execute(
+            row = curs.execute(
                 "select * from pg_get_serial_sequence('meeting_t', 'id');"
-            ).fetchone()["pg_get_serial_sequence"]
-            last_value = curs.execute(
-                f"select last_value from {sequence_name};"
-            ).fetchone()["last_value"]
+            ).fetchone()
+            assert row is not None
+            sequence_name = row["pg_get_serial_sequence"]
+            row = curs.execute(f"select last_value from {sequence_name};").fetchone()
+            assert row is not None
+            last_value = row["last_value"]
             if last_value >= meeting_id:
                 raise ValueError(
                     f"meeting_id {meeting_id} is not available, last_value in sequence {sequence_name} is {last_value}"
                 )
-            result["meeting_id"] = curs.execute(
-                "select setval(pg_get_serial_sequence('meeting_t', 'id'), %s);",
-                (meeting_id,),
-            ).fetchone()["setval"]
+                row = curs.execute(
+                    "select setval(pg_get_serial_sequence('meeting_t', 'id'), %s);",
+                    (meeting_id,),
+                ).fetchone()
+            assert row is not None
+            result["meeting_id"] = row["setval"]
         else:
-            result["meeting_id"] = curs.execute(
+            row = curs.execute(
                 "select nextval(pg_get_serial_sequence('meeting_t', 'id')) as id_;"
-            ).fetchone()["id_"]
+            ).fetchone()
+            assert row is not None
+            result["meeting_id"] = row["id_"]
         curs.execute(
             *group_t.insert(
                 columns=[
@@ -413,12 +427,16 @@ class BaseTestCase(TestCase):
             x["id"] for x in curs
         )
 
-        result["simple_workflow_id"] = curs.execute(
+        row = curs.execute(
             "select nextval(pg_get_serial_sequence('motion_workflow_t', 'id')) as new_id;"
-        ).fetchone()["new_id"]
-        result["complex_workflow_id"] = curs.execute(
+        ).fetchone()
+        assert row is not None
+        result["simple_workflow_id"] = row["new_id"]
+        row = curs.execute(
             "select nextval(pg_get_serial_sequence('motion_workflow_t', 'id')) as new_id;"
-        ).fetchone()["new_id"]
+        ).fetchone()
+        assert row is not None
+        result["complex_workflow_id"] = row["new_id"]
         motion_state_data = [
             {
                 "name": "submitted",
@@ -810,12 +828,7 @@ class BaseTestCase(TestCase):
                 "agenda_number_prefix": "TOP",
                 "motions_default_workflow_id": result["simple_workflow_id"],
                 "motions_default_amendment_workflow_id": result["complex_workflow_id"],
-                "motions_default_statute_amendment_workflow_id": result[
-                    "complex_workflow_id"
-                ],
                 "motions_recommendations_by": "ABK",
-                "motions_statute_recommendations_by": "",
-                "motions_statutes_enabled": True,
                 "motions_amendments_of_amendments": True,
                 "motions_amendments_prefix": "-\u00c4",
                 "motions_supporters_min_amount": 1,
@@ -836,10 +849,9 @@ class BaseTestCase(TestCase):
             },
         ]
         columns, values = DbUtils.get_columns_and_values_for_insert(meeting_t, data)
-        assert (
-            result["meeting_id"]
-            == curs.execute(
-                *meeting_t.insert(columns, values, returning=[meeting_t.id])
-            ).fetchone()["id"]
-        )
+        row = curs.execute(
+            *meeting_t.insert(columns, values, returning=[meeting_t.id])
+        ).fetchone()
+        assert row is not None
+        assert result["meeting_id"] == row["id"]
         return result

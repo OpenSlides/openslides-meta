@@ -1,5 +1,5 @@
 # Commands inside the container
-paths = src/ tests/
+paths = scripts/ src/ tests/
 
 lint: pyupgrade black autoflake isort flake8 mypy sqlfluff
 
@@ -31,7 +31,7 @@ flake8:
 	flake8 $(paths)
 
 mypy:
-	mypy src/
+	mypy $(paths)
 
 sqlfluff:
 	sqlfluff fix --dialect postgres --verbose
@@ -64,6 +64,17 @@ create-test-data: create-database-with-schema apply-test-data
 
 run-psql:
 	psql -h ${DATABASE_HOST} -p ${DATABASE_PORT} -U ${DATABASE_USER} -d ${DATABASE_NAME}
+
+test-file:
+# f= to pass the file name
+# k= to pass a test name
+# v=1 to run verbose test output
+# da=1 debug anything without using pytest.
+# now=1 no wait for execution for attach. In other words: execute now.
+# cap=1 to capture print to system out
+# cov=1 to run coverage report
+# ARGS Any other arguments to pass to a script.
+	python -m debugpy --listen 0.0.0.0:5678 $(if $(now),,--wait-for-client) $(if $(da),,/usr/local/bin/pytest) $f $(if $(k),-k $k) $(if $(v),-vv) $(if $(cap),--capture=no) $(if $(cov),--cov --cov-report term-missing:skip-covered) $(ARGS)
 
 # Docker manage commands
 
