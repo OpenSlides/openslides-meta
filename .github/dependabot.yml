@@ -32,6 +32,16 @@ updates:
           - "types-PyYAML"
           - "types-simplejson"
 
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    assignees:
+      - "rrenkert"
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-minor"]
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
