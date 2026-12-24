@@ -57,3 +57,26 @@ jobs:
           DATABASE_USER: openslides
           DATABASE_NAME: openslides
           PGPASSWORD: password
+
+  run-tests:
+    name: Run tests
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        submodules: true
+
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+
+    - name: Install requirements
+      run: . requirements/export_service_commits.sh && pip install --requirement requirements/requirements_development.txt
+
+    - name: run tests
+      if: always()
+      run: pytest
