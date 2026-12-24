@@ -48,8 +48,12 @@ jobs:
       - name: Check pyupgrade
         if: always()
         run: |
-          make pyupgrade
+          make check-pyupgrade
           test $(git status --porcelain | wc -l) = 0
+
+      - name: Check sqruff
+        if: always()
+        run: make sqruff
 
       - name: Validate models.yml
         if: always()

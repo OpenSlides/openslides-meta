@@ -1,7 +1,7 @@
 # Commands inside the container
 paths = src/ tests/
 
-lint: pyupgrade black autoflake isort flake8 mypy sqlfluff
+lint: pyupgrade black autoflake isort flake8 mypy sqruff
 
 pyupgrade:
 	pyupgrade --py310-plus --exit-zero-even-if-changed $$(find . -name '*.py')
@@ -33,8 +33,18 @@ flake8:
 mypy:
 	mypy src/
 
-sqlfluff:
-	sqlfluff fix --dialect postgres --verbose
+sqruff:
+	sqruff fix sql/ --config setup.cfg
+
+sqruff-relational:
+	@tmp=$$(mktemp); \
+	trap 'mv $$tmp .sqruffignore' EXIT; \
+	mv .sqruffignore $$tmp; \
+	sqruff fix sql/schema_relational.sql --config setup.cfg
+
+
+pg_format-relational:
+	pg_format -o sql/schema_relational.sql sql/schema_relational.sql
 
 validate-models:
 	python -m src.validate

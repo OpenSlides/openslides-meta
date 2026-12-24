@@ -1,0 +1,6 @@
+Package: *
+Pin: release n=forky
+Pin-Priority: -1
+Package: pgformatter
+Pin: release n=forky
+Pin-Priority: 500

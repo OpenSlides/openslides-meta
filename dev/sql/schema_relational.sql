@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '4656783150700f42c4c46ce72161aa6d'
+-- MODELS_YML_CHECKSUM = '980eee6962395733c6882e73b756bf33'
 
 
 -- ENUM definitions

@@ -1,0 +1,5 @@
+Types: deb
+URIs: http://ftp.de.debian.org/debian
+Suites: forky forky-updates
+Components: main contrib
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
