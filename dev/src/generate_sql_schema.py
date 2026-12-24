@@ -1,8 +1,5 @@
-import os
-import subprocess
 from collections import defaultdict
 from collections.abc import Callable
-from datetime import datetime
 from pathlib import Path
 from textwrap import dedent, indent
 from typing import Any, cast
@@ -1353,18 +1350,6 @@ def main() -> None:
         print("".join(errors))
     else:
         print(f"SQL schema file {DESTINATION} successfully created.")
-
-    print("running sqruff ..")
-    print("cwd:", os.getcwd())
-    start = datetime.now()
-    process = subprocess.run(
-        ["sqruff", "fix", "--config", "setup.cfg", DESTINATION],
-    )
-    print(datetime.now() - start)
-    if process.returncode != 0:
-        raise RuntimeError(
-            f"sqruff fix failed for {DESTINATION} (exit {process.returncode})"
-        )
 
 
 if __name__ == "__main__":
