@@ -1,5 +1,5 @@
 # Commands inside the container
-paths = src/ tests/ sql/
+paths = src/ tests/
 
 lint: pyupgrade black autoflake isort flake8 mypy sqruff
 
