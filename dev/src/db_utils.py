@@ -34,3 +34,20 @@ class DbUtils:
     def get_pg_array_for_cu(cls, data: list) -> str:
         """converts a value list into string used for complete array field"""
         return f"""{{"{'","'.join(item for item in data)}"}}"""
+
+    @classmethod
+    def get_list_from_pg_array(cls, data: str) -> list[str]:
+        """
+        Converts a string formatted array into a value list.
+        Only safe for arrays whose elements contain no commas.
+        """
+        if isinstance(data, str):
+            s = data.strip()
+            if not (s.startswith("{") and s.endswith("}")):
+                raise ValueError(f"Not a PostgreSQL array literal: {data!r}")
+            inner = s[1:-1]
+            if not inner:
+                return []
+            return inner.split(",")
+        else:
+            raise TypeError(f"Expected str, got {type(data).__name__}")
